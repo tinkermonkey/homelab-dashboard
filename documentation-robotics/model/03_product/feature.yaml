@@ -50,7 +50,7 @@ product.feature.network-page:
   type: feature
   layer_id: product
   name: Network page
-  description: WAN link and speedtest from the UDM, published services.
+  description: WAN link and speedtest from the UDM, the LAN's clients and security events, published services.
   attributes:
     priority: high
     status: delivered

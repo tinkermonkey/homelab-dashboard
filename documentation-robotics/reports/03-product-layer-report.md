@@ -200,7 +200,7 @@ OpenTelemetry log stream from Elasticsearch.
 
 **Type**: `feature`
 
-WAN link and speedtest from the UDM, published services.
+WAN link and speedtest from the UDM, the LAN's clients and security events, published services.
 
 #### Attributes
 
@@ -340,4 +340,4 @@ The person who runs the homelab and checks its health, network and apps.
 
 ---
 
-Generated: 2026-12-01T18:48:49.078Z | Model Version: 0.1.0
+Generated: 2026-12-01T21:25:56.899Z | Model Version: 0.1.0

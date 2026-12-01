@@ -16,15 +16,15 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 185   |
+| Elements                  | 197   |
 | Intra-Layer Relationships | 0     |
-| Inter-Layer Relationships | 185   |
+| Inter-Layer Relationships | 197   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 185   |
+| Outbound Relationships    | 197   |
 
 **Cross-Layer References**:
 
-- **Downstream layers**: [API](./07-api-layer-report.md), [Application](./05-application-layer-report.md)
+- **Downstream layers**: [API](./07-api-layer-report.md), [Application](./05-application-layer-report.md), [UX](./10-ux-layer-report.md)
 
 ## Intra-Layer Relationships
 
@@ -109,11 +109,14 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.metricbeat-client-get-memory-history-queries-with-memory-metricset-and-correct-field`                       | `testcasesketch` | 0             |
 | `testing.testcasesketch.normalize-log-level-maps-s-to-s`                                                                            | `testcasesketch` | 0             |
 | `testing.testcasesketch.normalize-log-level-treats-null-and-undefined-severity-as-info`                                             | `testcasesketch` | 0             |
+| `testing.testcasesketch.other-events-leaves-out-the-security-alerts-which-are-the-ips-detections`                                   | `testcasesketch` | 0             |
 | `testing.testcasesketch.parse-log-timestamp-parses-iso-8601-strings-to-epoch-ms`                                                    | `testcasesketch` | 0             |
 | `testing.testcasesketch.parse-log-timestamp-returns-null-for-missing-or-unparsable-values`                                          | `testcasesketch` | 0             |
 | `testing.testcasesketch.parse-port-mapping-reads-published-ports-with-and-without-a-bind-address`                                   | `testcasesketch` | 0             |
 | `testing.testcasesketch.parse-port-mapping-skips-ports-that-are-exposed-but-not-published`                                          | `testcasesketch` | 0             |
 | `testing.testcasesketch.relationships-of-lists-both-directions-with-a-readable-predicate`                                           | `testcasesketch` | 0             |
+| `testing.testcasesketch.security-panel-does-not-name-a-client-with-no-ip-as-the-target-of-a-detection-with-no-destination`          | `testcasesketch` | 0             |
+| `testing.testcasesketch.security-panel-names-each-end-of-a-detection-when-it-is-a-known-client`                                     | `testcasesketch` | 0             |
 | `testing.testcasesketch.server-routes-cache-behavior-passes-correct-cache-ttl-for-cluster-endpoint`                                 | `testcasesketch` | 0             |
 | `testing.testcasesketch.server-routes-cache-behavior-passes-correct-cache-ttl-for-docker-endpoint`                                  | `testcasesketch` | 0             |
 | `testing.testcasesketch.server-routes-cache-behavior-passes-correct-cache-ttl-for-network-endpoint`                                 | `testcasesketch` | 0             |
@@ -149,6 +152,13 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.time-ago-formats-recent-and-older-times`                                                                    | `testcasesketch` | 0             |
 | `testing.testcasesketch.time-ago-returns-a-dash-for-missing-or-invalid-times`                                                       | `testcasesketch` | 0             |
 | `testing.testcasesketch.to-graph-puts-the-layer-and-status-on-node-attributes-and-the-kind-on-edge-attributes`                      | `testcasesketch` | 0             |
+| `testing.testcasesketch.to-iso-gives-an-empty-string-for-a-missing-or-unreadable-time`                                              | `testcasesketch` | 0             |
+| `testing.testcasesketch.to-iso-reads-epoch-milliseconds-epoch-seconds-and-iso-strings`                                              | `testcasesketch` | 0             |
+| `testing.testcasesketch.to-lan-graph-draws-a-detection-a-client-sent-from-the-client-to-the-outside-address`                        | `testcasesketch` | 0             |
+| `testing.testcasesketch.to-lan-graph-draws-an-ips-detection-to-the-client-it-hit`                                                   | `testcasesketch` | 0             |
+| `testing.testcasesketch.to-lan-graph-gives-every-node-and-edge-a-unique-id`                                                         | `testcasesketch` | 0             |
+| `testing.testcasesketch.to-lan-graph-groups-clients-by-network-under-the-udm-and-weights-them-by-traffic`                           | `testcasesketch` | 0             |
+| `testing.testcasesketch.to-lan-graph-keeps-the-layout-key-when-only-byte-counters-move-a-little`                                    | `testcasesketch` | 0             |
 | `testing.testcasesketch.transform-log-records-accepts-a-bare-array`                                                                 | `testcasesketch` | 0             |
 | `testing.testcasesketch.transform-log-records-builds-ids-from-timestamp-and-service-when-there-is-no-trace`                         | `testcasesketch` | 0             |
 | `testing.testcasesketch.transform-log-records-falls-back-to-now-only-when-the-timestamp-is-missing-or-unparsable`                   | `testcasesketch` | 0             |
@@ -169,15 +179,17 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.transform-network-data-builds-subsystems-in-canonical-order-wan-wlan-lan-vpn-www`                           | `testcasesketch` | 0             |
 | `testing.testcasesketch.transform-network-data-counts-total-wired-and-wireless-clients`                                             | `testcasesketch` | 0             |
 | `testing.testcasesketch.transform-network-data-degrades-udm-health-independently-when-health-call-fails`                            | `testcasesketch` | 0             |
-| `testing.testcasesketch.transform-network-data-degrades-udm-ips-gracefully-when-ips-returns-404-site-slug-bug`                      | `testcasesketch` | 0             |
-| `testing.testcasesketch.transform-network-data-extracts-gateway-cpu-and-mem-from-gw-system-stats`                                   | `testcasesketch` | 0             |
-| `testing.testcasesketch.transform-network-data-maps-ips-event-severity-from-priority`                                               | `testcasesketch` | 0             |
+| `testing.testcasesketch.transform-network-data-degrades-udm-ips-gracefully-when-the-ips-call-fails`                                 | `testcasesketch` | 0             |
+| `testing.testcasesketch.transform-network-data-extracts-gateway-cpu-and-mem-from-the-wan-subsystems-gw-system-stats`                | `testcasesketch` | 0             |
+| `testing.testcasesketch.transform-network-data-lists-every-client-busiest-first-with-its-network-and-ap`                            | `testcasesketch` | 0             |
 | `testing.testcasesketch.transform-network-data-maps-lan-subsystem-with-error-status-and-disconnected-switches`                      | `testcasesketch` | 0             |
-| `testing.testcasesketch.transform-network-data-maps-network-event-type-from-key-pattern`                                            | `testcasesketch` | 0             |
 | `testing.testcasesketch.transform-network-data-maps-vpn-active-and-total-peer-counts`                                               | `testcasesketch` | 0             |
 | `testing.testcasesketch.transform-network-data-maps-wan-subsystem-latency-and-client-count`                                         | `testcasesketch` | 0             |
 | `testing.testcasesketch.transform-network-data-maps-wlan-subsystem-with-error-status-and-disconnected-count`                        | `testcasesketch` | 0             |
 | `testing.testcasesketch.transform-network-data-maps-www-latency`                                                                    | `testcasesketch` | 0             |
+| `testing.testcasesketch.transform-network-data-reads-ips-detections-as-the-tool-returns-them`                                       | `testcasesketch` | 0             |
+| `testing.testcasesketch.transform-network-data-reads-network-events-as-the-tool-returns-them`                                       | `testcasesketch` | 0             |
+| `testing.testcasesketch.transform-network-data-reads-null-fields-the-tools-return-for-wired-and-ip-less-clients-and-events`         | `testcasesketch` | 0             |
 | `testing.testcasesketch.transform-network-data-returns-empty-ips-events-and-events-arrays-when-both-fail`                           | `testcasesketch` | 0             |
 | `testing.testcasesketch.transform-network-data-returns-no-degraded-sources-when-all-calls-succeed`                                  | `testcasesketch` | 0             |
 | `testing.testcasesketch.transform-network-data-sorts-top-talkers-by-total-bytes-descending`                                         | `testcasesketch` | 0             |
@@ -238,6 +250,7 @@ flowchart TB
   testing["Testing"]
   testing --> api
   testing --> application
+  testing --> ux
   class testing current
 ```
 
@@ -322,11 +335,14 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationcomponent` | `testing.testcasesketch.metricbeat-client-get-memory-history-queries-with-memory-metricset-and-correct-field`                       | `application.applicationcomponent.metricbeat-client`     | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.normalize-log-level-maps-s-to-s`                                                                            | `application.applicationfunction.transform-log-records`  | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.normalize-log-level-treats-null-and-undefined-severity-as-info`                                             | `application.applicationfunction.transform-log-records`  | `application` | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                       | `testing.testcasesketch.other-events-leaves-out-the-security-alerts-which-are-the-ips-detections`                                   | `ux.subview.security-panel`                              | `ux`          | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.parse-log-timestamp-parses-iso-8601-strings-to-epoch-ms`                                                    | `application.applicationfunction.transform-log-records`  | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.parse-log-timestamp-returns-null-for-missing-or-unparsable-values`                                          | `application.applicationfunction.transform-log-records`  | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationcomponent` | `testing.testcasesketch.parse-port-mapping-reads-published-ports-with-and-without-a-bind-address`                                   | `application.applicationcomponent.dashboard-client`      | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationcomponent` | `testing.testcasesketch.parse-port-mapping-skips-ports-that-are-exposed-but-not-published`                                          | `application.applicationcomponent.dashboard-client`      | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.relationships-of-lists-both-directions-with-a-readable-predicate`                                           | `application.applicationfunction.relationships-of`       | `application` | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                       | `testing.testcasesketch.security-panel-does-not-name-a-client-with-no-ip-as-the-target-of-a-detection-with-no-destination`          | `ux.subview.security-panel`                              | `ux`          | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                       | `testing.testcasesketch.security-panel-names-each-end-of-a-detection-when-it-is-a-known-client`                                     | `ux.subview.security-panel`                              | `ux`          | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`                    | `testing.testcasesketch.server-routes-cache-behavior-passes-correct-cache-ttl-for-cluster-endpoint`                                 | `api.operation.get-api-cluster`                          | `api`         | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`                    | `testing.testcasesketch.server-routes-cache-behavior-passes-correct-cache-ttl-for-docker-endpoint`                                  | `api.operation.get-api-docker`                           | `api`         | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`                    | `testing.testcasesketch.server-routes-cache-behavior-passes-correct-cache-ttl-for-network-endpoint`                                 | `api.operation.get-api-network`                          | `api`         | `tests`   | many-to-many | medium   |
@@ -362,6 +378,13 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationcomponent` | `testing.testcasesketch.time-ago-formats-recent-and-older-times`                                                                    | `application.applicationcomponent.dashboard-client`      | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationcomponent` | `testing.testcasesketch.time-ago-returns-a-dash-for-missing-or-invalid-times`                                                       | `application.applicationcomponent.dashboard-client`      | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.to-graph-puts-the-layer-and-status-on-node-attributes-and-the-kind-on-edge-attributes`                      | `application.applicationfunction.to-graph`               | `application` | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.to-iso-gives-an-empty-string-for-a-missing-or-unreadable-time`                                              | `application.applicationfunction.transform-network-data` | `application` | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.to-iso-reads-epoch-milliseconds-epoch-seconds-and-iso-strings`                                              | `application.applicationfunction.transform-network-data` | `application` | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.to-lan-graph-draws-a-detection-a-client-sent-from-the-client-to-the-outside-address`                        | `application.applicationfunction.to-lan-graph`           | `application` | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.to-lan-graph-draws-an-ips-detection-to-the-client-it-hit`                                                   | `application.applicationfunction.to-lan-graph`           | `application` | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.to-lan-graph-gives-every-node-and-edge-a-unique-id`                                                         | `application.applicationfunction.to-lan-graph`           | `application` | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.to-lan-graph-groups-clients-by-network-under-the-udm-and-weights-them-by-traffic`                           | `application.applicationfunction.to-lan-graph`           | `application` | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.to-lan-graph-keeps-the-layout-key-when-only-byte-counters-move-a-little`                                    | `application.applicationfunction.to-lan-graph`           | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.transform-log-records-accepts-a-bare-array`                                                                 | `application.applicationfunction.transform-log-records`  | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.transform-log-records-builds-ids-from-timestamp-and-service-when-there-is-no-trace`                         | `application.applicationfunction.transform-log-records`  | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.transform-log-records-falls-back-to-now-only-when-the-timestamp-is-missing-or-unparsable`                   | `application.applicationfunction.transform-log-records`  | `application` | `tests`   | many-to-many | medium   |
@@ -382,15 +405,17 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.transform-network-data-builds-subsystems-in-canonical-order-wan-wlan-lan-vpn-www`                           | `application.applicationfunction.transform-network-data` | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.transform-network-data-counts-total-wired-and-wireless-clients`                                             | `application.applicationfunction.transform-network-data` | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.transform-network-data-degrades-udm-health-independently-when-health-call-fails`                            | `application.applicationfunction.transform-network-data` | `application` | `tests`   | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.transform-network-data-degrades-udm-ips-gracefully-when-ips-returns-404-site-slug-bug`                      | `application.applicationfunction.transform-network-data` | `application` | `tests`   | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.transform-network-data-extracts-gateway-cpu-and-mem-from-gw-system-stats`                                   | `application.applicationfunction.transform-network-data` | `application` | `tests`   | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.transform-network-data-maps-ips-event-severity-from-priority`                                               | `application.applicationfunction.transform-network-data` | `application` | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.transform-network-data-degrades-udm-ips-gracefully-when-the-ips-call-fails`                                 | `application.applicationfunction.transform-network-data` | `application` | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.transform-network-data-extracts-gateway-cpu-and-mem-from-the-wan-subsystems-gw-system-stats`                | `application.applicationfunction.transform-network-data` | `application` | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.transform-network-data-lists-every-client-busiest-first-with-its-network-and-ap`                            | `application.applicationfunction.transform-network-data` | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.transform-network-data-maps-lan-subsystem-with-error-status-and-disconnected-switches`                      | `application.applicationfunction.transform-network-data` | `application` | `tests`   | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.transform-network-data-maps-network-event-type-from-key-pattern`                                            | `application.applicationfunction.transform-network-data` | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.transform-network-data-maps-vpn-active-and-total-peer-counts`                                               | `application.applicationfunction.transform-network-data` | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.transform-network-data-maps-wan-subsystem-latency-and-client-count`                                         | `application.applicationfunction.transform-network-data` | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.transform-network-data-maps-wlan-subsystem-with-error-status-and-disconnected-count`                        | `application.applicationfunction.transform-network-data` | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.transform-network-data-maps-www-latency`                                                                    | `application.applicationfunction.transform-network-data` | `application` | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.transform-network-data-reads-ips-detections-as-the-tool-returns-them`                                       | `application.applicationfunction.transform-network-data` | `application` | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.transform-network-data-reads-network-events-as-the-tool-returns-them`                                       | `application.applicationfunction.transform-network-data` | `application` | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.transform-network-data-reads-null-fields-the-tools-return-for-wired-and-ip-less-clients-and-events`         | `application.applicationfunction.transform-network-data` | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.transform-network-data-returns-empty-ips-events-and-events-arrays-when-both-fail`                           | `application.applicationfunction.transform-network-data` | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.transform-network-data-returns-no-degraded-sources-when-all-calls-succeed`                                  | `application.applicationfunction.transform-network-data` | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.transform-network-data-sorts-top-talkers-by-total-bytes-descending`                                         | `application.applicationfunction.transform-network-data` | `application` | `tests`   | many-to-many | medium   |
@@ -1819,6 +1844,24 @@ flowchart TB
 | ----------- | ------------------------------------------------------- | --------- | --------- |
 | inter-layer | `application.applicationfunction.transform-log-records` | `tests`   | outbound  |
 
+### otherEvents &gt; leaves out the SECURITY alerts, which are the IPS detections {#otherevents-leaves-out-the-security-alerts-which-are-the-ips-detections}
+
+**ID**: `testing.testcasesketch.other-events-leaves-out-the-security-alerts-which-are-the-ips-detections`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.subview.security-panel` | `tests`   | outbound  |
+
 ### parseLogTimestamp &gt; parses ISO 8601 strings to epoch ms {#parselogtimestamp-parses-iso-8601-strings-to-epoch-ms}
 
 **ID**: `testing.testcasesketch.parse-log-timestamp-parses-iso-8601-strings-to-epoch-ms`
@@ -1908,6 +1951,42 @@ flowchart TB
 | Type        | Related Element                                    | Predicate | Direction |
 | ----------- | -------------------------------------------------- | --------- | --------- |
 | inter-layer | `application.applicationfunction.relationships-of` | `tests`   | outbound  |
+
+### SecurityPanel &gt; does not name a client with no IP as the target of a detection with no destination {#securitypanel-does-not-name-a-client-with-no-ip-as-the-target-of-a-detection-with-no-destination}
+
+**ID**: `testing.testcasesketch.security-panel-does-not-name-a-client-with-no-ip-as-the-target-of-a-detection-with-no-destination`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.subview.security-panel` | `tests`   | outbound  |
+
+### SecurityPanel &gt; names each end of a detection when it is a known client {#securitypanel-names-each-end-of-a-detection-when-it-is-a-known-client}
+
+**ID**: `testing.testcasesketch.security-panel-names-each-end-of-a-detection-when-it-is-a-known-client`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.subview.security-panel` | `tests`   | outbound  |
 
 ### Server Routes &gt; Cache behavior &gt; passes correct cache TTL for cluster endpoint {#server-routes-cache-behavior-passes-correct-cache-ttl-for-cluster-endpoint}
 
@@ -2539,6 +2618,136 @@ flowchart TB
 | ----------- | ------------------------------------------ | --------- | --------- |
 | inter-layer | `application.applicationfunction.to-graph` | `tests`   | outbound  |
 
+### toIso &gt; gives an empty string for a missing or unreadable time {#toiso-gives-an-empty-string-for-a-missing-or-unreadable-time}
+
+**ID**: `testing.testcasesketch.to-iso-gives-an-empty-string-for-a-missing-or-unreadable-time`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                          | Predicate | Direction |
+| ----------- | -------------------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationfunction.transform-network-data` | `tests`   | outbound  |
+
+### toIso &gt; reads epoch milliseconds, epoch seconds and ISO strings {#toiso-reads-epoch-milliseconds-epoch-seconds-and-iso-strings}
+
+**ID**: `testing.testcasesketch.to-iso-reads-epoch-milliseconds-epoch-seconds-and-iso-strings`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                          | Predicate | Direction |
+| ----------- | -------------------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationfunction.transform-network-data` | `tests`   | outbound  |
+
+### toLanGraph &gt; draws a detection a client sent from the client to the outside address {#tolangraph-draws-a-detection-a-client-sent-from-the-client-to-the-outside-address}
+
+**ID**: `testing.testcasesketch.to-lan-graph-draws-a-detection-a-client-sent-from-the-client-to-the-outside-address`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                | Predicate | Direction |
+| ----------- | ---------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationfunction.to-lan-graph` | `tests`   | outbound  |
+
+### toLanGraph draws an IPS detection to the client it hit {#tolangraph-draws-an-ips-detection-to-the-client-it-hit}
+
+**ID**: `testing.testcasesketch.to-lan-graph-draws-an-ips-detection-to-the-client-it-hit`
+
+**Type**: `testcasesketch`
+
+An IPS event whose destination IP is a known client adds a source node and an edge to that client; one with an unknown target attaches to the UDM.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                | Predicate | Direction |
+| ----------- | ---------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationfunction.to-lan-graph` | `tests`   | outbound  |
+
+### toLanGraph &gt; gives every node and edge a unique id {#tolangraph-gives-every-node-and-edge-a-unique-id}
+
+**ID**: `testing.testcasesketch.to-lan-graph-gives-every-node-and-edge-a-unique-id`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                | Predicate | Direction |
+| ----------- | ---------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationfunction.to-lan-graph` | `tests`   | outbound  |
+
+### toLanGraph groups clients by network under the UDM and weights them by traffic {#tolangraph-groups-clients-by-network-under-the-udm-and-weights-them-by-traffic}
+
+**ID**: `testing.testcasesketch.to-lan-graph-groups-clients-by-network-under-the-udm-and-weights-them-by-traffic`
+
+**Type**: `testcasesketch`
+
+Given clients on two networks, one wired and one Wi-Fi, the graph has the UDM, one node per network and each client under its network with weight from bytes.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                | Predicate | Direction |
+| ----------- | ---------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationfunction.to-lan-graph` | `tests`   | outbound  |
+
+### toLanGraph &gt; keeps the layout key when only byte counters move a little {#tolangraph-keeps-the-layout-key-when-only-byte-counters-move-a-little}
+
+**ID**: `testing.testcasesketch.to-lan-graph-keeps-the-layout-key-when-only-byte-counters-move-a-little`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                | Predicate | Direction |
+| ----------- | ---------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationfunction.to-lan-graph` | `tests`   | outbound  |
+
 ### transformLogRecords &gt; accepts a bare array {#transformlogrecords-accepts-a-bare-array}
 
 **ID**: `testing.testcasesketch.transform-log-records-accepts-a-bare-array`
@@ -2899,27 +3108,9 @@ flowchart TB
 | ----------- | -------------------------------------------------------- | --------- | --------- |
 | inter-layer | `application.applicationfunction.transform-network-data` | `tests`   | outbound  |
 
-### transformNetworkData &gt; degrades udm-ips gracefully when IPS returns 404 (site-slug bug) {#transformnetworkdata-degrades-udm-ips-gracefully-when-ips-returns-404-site-slug-bug}
+### transformNetworkData &gt; degrades udm-ips gracefully when the IPS call fails {#transformnetworkdata-degrades-udm-ips-gracefully-when-the-ips-call-fails}
 
-**ID**: `testing.testcasesketch.transform-network-data-degrades-udm-ips-gracefully-when-ips-returns-404-site-slug-bug`
-
-**Type**: `testcasesketch`
-
-#### Attributes
-
-| Name   | Value     |
-| ------ | --------- |
-| status | automated |
-
-#### Relationships
-
-| Type        | Related Element                                          | Predicate | Direction |
-| ----------- | -------------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationfunction.transform-network-data` | `tests`   | outbound  |
-
-### transformNetworkData &gt; extracts gateway CPU and mem from gw_system-stats {#transformnetworkdata-extracts-gateway-cpu-and-mem-from-gw-system-stats}
-
-**ID**: `testing.testcasesketch.transform-network-data-extracts-gateway-cpu-and-mem-from-gw-system-stats`
+**ID**: `testing.testcasesketch.transform-network-data-degrades-udm-ips-gracefully-when-the-ips-call-fails`
 
 **Type**: `testcasesketch`
 
@@ -2935,9 +3126,27 @@ flowchart TB
 | ----------- | -------------------------------------------------------- | --------- | --------- |
 | inter-layer | `application.applicationfunction.transform-network-data` | `tests`   | outbound  |
 
-### transformNetworkData &gt; maps IPS event severity from priority {#transformnetworkdata-maps-ips-event-severity-from-priority}
+### transformNetworkData &gt; extracts gateway CPU and mem from the wan subsystem's gw_system-stats {#transformnetworkdata-extracts-gateway-cpu-and-mem-from-the-wan-subsystem-s-gw-system-stats}
 
-**ID**: `testing.testcasesketch.transform-network-data-maps-ips-event-severity-from-priority`
+**ID**: `testing.testcasesketch.transform-network-data-extracts-gateway-cpu-and-mem-from-the-wan-subsystems-gw-system-stats`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                          | Predicate | Direction |
+| ----------- | -------------------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationfunction.transform-network-data` | `tests`   | outbound  |
+
+### transformNetworkData &gt; lists every client busiest first, with its network and AP {#transformnetworkdata-lists-every-client-busiest-first-with-its-network-and-ap}
+
+**ID**: `testing.testcasesketch.transform-network-data-lists-every-client-busiest-first-with-its-network-and-ap`
 
 **Type**: `testcasesketch`
 
@@ -2956,24 +3165,6 @@ flowchart TB
 ### transformNetworkData &gt; maps LAN subsystem with error status and disconnected switches {#transformnetworkdata-maps-lan-subsystem-with-error-status-and-disconnected-switches}
 
 **ID**: `testing.testcasesketch.transform-network-data-maps-lan-subsystem-with-error-status-and-disconnected-switches`
-
-**Type**: `testcasesketch`
-
-#### Attributes
-
-| Name   | Value     |
-| ------ | --------- |
-| status | automated |
-
-#### Relationships
-
-| Type        | Related Element                                          | Predicate | Direction |
-| ----------- | -------------------------------------------------------- | --------- | --------- |
-| inter-layer | `application.applicationfunction.transform-network-data` | `tests`   | outbound  |
-
-### transformNetworkData &gt; maps network event type from key pattern {#transformnetworkdata-maps-network-event-type-from-key-pattern}
-
-**ID**: `testing.testcasesketch.transform-network-data-maps-network-event-type-from-key-pattern`
 
 **Type**: `testcasesketch`
 
@@ -3046,6 +3237,60 @@ flowchart TB
 ### transformNetworkData &gt; maps WWW latency {#transformnetworkdata-maps-www-latency}
 
 **ID**: `testing.testcasesketch.transform-network-data-maps-www-latency`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                          | Predicate | Direction |
+| ----------- | -------------------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationfunction.transform-network-data` | `tests`   | outbound  |
+
+### transformNetworkData &gt; reads IPS detections as the tool returns them {#transformnetworkdata-reads-ips-detections-as-the-tool-returns-them}
+
+**ID**: `testing.testcasesketch.transform-network-data-reads-ips-detections-as-the-tool-returns-them`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                          | Predicate | Direction |
+| ----------- | -------------------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationfunction.transform-network-data` | `tests`   | outbound  |
+
+### transformNetworkData &gt; reads network events as the tool returns them {#transformnetworkdata-reads-network-events-as-the-tool-returns-them}
+
+**ID**: `testing.testcasesketch.transform-network-data-reads-network-events-as-the-tool-returns-them`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                          | Predicate | Direction |
+| ----------- | -------------------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationfunction.transform-network-data` | `tests`   | outbound  |
+
+### transformNetworkData &gt; reads null fields the tools return for wired and IP-less clients and events {#transformnetworkdata-reads-null-fields-the-tools-return-for-wired-and-ip-less-clients-and-events}
+
+**ID**: `testing.testcasesketch.transform-network-data-reads-null-fields-the-tools-return-for-wired-and-ip-less-clients-and-events`
 
 **Type**: `testcasesketch`
 
@@ -3765,4 +4010,4 @@ flowchart TB
 
 ---
 
-Generated: 2026-12-01T18:48:49.078Z | Model Version: 0.1.0
+Generated: 2026-12-01T21:25:56.899Z | Model Version: 0.1.0

@@ -16,11 +16,11 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 31    |
-| Intra-Layer Relationships | 42    |
-| Inter-Layer Relationships | 222   |
-| Inbound Relationships     | 178   |
-| Outbound Relationships    | 44    |
+| Elements                  | 32    |
+| Intra-Layer Relationships | 44    |
+| Inter-Layer Relationships | 233   |
+| Inbound Relationships     | 187   |
+| Outbound Relationships    | 46    |
 
 **Cross-Layer References**:
 
@@ -33,7 +33,7 @@ Application components, services, and interactions.
 
 | Element                                                   | Type                   | Relationships |
 | --------------------------------------------------------- | ---------------------- | ------------- |
-| `application.applicationcomponent.dashboard-client`       | `applicationcomponent` | 11            |
+| `application.applicationcomponent.dashboard-client`       | `applicationcomponent` | 12            |
 | `application.applicationcomponent.dashboard-server`       | `applicationcomponent` | 15            |
 | `application.applicationcomponent.elasti-flow-client`     | `applicationcomponent` | 2             |
 | `application.applicationcomponent.homelab-data-mcp`       | `applicationcomponent` | 1             |
@@ -46,6 +46,7 @@ Application components, services, and interactions.
 | `application.applicationfunction.record-wan-sample`       | `applicationfunction`  | 3             |
 | `application.applicationfunction.relationships-of`        | `applicationfunction`  | 1             |
 | `application.applicationfunction.to-graph`                | `applicationfunction`  | 1             |
+| `application.applicationfunction.to-lan-graph`            | `applicationfunction`  | 2             |
 | `application.applicationfunction.transform-docker-data`   | `applicationfunction`  | 2             |
 | `application.applicationfunction.transform-log-records`   | `applicationfunction`  | 2             |
 | `application.applicationfunction.transform-metrics`       | `applicationfunction`  | 4             |
@@ -60,7 +61,7 @@ Application components, services, and interactions.
 | `application.applicationservice.cluster-service`          | `applicationservice`   | 2             |
 | `application.applicationservice.docker-inventory-service` | `applicationservice`   | 2             |
 | `application.applicationservice.logs-service`             | `applicationservice`   | 2             |
-| `application.applicationservice.network-service`          | `applicationservice`   | 2             |
+| `application.applicationservice.network-service`          | `applicationservice`   | 3             |
 | `application.applicationservice.status-service`           | `applicationservice`   | 2             |
 | `application.applicationservice.storage-service`          | `applicationservice`   | 1             |
 | `application.applicationservice.topology-service`         | `applicationservice`   | 3             |
@@ -125,6 +126,7 @@ flowchart TB
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-topology`                                                                                    | `data-model.objectschema.topology-edge`                   | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-topology`                                                                                    | `data-model.objectschema.topology-node`                   | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.load-manifest`                                                                                     | `data-model.objectschema.edge-manifest`                   | `data-model`  | `accesses`   | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.to-lan-graph`                                                                                      | `data-model.objectschema.network-data`                    | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-docker-data`                                                                             | `data-model.objectschema.docker-data`                     | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-log-records`                                                                             | `data-model.objectschema.logs-data`                       | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-metrics`                                                                                 | `data-model.objectschema.app`                             | `data-model`  | `accesses`   | many-to-many | medium   |
@@ -150,6 +152,7 @@ flowchart TB
 | `application.applicationservice.realizes.motivation.goal`           | `application.applicationservice.logs-service`                                                                                       | `motivation.goal.see-homelab-health-from-real-data`       | `motivation`  | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view`                     | `application.applicationservice.logs-service`                                                                                       | `ux.view.logs-view`                                       | `ux`          | `serves`     | many-to-many | medium   |
 | `application.applicationservice.realizes.motivation.goal`           | `application.applicationservice.network-service`                                                                                    | `motivation.goal.see-homelab-health-from-real-data`       | `motivation`  | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view`                     | `application.applicationservice.network-service`                                                                                    | `ux.view.network-view`                                    | `ux`          | `serves`     | many-to-many | medium   |
 | `application.applicationservice.realizes.motivation.goal`           | `application.applicationservice.status-service`                                                                                     | `motivation.goal.see-homelab-health-from-real-data`       | `motivation`  | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.storage-service`                                                                                    | `data-model.objectschema.storage-data`                    | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.realizes.motivation.goal`           | `application.applicationservice.storage-service`                                                                                    | `motivation.goal.see-homelab-health-from-real-data`       | `motivation`  | `realizes`   | many-to-many | medium   |
@@ -251,6 +254,13 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationcomponent`     | `testing.testcasesketch.time-ago-formats-recent-and-older-times`                                                                    | `application.applicationcomponent.dashboard-client`       | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationcomponent`     | `testing.testcasesketch.time-ago-returns-a-dash-for-missing-or-invalid-times`                                                       | `application.applicationcomponent.dashboard-client`       | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.to-graph-puts-the-layer-and-status-on-node-attributes-and-the-kind-on-edge-attributes`                      | `application.applicationfunction.to-graph`                | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.to-iso-gives-an-empty-string-for-a-missing-or-unreadable-time`                                              | `application.applicationfunction.transform-network-data`  | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.to-iso-reads-epoch-milliseconds-epoch-seconds-and-iso-strings`                                              | `application.applicationfunction.transform-network-data`  | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.to-lan-graph-draws-a-detection-a-client-sent-from-the-client-to-the-outside-address`                        | `application.applicationfunction.to-lan-graph`            | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.to-lan-graph-draws-an-ips-detection-to-the-client-it-hit`                                                   | `application.applicationfunction.to-lan-graph`            | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.to-lan-graph-gives-every-node-and-edge-a-unique-id`                                                         | `application.applicationfunction.to-lan-graph`            | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.to-lan-graph-groups-clients-by-network-under-the-udm-and-weights-them-by-traffic`                           | `application.applicationfunction.to-lan-graph`            | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.to-lan-graph-keeps-the-layout-key-when-only-byte-counters-move-a-little`                                    | `application.applicationfunction.to-lan-graph`            | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.transform-log-records-accepts-a-bare-array`                                                                 | `application.applicationfunction.transform-log-records`   | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.transform-log-records-builds-ids-from-timestamp-and-service-when-there-is-no-trace`                         | `application.applicationfunction.transform-log-records`   | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.transform-log-records-falls-back-to-now-only-when-the-timestamp-is-missing-or-unparsable`                   | `application.applicationfunction.transform-log-records`   | `application` | `tests`      | many-to-many | medium   |
@@ -271,15 +281,17 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.transform-network-data-builds-subsystems-in-canonical-order-wan-wlan-lan-vpn-www`                           | `application.applicationfunction.transform-network-data`  | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.transform-network-data-counts-total-wired-and-wireless-clients`                                             | `application.applicationfunction.transform-network-data`  | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.transform-network-data-degrades-udm-health-independently-when-health-call-fails`                            | `application.applicationfunction.transform-network-data`  | `application` | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.transform-network-data-degrades-udm-ips-gracefully-when-ips-returns-404-site-slug-bug`                      | `application.applicationfunction.transform-network-data`  | `application` | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.transform-network-data-extracts-gateway-cpu-and-mem-from-gw-system-stats`                                   | `application.applicationfunction.transform-network-data`  | `application` | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.transform-network-data-maps-ips-event-severity-from-priority`                                               | `application.applicationfunction.transform-network-data`  | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.transform-network-data-degrades-udm-ips-gracefully-when-the-ips-call-fails`                                 | `application.applicationfunction.transform-network-data`  | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.transform-network-data-extracts-gateway-cpu-and-mem-from-the-wan-subsystems-gw-system-stats`                | `application.applicationfunction.transform-network-data`  | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.transform-network-data-lists-every-client-busiest-first-with-its-network-and-ap`                            | `application.applicationfunction.transform-network-data`  | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.transform-network-data-maps-lan-subsystem-with-error-status-and-disconnected-switches`                      | `application.applicationfunction.transform-network-data`  | `application` | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.transform-network-data-maps-network-event-type-from-key-pattern`                                            | `application.applicationfunction.transform-network-data`  | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.transform-network-data-maps-vpn-active-and-total-peer-counts`                                               | `application.applicationfunction.transform-network-data`  | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.transform-network-data-maps-wan-subsystem-latency-and-client-count`                                         | `application.applicationfunction.transform-network-data`  | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.transform-network-data-maps-wlan-subsystem-with-error-status-and-disconnected-count`                        | `application.applicationfunction.transform-network-data`  | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.transform-network-data-maps-www-latency`                                                                    | `application.applicationfunction.transform-network-data`  | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.transform-network-data-reads-ips-detections-as-the-tool-returns-them`                                       | `application.applicationfunction.transform-network-data`  | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.transform-network-data-reads-network-events-as-the-tool-returns-them`                                       | `application.applicationfunction.transform-network-data`  | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.transform-network-data-reads-null-fields-the-tools-return-for-wired-and-ip-less-clients-and-events`         | `application.applicationfunction.transform-network-data`  | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.transform-network-data-returns-empty-ips-events-and-events-arrays-when-both-fail`                           | `application.applicationfunction.transform-network-data`  | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.transform-network-data-returns-no-degraded-sources-when-all-calls-succeed`                                  | `application.applicationfunction.transform-network-data`  | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.transform-network-data-sorts-top-talkers-by-total-bytes-descending`                                         | `application.applicationfunction.transform-network-data`  | `application` | `tests`      | many-to-many | medium   |
@@ -364,6 +376,7 @@ React SPA built with Vite; polls the server's /api endpoints with React Query.
 | intra-layer | `application.applicationfunction.fetch-json`                                                              | `assigned-to` | outbound  |
 | intra-layer | `application.applicationfunction.relationships-of`                                                        | `assigned-to` | outbound  |
 | intra-layer | `application.applicationfunction.to-graph`                                                                | `assigned-to` | outbound  |
+| intra-layer | `application.applicationfunction.to-lan-graph`                                                            | `assigned-to` | outbound  |
 | intra-layer | `application.applicationfunction.use-cluster`                                                             | `assigned-to` | outbound  |
 | intra-layer | `application.applicationfunction.use-docker`                                                              | `assigned-to` | outbound  |
 | intra-layer | `application.applicationfunction.use-logs`                                                                | `assigned-to` | outbound  |
@@ -713,6 +726,27 @@ Maps the topology model onto Heimdall GraphCanvas nodes and edges: layer attribu
 | inter-layer | `testing.testcasesketch.to-graph-puts-the-layer-and-status-on-node-attributes-and-the-kind-on-edge-attributes` | `tests`       | inbound   |
 | intra-layer | `application.applicationcomponent.dashboard-client`                                                            | `assigned-to` | inbound   |
 
+### toLanGraph {#tolangraph}
+
+**ID**: `application.applicationfunction.to-lan-graph`
+
+**Type**: `applicationfunction`
+
+Client function that turns NETWORK_DATA into the LAN map's nodes and edges: structural edges UDM → network → client, client weight from traffic, and IPS edges from source to target.
+
+#### Relationships
+
+| Type        | Related Element                                                                                              | Predicate     | Direction |
+| ----------- | ------------------------------------------------------------------------------------------------------------ | ------------- | --------- |
+| inter-layer | `data-model.objectschema.network-data`                                                                       | `accesses`    | outbound  |
+| inter-layer | `testing.testcasesketch.to-lan-graph-draws-a-detection-a-client-sent-from-the-client-to-the-outside-address` | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.to-lan-graph-draws-an-ips-detection-to-the-client-it-hit`                            | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.to-lan-graph-gives-every-node-and-edge-a-unique-id`                                  | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.to-lan-graph-groups-clients-by-network-under-the-udm-and-weights-them-by-traffic`    | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.to-lan-graph-keeps-the-layout-key-when-only-byte-counters-move-a-little`             | `tests`       | inbound   |
+| intra-layer | `application.applicationcomponent.dashboard-client`                                                          | `assigned-to` | inbound   |
+| intra-layer | `application.applicationservice.network-service`                                                             | `serves`      | inbound   |
+
 ### transformDockerData {#transformdockerdata}
 
 **ID**: `application.applicationfunction.transform-docker-data`
@@ -801,30 +835,34 @@ Builds the cluster payload: host metrics and offline state from Metricbeat, gate
 
 **Type**: `applicationfunction`
 
-Builds the network payload: UDM subsystems, clients, IPS and network events.
+Builds the network payload from the UDM tools' real output: subsystems, gateway CPU and memory (from the WAN subsystem), clients with their network and AP, IPS detections and network events.
 
 #### Relationships
 
-| Type        | Related Element                                                                                                | Predicate     | Direction |
-| ----------- | -------------------------------------------------------------------------------------------------------------- | ------------- | --------- |
-| inter-layer | `data-model.objectschema.network-data`                                                                         | `accesses`    | outbound  |
-| inter-layer | `testing.testcasesketch.transform-network-data-builds-subsystems-in-canonical-order-wan-wlan-lan-vpn-www`      | `tests`       | inbound   |
-| inter-layer | `testing.testcasesketch.transform-network-data-counts-total-wired-and-wireless-clients`                        | `tests`       | inbound   |
-| inter-layer | `testing.testcasesketch.transform-network-data-degrades-udm-health-independently-when-health-call-fails`       | `tests`       | inbound   |
-| inter-layer | `testing.testcasesketch.transform-network-data-degrades-udm-ips-gracefully-when-ips-returns-404-site-slug-bug` | `tests`       | inbound   |
-| inter-layer | `testing.testcasesketch.transform-network-data-extracts-gateway-cpu-and-mem-from-gw-system-stats`              | `tests`       | inbound   |
-| inter-layer | `testing.testcasesketch.transform-network-data-maps-ips-event-severity-from-priority`                          | `tests`       | inbound   |
-| inter-layer | `testing.testcasesketch.transform-network-data-maps-lan-subsystem-with-error-status-and-disconnected-switches` | `tests`       | inbound   |
-| inter-layer | `testing.testcasesketch.transform-network-data-maps-network-event-type-from-key-pattern`                       | `tests`       | inbound   |
-| inter-layer | `testing.testcasesketch.transform-network-data-maps-vpn-active-and-total-peer-counts`                          | `tests`       | inbound   |
-| inter-layer | `testing.testcasesketch.transform-network-data-maps-wan-subsystem-latency-and-client-count`                    | `tests`       | inbound   |
-| inter-layer | `testing.testcasesketch.transform-network-data-maps-wlan-subsystem-with-error-status-and-disconnected-count`   | `tests`       | inbound   |
-| inter-layer | `testing.testcasesketch.transform-network-data-maps-www-latency`                                               | `tests`       | inbound   |
-| inter-layer | `testing.testcasesketch.transform-network-data-returns-empty-ips-events-and-events-arrays-when-both-fail`      | `tests`       | inbound   |
-| inter-layer | `testing.testcasesketch.transform-network-data-returns-no-degraded-sources-when-all-calls-succeed`             | `tests`       | inbound   |
-| inter-layer | `testing.testcasesketch.transform-network-data-sorts-top-talkers-by-total-bytes-descending`                    | `tests`       | inbound   |
-| intra-layer | `application.applicationcomponent.dashboard-server`                                                            | `assigned-to` | inbound   |
-| intra-layer | `application.applicationservice.network-service`                                                               | `realizes`    | outbound  |
+| Type        | Related Element                                                                                                             | Predicate     | Direction |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------- | ------------- | --------- |
+| inter-layer | `data-model.objectschema.network-data`                                                                                      | `accesses`    | outbound  |
+| inter-layer | `testing.testcasesketch.to-iso-gives-an-empty-string-for-a-missing-or-unreadable-time`                                      | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.to-iso-reads-epoch-milliseconds-epoch-seconds-and-iso-strings`                                      | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.transform-network-data-builds-subsystems-in-canonical-order-wan-wlan-lan-vpn-www`                   | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.transform-network-data-counts-total-wired-and-wireless-clients`                                     | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.transform-network-data-degrades-udm-health-independently-when-health-call-fails`                    | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.transform-network-data-degrades-udm-ips-gracefully-when-the-ips-call-fails`                         | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.transform-network-data-extracts-gateway-cpu-and-mem-from-the-wan-subsystems-gw-system-stats`        | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.transform-network-data-lists-every-client-busiest-first-with-its-network-and-ap`                    | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.transform-network-data-maps-lan-subsystem-with-error-status-and-disconnected-switches`              | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.transform-network-data-maps-vpn-active-and-total-peer-counts`                                       | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.transform-network-data-maps-wan-subsystem-latency-and-client-count`                                 | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.transform-network-data-maps-wlan-subsystem-with-error-status-and-disconnected-count`                | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.transform-network-data-maps-www-latency`                                                            | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.transform-network-data-reads-ips-detections-as-the-tool-returns-them`                               | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.transform-network-data-reads-network-events-as-the-tool-returns-them`                               | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.transform-network-data-reads-null-fields-the-tools-return-for-wired-and-ip-less-clients-and-events` | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.transform-network-data-returns-empty-ips-events-and-events-arrays-when-both-fail`                   | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.transform-network-data-returns-no-degraded-sources-when-all-calls-succeed`                          | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.transform-network-data-sorts-top-talkers-by-total-bytes-descending`                                 | `tests`       | inbound   |
+| intra-layer | `application.applicationcomponent.dashboard-server`                                                                         | `assigned-to` | inbound   |
+| intra-layer | `application.applicationservice.network-service`                                                                            | `realizes`    | outbound  |
 
 ### useCluster {#usecluster}
 
@@ -1034,7 +1072,9 @@ UDM subsystems, clients, IPS and network events. No view reads it today: useNetw
 | ----------- | -------------------------------------------------------- | ------------ | --------- |
 | inter-layer | `api.operation.get-api-network`                          | `references` | inbound   |
 | inter-layer | `motivation.goal.see-homelab-health-from-real-data`      | `realizes`   | outbound  |
+| inter-layer | `ux.view.network-view`                                   | `serves`     | outbound  |
 | intra-layer | `application.applicationfunction.transform-network-data` | `realizes`   | inbound   |
+| intra-layer | `application.applicationfunction.to-lan-graph`           | `serves`     | outbound  |
 | intra-layer | `application.applicationfunction.use-network`            | `serves`     | outbound  |
 
 ### Status service {#status-service}
@@ -1111,4 +1151,4 @@ The topology model: nodes, edges, health and traffic.
 
 ---
 
-Generated: 2026-12-01T18:48:49.078Z | Model Version: 0.1.0
+Generated: 2026-12-01T21:25:56.899Z | Model Version: 0.1.0

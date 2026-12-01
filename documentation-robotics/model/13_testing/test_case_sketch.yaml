@@ -2842,60 +2842,6 @@ testing.testcasesketch.transform-network-data-degrades-udm-health-independently-
     created_at: 2026-12-01T18:42:03.718Z
     updated_at: 2026-12-01T18:42:03.718Z
     version: 1
-testing.testcasesketch.transform-network-data-degrades-udm-ips-gracefully-when-ips-returns-404-site-slug-bug:
-  id: cf698427-985f-4e64-ac24-146913928069
-  path: testing.testcasesketch.transform-network-data-degrades-udm-ips-gracefully-when-ips-returns-404-site-slug-bug
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: transformNetworkData > degrades udm-ips gracefully when IPS returns 404 (site-slug bug)
-  attributes:
-    status: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: server/src/transformers/network-transformer.test.ts
-        symbol: transformNetworkData > degrades udm-ips gracefully when IPS returns 404 (site-slug bug)
-  metadata:
-    created_at: 2026-12-01T18:42:03.718Z
-    updated_at: 2026-12-01T18:42:03.718Z
-    version: 1
-testing.testcasesketch.transform-network-data-extracts-gateway-cpu-and-mem-from-gw-system-stats:
-  id: 357165ec-9586-4a05-82fb-ee2bf487ec0b
-  path: testing.testcasesketch.transform-network-data-extracts-gateway-cpu-and-mem-from-gw-system-stats
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: transformNetworkData > extracts gateway CPU and mem from gw_system-stats
-  attributes:
-    status: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: server/src/transformers/network-transformer.test.ts
-        symbol: transformNetworkData > extracts gateway CPU and mem from gw_system-stats
-  metadata:
-    created_at: 2026-12-01T18:42:03.718Z
-    updated_at: 2026-12-01T18:42:03.718Z
-    version: 1
-testing.testcasesketch.transform-network-data-maps-ips-event-severity-from-priority:
-  id: 7d3402ed-17c8-44f0-98fe-12c1c821406e
-  path: testing.testcasesketch.transform-network-data-maps-ips-event-severity-from-priority
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: transformNetworkData > maps IPS event severity from priority
-  attributes:
-    status: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: server/src/transformers/network-transformer.test.ts
-        symbol: transformNetworkData > maps IPS event severity from priority
-  metadata:
-    created_at: 2026-12-01T18:42:03.718Z
-    updated_at: 2026-12-01T18:42:03.718Z
-    version: 1
 testing.testcasesketch.transform-network-data-maps-lan-subsystem-with-error-status-and-disconnected-switches:
   id: 4c37d40f-2e8d-4306-af59-d876ffd51e29
   path: testing.testcasesketch.transform-network-data-maps-lan-subsystem-with-error-status-and-disconnected-switches
@@ -2910,24 +2856,6 @@ testing.testcasesketch.transform-network-data-maps-lan-subsystem-with-error-stat
     locations:
       - file: server/src/transformers/network-transformer.test.ts
         symbol: transformNetworkData > maps LAN subsystem with error status and disconnected switches
-  metadata:
-    created_at: 2026-12-01T18:42:03.718Z
-    updated_at: 2026-12-01T18:42:03.718Z
-    version: 1
-testing.testcasesketch.transform-network-data-maps-network-event-type-from-key-pattern:
-  id: 4b676bb8-b754-478f-bf4d-055f0d15bec9
-  path: testing.testcasesketch.transform-network-data-maps-network-event-type-from-key-pattern
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: transformNetworkData > maps network event type from key pattern
-  attributes:
-    status: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: server/src/transformers/network-transformer.test.ts
-        symbol: transformNetworkData > maps network event type from key pattern
   metadata:
     created_at: 2026-12-01T18:42:03.718Z
     updated_at: 2026-12-01T18:42:03.718Z
@@ -3327,4 +3255,294 @@ testing.testcasesketch.wan-rates-returns-null-without-a-wan-subsystem-or-rates:
   metadata:
     created_at: 2026-12-01T18:42:03.718Z
     updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.to-lan-graph-groups-clients-by-network-under-the-udm-and-weights-them-by-traffic:
+  id: 64258e78-840d-449b-9d04-d9df37dd3e8e
+  path: testing.testcasesketch.to-lan-graph-groups-clients-by-network-under-the-udm-and-weights-them-by-traffic
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: toLanGraph groups clients by network under the UDM and weights them by traffic
+  description: Given clients on two networks, one wired and one Wi-Fi, the graph has the UDM, one node per network and each client under its network with weight from bytes.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/network/lanGraph.test.ts
+        symbol: toLanGraph > groups clients by network under the UDM and weights them by traffic
+  metadata:
+    created_at: 2026-12-01T20:51:44.523Z
+    updated_at: 2026-12-01T20:51:44.523Z
+    version: 1
+testing.testcasesketch.to-lan-graph-draws-an-ips-detection-to-the-client-it-hit:
+  id: 3b786200-8a9d-4a89-8e38-abbe16c26199
+  path: testing.testcasesketch.to-lan-graph-draws-an-ips-detection-to-the-client-it-hit
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: toLanGraph draws an IPS detection to the client it hit
+  description: An IPS event whose destination IP is a known client adds a source node and an edge to that client; one with an unknown target attaches to the UDM.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/network/lanGraph.test.ts
+        symbol: toLanGraph > draws an IPS detection to the client it hit
+  metadata:
+    created_at: 2026-12-01T20:51:44.524Z
+    updated_at: 2026-12-01T20:51:44.524Z
+    version: 1
+testing.testcasesketch.to-lan-graph-gives-every-node-and-edge-a-unique-id:
+  id: e66c094d-be37-4f47-8fe7-e092482bca9b
+  path: testing.testcasesketch.to-lan-graph-gives-every-node-and-edge-a-unique-id
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: toLanGraph > gives every node and edge a unique id
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/network/lanGraph.test.ts
+        symbol: toLanGraph > gives every node and edge a unique id
+  metadata:
+    created_at: 2026-12-01T20:58:06.606Z
+    updated_at: 2026-12-01T20:58:06.606Z
+    version: 1
+testing.testcasesketch.transform-network-data-degrades-udm-ips-gracefully-when-the-ips-call-fails:
+  id: ae8f8d24-2e1c-432b-bb52-ccc3f12d8dc6
+  path: testing.testcasesketch.transform-network-data-degrades-udm-ips-gracefully-when-the-ips-call-fails
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformNetworkData > degrades udm-ips gracefully when the IPS call fails
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/network-transformer.test.ts
+        symbol: transformNetworkData > degrades udm-ips gracefully when the IPS call fails
+  metadata:
+    created_at: 2026-12-01T20:58:06.607Z
+    updated_at: 2026-12-01T20:58:06.607Z
+    version: 1
+testing.testcasesketch.transform-network-data-extracts-gateway-cpu-and-mem-from-the-wan-subsystems-gw-system-stats:
+  id: 7bb9deaa-87c4-41c9-8479-3a32f623ab4e
+  path: testing.testcasesketch.transform-network-data-extracts-gateway-cpu-and-mem-from-the-wan-subsystems-gw-system-stats
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformNetworkData > extracts gateway CPU and mem from the wan subsystem's gw_system-stats
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/network-transformer.test.ts
+        symbol: transformNetworkData > extracts gateway CPU and mem from the wan subsystem's gw_system-stats
+  metadata:
+    created_at: 2026-12-01T20:58:06.607Z
+    updated_at: 2026-12-01T20:58:06.607Z
+    version: 1
+testing.testcasesketch.transform-network-data-lists-every-client-busiest-first-with-its-network-and-ap:
+  id: 0224fc44-c705-45c5-8889-82d19c0cbe36
+  path: testing.testcasesketch.transform-network-data-lists-every-client-busiest-first-with-its-network-and-ap
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformNetworkData > lists every client busiest first, with its network and AP
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/network-transformer.test.ts
+        symbol: transformNetworkData > lists every client busiest first, with its network and AP
+  metadata:
+    created_at: 2026-12-01T20:58:06.607Z
+    updated_at: 2026-12-01T20:58:06.607Z
+    version: 1
+testing.testcasesketch.transform-network-data-reads-ips-detections-as-the-tool-returns-them:
+  id: 93f83a83-8dad-4be6-8e72-db37c8369f60
+  path: testing.testcasesketch.transform-network-data-reads-ips-detections-as-the-tool-returns-them
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformNetworkData > reads IPS detections as the tool returns them
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/network-transformer.test.ts
+        symbol: transformNetworkData > reads IPS detections as the tool returns them
+  metadata:
+    created_at: 2026-12-01T20:58:06.607Z
+    updated_at: 2026-12-01T20:58:06.607Z
+    version: 1
+testing.testcasesketch.transform-network-data-reads-network-events-as-the-tool-returns-them:
+  id: a9c62c4a-be3d-4b2d-a58a-f3bff71acddf
+  path: testing.testcasesketch.transform-network-data-reads-network-events-as-the-tool-returns-them
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformNetworkData > reads network events as the tool returns them
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/network-transformer.test.ts
+        symbol: transformNetworkData > reads network events as the tool returns them
+  metadata:
+    created_at: 2026-12-01T20:58:06.607Z
+    updated_at: 2026-12-01T20:58:06.607Z
+    version: 1
+testing.testcasesketch.to-lan-graph-draws-a-detection-a-client-sent-from-the-client-to-the-outside-address:
+  id: 413151d3-6315-4690-bec9-280a73e80b2a
+  path: testing.testcasesketch.to-lan-graph-draws-a-detection-a-client-sent-from-the-client-to-the-outside-address
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: toLanGraph > draws a detection a client sent from the client to the outside address
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/network/lanGraph.test.ts
+        symbol: toLanGraph > draws a detection a client sent from the client to the outside address
+  metadata:
+    created_at: 2026-12-01T21:17:13.865Z
+    updated_at: 2026-12-01T21:17:13.865Z
+    version: 1
+testing.testcasesketch.to-lan-graph-keeps-the-layout-key-when-only-byte-counters-move-a-little:
+  id: c87cdf6f-d012-41f1-a476-f7af4dc8e990
+  path: testing.testcasesketch.to-lan-graph-keeps-the-layout-key-when-only-byte-counters-move-a-little
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: toLanGraph > keeps the layout key when only byte counters move a little
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/network/lanGraph.test.ts
+        symbol: toLanGraph > keeps the layout key when only byte counters move a little
+  metadata:
+    created_at: 2026-12-01T21:17:13.866Z
+    updated_at: 2026-12-01T21:17:13.866Z
+    version: 1
+testing.testcasesketch.other-events-leaves-out-the-security-alerts-which-are-the-ips-detections:
+  id: 511b81ce-9a7a-48cd-809f-ea3535fd34be
+  path: testing.testcasesketch.other-events-leaves-out-the-security-alerts-which-are-the-ips-detections
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: otherEvents > leaves out the SECURITY alerts, which are the IPS detections
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/network/SecurityPanel.test.tsx
+        symbol: otherEvents > leaves out the SECURITY alerts, which are the IPS detections
+  metadata:
+    created_at: 2026-12-01T21:17:13.866Z
+    updated_at: 2026-12-01T21:17:13.866Z
+    version: 1
+testing.testcasesketch.security-panel-does-not-name-a-client-with-no-ip-as-the-target-of-a-detection-with-no-destination:
+  id: f2855b32-7314-4714-9438-56621f5b9386
+  path: testing.testcasesketch.security-panel-does-not-name-a-client-with-no-ip-as-the-target-of-a-detection-with-no-destination
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: SecurityPanel > does not name a client with no IP as the target of a detection with no destination
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/network/SecurityPanel.test.tsx
+        symbol: SecurityPanel > does not name a client with no IP as the target of a detection with no destination
+  metadata:
+    created_at: 2026-12-01T21:17:13.866Z
+    updated_at: 2026-12-01T21:17:13.866Z
+    version: 1
+testing.testcasesketch.security-panel-names-each-end-of-a-detection-when-it-is-a-known-client:
+  id: fb9b4324-49a1-4dd0-9ee1-a433e88adbef
+  path: testing.testcasesketch.security-panel-names-each-end-of-a-detection-when-it-is-a-known-client
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: SecurityPanel > names each end of a detection when it is a known client
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/network/SecurityPanel.test.tsx
+        symbol: SecurityPanel > names each end of a detection when it is a known client
+  metadata:
+    created_at: 2026-12-01T21:17:13.866Z
+    updated_at: 2026-12-01T21:17:13.866Z
+    version: 1
+testing.testcasesketch.to-iso-gives-an-empty-string-for-a-missing-or-unreadable-time:
+  id: cc6da77d-fbe5-4cb3-813d-c9c2ab1bbb6f
+  path: testing.testcasesketch.to-iso-gives-an-empty-string-for-a-missing-or-unreadable-time
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: toIso > gives an empty string for a missing or unreadable time
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/network-transformer.test.ts
+        symbol: toIso > gives an empty string for a missing or unreadable time
+  metadata:
+    created_at: 2026-12-01T21:17:13.866Z
+    updated_at: 2026-12-01T21:17:13.866Z
+    version: 1
+testing.testcasesketch.to-iso-reads-epoch-milliseconds-epoch-seconds-and-iso-strings:
+  id: 973997ca-3a80-4df4-8502-07637dd4616f
+  path: testing.testcasesketch.to-iso-reads-epoch-milliseconds-epoch-seconds-and-iso-strings
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: toIso > reads epoch milliseconds, epoch seconds and ISO strings
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/network-transformer.test.ts
+        symbol: toIso > reads epoch milliseconds, epoch seconds and ISO strings
+  metadata:
+    created_at: 2026-12-01T21:17:13.866Z
+    updated_at: 2026-12-01T21:17:13.866Z
+    version: 1
+testing.testcasesketch.transform-network-data-reads-null-fields-the-tools-return-for-wired-and-ip-less-clients-and-events:
+  id: 05db02f4-6fc2-44ab-bc86-f0e6cfbd2e46
+  path: testing.testcasesketch.transform-network-data-reads-null-fields-the-tools-return-for-wired-and-ip-less-clients-and-events
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformNetworkData > reads null fields the tools return for wired and IP-less clients and events
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/network-transformer.test.ts
+        symbol: transformNetworkData > reads null fields the tools return for wired and IP-less clients and events
+  metadata:
+    created_at: 2026-12-01T21:17:13.866Z
+    updated_at: 2026-12-01T21:17:13.866Z
     version: 1

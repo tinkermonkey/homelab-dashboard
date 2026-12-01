@@ -56,7 +56,7 @@ application.applicationfunction.transform-network-data:
   type: applicationfunction
   layer_id: application
   name: transformNetworkData
-  description: "Builds the network payload: UDM subsystems, clients, IPS and network events."
+  description: "Builds the network payload from the UDM tools' real output: subsystems, gateway CPU and memory (from the WAN subsystem), clients with their network and AP, IPS detections and network events."
   source_reference:
     provenance: extracted
     locations:
@@ -303,4 +303,21 @@ application.applicationfunction.relationships-of:
   metadata:
     created_at: 2026-12-01T18:44:15.863Z
     updated_at: 2026-12-01T18:44:15.863Z
+    version: 1
+application.applicationfunction.to-lan-graph:
+  id: bc5748cb-d1c4-43c7-b4be-c3283b3d3b38
+  path: application.applicationfunction.to-lan-graph
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: toLanGraph
+  description: "Client function that turns NETWORK_DATA into the LAN map's nodes and edges: structural edges UDM → network → client, client weight from traffic, and IPS edges from source to target."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/network/lanGraph.ts
+        symbol: toLanGraph
+  metadata:
+    created_at: 2026-12-01T20:51:35.877Z
+    updated_at: 2026-12-01T20:51:35.877Z
     version: 1

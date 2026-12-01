@@ -62,7 +62,7 @@ ux.view.network-view:
   type: view
   layer_id: ux
   name: Network view
-  description: WAN link and speedtest from the UDM, published services.
+  description: WAN link and speedtest from the UDM, the LAN map of clients and IPS detections, the security panel, and published services.
   attributes:
     type: page
   source_reference:

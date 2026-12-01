@@ -647,3 +647,283 @@
     category: structural
   timestamp: 2026-12-01T20:58:06.622Z
   sequenceNumber: 39
+- type: add
+  elementId: testing.testcasesketch.to-lan-graph-draws-a-detection-a-client-sent-from-the-client-to-the-outside-address
+  layerName: testing
+  after:
+    id: 413151d3-6315-4690-bec9-280a73e80b2a
+    path: testing.testcasesketch.to-lan-graph-draws-a-detection-a-client-sent-from-the-client-to-the-outside-address
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: toLanGraph > draws a detection a client sent from the client to the outside address
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: client/src/components/network/lanGraph.test.ts
+          symbol: toLanGraph > draws a detection a client sent from the client to the outside address
+    metadata:
+      created_at: 2026-12-01T21:17:13.865Z
+      updated_at: 2026-12-01T21:17:13.865Z
+      version: 1
+  timestamp: 2026-12-01T21:17:13.881Z
+  sequenceNumber: 47
+- type: add
+  elementId: testing.testcasesketch.to-lan-graph-keeps-the-layout-key-when-only-byte-counters-move-a-little
+  layerName: testing
+  after:
+    id: c87cdf6f-d012-41f1-a476-f7af4dc8e990
+    path: testing.testcasesketch.to-lan-graph-keeps-the-layout-key-when-only-byte-counters-move-a-little
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: toLanGraph > keeps the layout key when only byte counters move a little
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: client/src/components/network/lanGraph.test.ts
+          symbol: toLanGraph > keeps the layout key when only byte counters move a little
+    metadata:
+      created_at: 2026-12-01T21:17:13.866Z
+      updated_at: 2026-12-01T21:17:13.866Z
+      version: 1
+  timestamp: 2026-12-01T21:17:13.881Z
+  sequenceNumber: 48
+- type: add
+  elementId: testing.testcasesketch.other-events-leaves-out-the-security-alerts-which-are-the-ips-detections
+  layerName: testing
+  after:
+    id: 511b81ce-9a7a-48cd-809f-ea3535fd34be
+    path: testing.testcasesketch.other-events-leaves-out-the-security-alerts-which-are-the-ips-detections
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: otherEvents > leaves out the SECURITY alerts, which are the IPS detections
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: client/src/components/network/SecurityPanel.test.tsx
+          symbol: otherEvents > leaves out the SECURITY alerts, which are the IPS detections
+    metadata:
+      created_at: 2026-12-01T21:17:13.866Z
+      updated_at: 2026-12-01T21:17:13.866Z
+      version: 1
+  timestamp: 2026-12-01T21:17:13.881Z
+  sequenceNumber: 49
+- type: add
+  elementId: testing.testcasesketch.security-panel-does-not-name-a-client-with-no-ip-as-the-target-of-a-detection-with-no-destination
+  layerName: testing
+  after:
+    id: f2855b32-7314-4714-9438-56621f5b9386
+    path: testing.testcasesketch.security-panel-does-not-name-a-client-with-no-ip-as-the-target-of-a-detection-with-no-destination
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: SecurityPanel > does not name a client with no IP as the target of a detection with no destination
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: client/src/components/network/SecurityPanel.test.tsx
+          symbol: SecurityPanel > does not name a client with no IP as the target of a detection with no destination
+    metadata:
+      created_at: 2026-12-01T21:17:13.866Z
+      updated_at: 2026-12-01T21:17:13.866Z
+      version: 1
+  timestamp: 2026-12-01T21:17:13.881Z
+  sequenceNumber: 50
+- type: add
+  elementId: testing.testcasesketch.security-panel-names-each-end-of-a-detection-when-it-is-a-known-client
+  layerName: testing
+  after:
+    id: fb9b4324-49a1-4dd0-9ee1-a433e88adbef
+    path: testing.testcasesketch.security-panel-names-each-end-of-a-detection-when-it-is-a-known-client
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: SecurityPanel > names each end of a detection when it is a known client
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: client/src/components/network/SecurityPanel.test.tsx
+          symbol: SecurityPanel > names each end of a detection when it is a known client
+    metadata:
+      created_at: 2026-12-01T21:17:13.866Z
+      updated_at: 2026-12-01T21:17:13.866Z
+      version: 1
+  timestamp: 2026-12-01T21:17:13.881Z
+  sequenceNumber: 51
+- type: add
+  elementId: testing.testcasesketch.to-iso-gives-an-empty-string-for-a-missing-or-unreadable-time
+  layerName: testing
+  after:
+    id: cc6da77d-fbe5-4cb3-813d-c9c2ab1bbb6f
+    path: testing.testcasesketch.to-iso-gives-an-empty-string-for-a-missing-or-unreadable-time
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: toIso > gives an empty string for a missing or unreadable time
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/network-transformer.test.ts
+          symbol: toIso > gives an empty string for a missing or unreadable time
+    metadata:
+      created_at: 2026-12-01T21:17:13.866Z
+      updated_at: 2026-12-01T21:17:13.866Z
+      version: 1
+  timestamp: 2026-12-01T21:17:13.881Z
+  sequenceNumber: 52
+- type: add
+  elementId: testing.testcasesketch.to-iso-reads-epoch-milliseconds-epoch-seconds-and-iso-strings
+  layerName: testing
+  after:
+    id: 973997ca-3a80-4df4-8502-07637dd4616f
+    path: testing.testcasesketch.to-iso-reads-epoch-milliseconds-epoch-seconds-and-iso-strings
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: toIso > reads epoch milliseconds, epoch seconds and ISO strings
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/network-transformer.test.ts
+          symbol: toIso > reads epoch milliseconds, epoch seconds and ISO strings
+    metadata:
+      created_at: 2026-12-01T21:17:13.866Z
+      updated_at: 2026-12-01T21:17:13.866Z
+      version: 1
+  timestamp: 2026-12-01T21:17:13.881Z
+  sequenceNumber: 53
+- type: add
+  elementId: testing.testcasesketch.transform-network-data-reads-null-fields-the-tools-return-for-wired-and-ip-less-clients-and-events
+  layerName: testing
+  after:
+    id: 05db02f4-6fc2-44ab-bc86-f0e6cfbd2e46
+    path: testing.testcasesketch.transform-network-data-reads-null-fields-the-tools-return-for-wired-and-ip-less-clients-and-events
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: transformNetworkData > reads null fields the tools return for wired and IP-less clients and events
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/network-transformer.test.ts
+          symbol: transformNetworkData > reads null fields the tools return for wired and IP-less clients and events
+    metadata:
+      created_at: 2026-12-01T21:17:13.866Z
+      updated_at: 2026-12-01T21:17:13.866Z
+      version: 1
+  timestamp: 2026-12-01T21:17:13.881Z
+  sequenceNumber: 54
+- type: relationship-add
+  elementId: testing.testcasesketch.to-lan-graph-draws-a-detection-a-client-sent-from-the-client-to-the-outside-address::tests::application.applicationfunction.to-lan-graph
+  layerName: testing
+  after:
+    source: testing.testcasesketch.to-lan-graph-draws-a-detection-a-client-sent-from-the-client-to-the-outside-address
+    target: application.applicationfunction.to-lan-graph
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T21:17:13.881Z
+  sequenceNumber: 55
+- type: relationship-add
+  elementId: testing.testcasesketch.to-lan-graph-keeps-the-layout-key-when-only-byte-counters-move-a-little::tests::application.applicationfunction.to-lan-graph
+  layerName: testing
+  after:
+    source: testing.testcasesketch.to-lan-graph-keeps-the-layout-key-when-only-byte-counters-move-a-little
+    target: application.applicationfunction.to-lan-graph
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T21:17:13.881Z
+  sequenceNumber: 56
+- type: relationship-add
+  elementId: testing.testcasesketch.other-events-leaves-out-the-security-alerts-which-are-the-ips-detections::tests::ux.subview.security-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.other-events-leaves-out-the-security-alerts-which-are-the-ips-detections
+    target: ux.subview.security-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T21:17:13.881Z
+  sequenceNumber: 57
+- type: relationship-add
+  elementId: testing.testcasesketch.security-panel-does-not-name-a-client-with-no-ip-as-the-target-of-a-detection-with-no-destination::tests::ux.subview.security-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.security-panel-does-not-name-a-client-with-no-ip-as-the-target-of-a-detection-with-no-destination
+    target: ux.subview.security-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T21:17:13.881Z
+  sequenceNumber: 58
+- type: relationship-add
+  elementId: testing.testcasesketch.security-panel-names-each-end-of-a-detection-when-it-is-a-known-client::tests::ux.subview.security-panel
+  layerName: testing
+  after:
+    source: testing.testcasesketch.security-panel-names-each-end-of-a-detection-when-it-is-a-known-client
+    target: ux.subview.security-panel
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T21:17:13.881Z
+  sequenceNumber: 59
+- type: relationship-add
+  elementId: testing.testcasesketch.to-iso-gives-an-empty-string-for-a-missing-or-unreadable-time::tests::application.applicationfunction.transform-network-data
+  layerName: testing
+  after:
+    source: testing.testcasesketch.to-iso-gives-an-empty-string-for-a-missing-or-unreadable-time
+    target: application.applicationfunction.transform-network-data
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T21:17:13.881Z
+  sequenceNumber: 60
+- type: relationship-add
+  elementId: testing.testcasesketch.to-iso-reads-epoch-milliseconds-epoch-seconds-and-iso-strings::tests::application.applicationfunction.transform-network-data
+  layerName: testing
+  after:
+    source: testing.testcasesketch.to-iso-reads-epoch-milliseconds-epoch-seconds-and-iso-strings
+    target: application.applicationfunction.transform-network-data
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T21:17:13.881Z
+  sequenceNumber: 61
+- type: relationship-add
+  elementId: testing.testcasesketch.transform-network-data-reads-null-fields-the-tools-return-for-wired-and-ip-less-clients-and-events::tests::application.applicationfunction.transform-network-data
+  layerName: testing
+  after:
+    source: testing.testcasesketch.transform-network-data-reads-null-fields-the-tools-return-for-wired-and-ip-less-clients-and-events
+    target: application.applicationfunction.transform-network-data
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T21:17:13.881Z
+  sequenceNumber: 62
