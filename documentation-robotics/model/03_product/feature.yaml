@@ -1,0 +1,135 @@
+product.feature.overview-page:
+  id: 81776637-619d-4cf1-9d9b-5f3ba860e0db
+  path: product.feature.overview-page
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Overview page
+  description: Host cards, WAN, cluster summary and applications.
+  attributes:
+    priority: high
+    status: delivered
+  metadata:
+    created_at: 2026-12-01T18:43:24.059Z
+    updated_at: 2026-12-01T18:43:24.059Z
+    version: 1
+product.feature.servers-page:
+  id: 1b380601-ec69-4115-915e-e9803d16d2c2
+  path: product.feature.servers-page
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Servers page
+  description: Host table with CPU, memory, disk, OS, offline state.
+  attributes:
+    priority: high
+    status: delivered
+  metadata:
+    created_at: 2026-12-01T18:43:24.059Z
+    updated_at: 2026-12-01T18:43:24.059Z
+    version: 1
+product.feature.containers-page:
+  id: 2328e6fb-85b3-44e7-87a2-e7690de6fde1
+  path: product.feature.containers-page
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Containers page
+  description: "Docker inventory per host: containers, networks, volumes."
+  attributes:
+    priority: high
+    status: delivered
+  metadata:
+    created_at: 2026-12-01T18:43:24.059Z
+    updated_at: 2026-12-01T18:43:24.059Z
+    version: 1
+product.feature.network-page:
+  id: c92bd562-99a7-453d-ab83-22ab940820cb
+  path: product.feature.network-page
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Network page
+  description: WAN link and speedtest from the UDM, published services.
+  attributes:
+    priority: high
+    status: delivered
+  metadata:
+    created_at: 2026-12-01T18:43:24.059Z
+    updated_at: 2026-12-01T18:43:24.059Z
+    version: 1
+product.feature.applications-page:
+  id: 6159e306-b0ed-468a-b408-b01d1413d708
+  path: product.feature.applications-page
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Applications page
+  description: Every container as an application, by host.
+  attributes:
+    priority: high
+    status: delivered
+  metadata:
+    created_at: 2026-12-01T18:43:24.059Z
+    updated_at: 2026-12-01T18:43:24.059Z
+    version: 1
+product.feature.storage-page:
+  id: 43ea3c92-f865-4d82-8e1f-3649a9e7fa69
+  path: product.feature.storage-page
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Storage page
+  description: Root filesystem capacity per host and Docker volumes.
+  attributes:
+    priority: high
+    status: delivered
+  metadata:
+    created_at: 2026-12-01T18:43:24.059Z
+    updated_at: 2026-12-01T18:43:24.059Z
+    version: 1
+product.feature.topology-page:
+  id: bbfd62f6-37f5-4ee9-bf44-d6ab155174ef
+  path: product.feature.topology-page
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Topology page
+  description: Layer-lanes graph from the internet through the edge, gateway, interfaces and hosts to apps and what they reach.
+  attributes:
+    priority: high
+    status: delivered
+  metadata:
+    created_at: 2026-12-01T18:43:24.059Z
+    updated_at: 2026-12-01T18:43:24.059Z
+    version: 1
+product.feature.logs-page:
+  id: 8b03c2a0-e38c-4194-b8ef-7e010a7e707a
+  path: product.feature.logs-page
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Logs page
+  description: OpenTelemetry log stream from Elasticsearch.
+  attributes:
+    priority: high
+    status: delivered
+  metadata:
+    created_at: 2026-12-01T18:43:24.059Z
+    updated_at: 2026-12-01T18:43:24.059Z
+    version: 1
+product.feature.configuration-page:
+  id: 08889ec9-226a-45f8-bd12-08ed2b89d52a
+  path: product.feature.configuration-page
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Configuration page
+  description: Display preferences saved to the browser.
+  attributes:
+    priority: high
+    status: delivered
+  metadata:
+    created_at: 2026-12-01T18:43:24.060Z
+    updated_at: 2026-12-01T18:43:24.060Z
+    version: 1

@@ -1,0 +1,473 @@
+- type: add
+  elementId: ux.subview.routes-table
+  layerName: ux
+  after:
+    id: 3b799430-f81c-4e88-a3d2-1221e308fe7c
+    path: ux.subview.routes-table
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Routes table
+    description: "Network view: one row per public hostname from the edge manifest, its entry (Cloudflare tunnel, Caddy on the tailnet, Caddy on the LAN), what it reaches and its health. Built from the topology model's route edges and node status (#95)."
+    metadata:
+      created_at: 2026-12-01T18:48:58.372Z
+      updated_at: 2026-12-01T18:48:58.372Z
+      version: 1
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 0
+- type: add
+  elementId: ux.subview.dns-queries-tile
+  layerName: ux
+  after:
+    id: fd03027c-5085-4e93-9f62-ee07f441fedc
+    path: ux.subview.dns-queries-tile
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: DNS queries tile
+    description: "Network view stat tile: Unbound queries in the last 24 h (#96)."
+    metadata:
+      created_at: 2026-12-01T18:48:58.372Z
+      updated_at: 2026-12-01T18:48:58.372Z
+      version: 1
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 1
+- type: add
+  elementId: ux.subview.top-lookups-panel
+  layerName: ux
+  after:
+    id: f2769d59-71c8-4335-9d3a-226b964a56b0
+    path: ux.subview.top-lookups-panel
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Top lookups panel
+    description: "Network view panel: the domains looked up most in the last 24 h (#96)."
+    metadata:
+      created_at: 2026-12-01T18:48:58.372Z
+      updated_at: 2026-12-01T18:48:58.372Z
+      version: 1
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 2
+- type: add
+  elementId: data-store.collection.dns-unbound
+  layerName: data-store
+  after:
+    id: 119737e4-4dc7-40b2-b21b-c3d4cdb27ff9
+    path: data-store.collection.dns-unbound
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: dns-unbound-*
+    description: Unbound queries and replies on hp7052, shipped by Vector.
+    metadata:
+      created_at: 2026-12-01T18:48:58.372Z
+      updated_at: 2026-12-01T18:48:58.372Z
+      version: 1
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 3
+- type: add
+  elementId: application.applicationcomponent.unbound-dns-client
+  layerName: application
+  after:
+    id: adaba11d-93f7-47f1-b996-9ae4b2804ebf
+    path: application.applicationcomponent.unbound-dns-client
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Unbound DNS client
+    description: "Queries dns-unbound-* in Elasticsearch: the 24 h query count and the top looked-up domains (capped terms aggregation)."
+    attributes:
+      type: internal
+    metadata:
+      created_at: 2026-12-01T18:48:58.372Z
+      updated_at: 2026-12-01T18:48:58.372Z
+      version: 1
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 4
+- type: add
+  elementId: application.applicationfunction.transform-dns
+  layerName: application
+  after:
+    id: 2efe97d7-7a6b-4be0-9b73-8be763f56882
+    path: application.applicationfunction.transform-dns
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: transformDns
+    description: Builds the DNS payload from the Unbound DNS client's answers.
+    metadata:
+      created_at: 2026-12-01T18:48:58.372Z
+      updated_at: 2026-12-01T18:48:58.372Z
+      version: 1
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 5
+- type: add
+  elementId: application.applicationservice.dns-service
+  layerName: application
+  after:
+    id: c5ae5671-19b2-47aa-a20e-92e327c6fc09
+    path: application.applicationservice.dns-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: DNS service
+    description: Unbound query count and top lookups for the last 24 h.
+    attributes:
+      serviceType: synchronous
+    metadata:
+      created_at: 2026-12-01T18:48:58.373Z
+      updated_at: 2026-12-01T18:48:58.373Z
+      version: 1
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 6
+- type: add
+  elementId: api.operation.get-api-dns
+  layerName: api
+  after:
+    id: 0104bdfd-93ef-481c-af3e-9b5bac4a381e
+    path: api.operation.get-api-dns
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: GET /api/dns
+    description: Unbound query count and top lookups, last 24 h.
+    attributes:
+      operationId: getDns
+      summary: Unbound query count and top lookups, last 24 h
+      tags: dashboard
+      http_method: GET
+      http_path: /api/dns
+    metadata:
+      created_at: 2026-12-01T18:48:58.373Z
+      updated_at: 2026-12-01T18:48:58.373Z
+      version: 1
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 7
+- type: add
+  elementId: data-model.objectschema.dns-data
+  layerName: data-model
+  after:
+    id: c03ca645-c57f-46bf-8c84-209bc4cf6969
+    path: data-model.objectschema.dns-data
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: DNS_DATA
+    description: "DNS payload: queries in 24 h and the top domains with counts."
+    attributes:
+      type: object
+    metadata:
+      created_at: 2026-12-01T18:48:58.373Z
+      updated_at: 2026-12-01T18:48:58.373Z
+      version: 1
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 8
+- type: add
+  elementId: application.applicationfunction.use-dns
+  layerName: application
+  after:
+    id: e683a4b8-1619-40c5-85b2-908b4900a5a6
+    path: application.applicationfunction.use-dns
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: useDns
+    description: React Query hook polling the DNS service.
+    metadata:
+      created_at: 2026-12-01T18:48:58.373Z
+      updated_at: 2026-12-01T18:48:58.373Z
+      version: 1
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: ux.view.network-view::composes::ux.subview.routes-table
+  layerName: ux
+  after:
+    source: ux.view.network-view
+    target: ux.subview.routes-table
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: ux.view.network-view::composes::ux.subview.dns-queries-tile
+  layerName: ux
+  after:
+    source: ux.view.network-view
+    target: ux.subview.dns-queries-tile
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 11
+- type: relationship-add
+  elementId: ux.view.network-view::composes::ux.subview.top-lookups-panel
+  layerName: ux
+  after:
+    source: ux.view.network-view
+    target: ux.subview.top-lookups-panel
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 12
+- type: relationship-add
+  elementId: application.applicationservice.topology-service::serves::ux.view.network-view
+  layerName: application
+  after:
+    source: application.applicationservice.topology-service
+    target: ux.view.network-view
+    predicate: serves
+    layer: application
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: data-store.database.elasticsearch::composes::data-store.collection.dns-unbound
+  layerName: data-store
+  after:
+    source: data-store.database.elasticsearch
+    target: data-store.collection.dns-unbound
+    predicate: composes
+    layer: data-store
+    category: structural
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 14
+- type: relationship-add
+  elementId: application.applicationcomponent.dashboard-server::composes::application.applicationcomponent.unbound-dns-client
+  layerName: application
+  after:
+    source: application.applicationcomponent.dashboard-server
+    target: application.applicationcomponent.unbound-dns-client
+    predicate: composes
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: application.applicationcomponent.unbound-dns-client::accesses::data-store.collection.dns-unbound
+  layerName: application
+  after:
+    source: application.applicationcomponent.unbound-dns-client
+    target: data-store.collection.dns-unbound
+    predicate: accesses
+    layer: application
+    targetLayer: data-store
+    category: structural
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 16
+- type: relationship-add
+  elementId: application.applicationcomponent.dashboard-server::assigned-to::application.applicationfunction.transform-dns
+  layerName: application
+  after:
+    source: application.applicationcomponent.dashboard-server
+    target: application.applicationfunction.transform-dns
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 17
+- type: relationship-add
+  elementId: application.applicationfunction.transform-dns::realizes::application.applicationservice.dns-service
+  layerName: application
+  after:
+    source: application.applicationfunction.transform-dns
+    target: application.applicationservice.dns-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 18
+- type: relationship-add
+  elementId: application.applicationfunction.transform-dns::accesses::data-model.objectschema.dns-data
+  layerName: application
+  after:
+    source: application.applicationfunction.transform-dns
+    target: data-model.objectschema.dns-data
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 19
+- type: relationship-add
+  elementId: application.applicationservice.dns-service::serves::ux.view.network-view
+  layerName: application
+  after:
+    source: application.applicationservice.dns-service
+    target: ux.view.network-view
+    predicate: serves
+    layer: application
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 20
+- type: relationship-add
+  elementId: application.applicationservice.dns-service::realizes::motivation.goal.see-homelab-health-from-real-data
+  layerName: application
+  after:
+    source: application.applicationservice.dns-service
+    target: motivation.goal.see-homelab-health-from-real-data
+    predicate: realizes
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 21
+- type: relationship-add
+  elementId: api.operation.get-api-dns::references::application.applicationservice.dns-service
+  layerName: api
+  after:
+    source: api.operation.get-api-dns
+    target: application.applicationservice.dns-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 22
+- type: relationship-add
+  elementId: api.operation.get-api-dns::serves::application.applicationcomponent.dashboard-client
+  layerName: api
+  after:
+    source: api.operation.get-api-dns
+    target: application.applicationcomponent.dashboard-client
+    predicate: serves
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 23
+- type: relationship-add
+  elementId: application.applicationcomponent.dashboard-client::assigned-to::application.applicationfunction.use-dns
+  layerName: application
+  after:
+    source: application.applicationcomponent.dashboard-client
+    target: application.applicationfunction.use-dns
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 24
+- type: relationship-add
+  elementId: application.applicationservice.dns-service::serves::application.applicationfunction.use-dns
+  layerName: application
+  after:
+    source: application.applicationservice.dns-service
+    target: application.applicationfunction.use-dns
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T18:48:58.481Z
+  sequenceNumber: 25
+- type: add
+  elementId: testing.testcasesketch.unbound-dns-client-counts-queries-and-ranks-top-domains
+  layerName: testing
+  after:
+    id: fc7e9473-7ba9-4234-ba5f-3c372455fd9f
+    path: testing.testcasesketch.unbound-dns-client-counts-queries-and-ranks-top-domains
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Unbound DNS client counts queries and ranks top domains
+    description: Given an aggregation response from dns-unbound-*, returns the 24 h count and the top domains, capped.
+    attributes:
+      status: draft
+      implementationFormat: automated
+    metadata:
+      created_at: 2026-12-01T18:49:08.674Z
+      updated_at: 2026-12-01T18:49:08.674Z
+      version: 1
+  timestamp: 2026-12-01T18:49:08.712Z
+  sequenceNumber: 26
+- type: add
+  elementId: testing.testcasesketch.get-api-dns-returns-the-dns-payload-and-degrades-when-elasticsearch-fails
+  layerName: testing
+  after:
+    id: 97ad2cd0-c6da-47ba-8fe5-d5ca0798aa59
+    path: testing.testcasesketch.get-api-dns-returns-the-dns-payload-and-degrades-when-elasticsearch-fails
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: GET /api/dns returns the DNS payload and degrades when Elasticsearch fails
+    description: 200 with DNS_DATA; 206 with dns degraded when the query fails.
+    attributes:
+      status: draft
+      implementationFormat: automated
+    metadata:
+      created_at: 2026-12-01T18:49:08.675Z
+      updated_at: 2026-12-01T18:49:08.675Z
+      version: 1
+  timestamp: 2026-12-01T18:49:08.712Z
+  sequenceNumber: 27
+- type: add
+  elementId: testing.testcasesketch.routes-table-lists-each-hostname-with-its-entry-target-and-health
+  layerName: testing
+  after:
+    id: 63f5a8af-7454-4cff-a341-9b030a15aea2
+    path: testing.testcasesketch.routes-table-lists-each-hostname-with-its-entry-target-and-health
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Routes table lists each hostname with its entry, target and health
+    description: From a topology with Cloudflare route, Caddy tailnet and LAN routes and an offline host, the rows carry entry, target and health.
+    attributes:
+      status: draft
+      implementationFormat: automated
+    metadata:
+      created_at: 2026-12-01T18:49:08.675Z
+      updated_at: 2026-12-01T18:49:08.675Z
+      version: 1
+  timestamp: 2026-12-01T18:49:08.712Z
+  sequenceNumber: 28
+- type: relationship-add
+  elementId: testing.testcasesketch.unbound-dns-client-counts-queries-and-ranks-top-domains::tests::application.applicationcomponent.unbound-dns-client
+  layerName: testing
+  after:
+    source: testing.testcasesketch.unbound-dns-client-counts-queries-and-ranks-top-domains
+    target: application.applicationcomponent.unbound-dns-client
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T18:49:08.712Z
+  sequenceNumber: 29
+- type: relationship-add
+  elementId: testing.testcasesketch.unbound-dns-client-counts-queries-and-ranks-top-domains::tests::application.applicationfunction.transform-dns
+  layerName: testing
+  after:
+    source: testing.testcasesketch.unbound-dns-client-counts-queries-and-ranks-top-domains
+    target: application.applicationfunction.transform-dns
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T18:49:08.712Z
+  sequenceNumber: 30
+- type: relationship-add
+  elementId: testing.testcasesketch.get-api-dns-returns-the-dns-payload-and-degrades-when-elasticsearch-fails::tests::api.operation.get-api-dns
+  layerName: testing
+  after:
+    source: testing.testcasesketch.get-api-dns-returns-the-dns-payload-and-degrades-when-elasticsearch-fails
+    target: api.operation.get-api-dns
+    predicate: tests
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-01T18:49:08.712Z
+  sequenceNumber: 31
+- type: relationship-add
+  elementId: testing.testcasesketch.routes-table-lists-each-hostname-with-its-entry-target-and-health::tests::ux.subview.routes-table
+  layerName: testing
+  after:
+    source: testing.testcasesketch.routes-table-lists-each-hostname-with-its-entry-target-and-health
+    target: ux.subview.routes-table
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T18:49:08.712Z
+  sequenceNumber: 32

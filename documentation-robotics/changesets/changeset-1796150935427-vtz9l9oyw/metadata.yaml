@@ -1,0 +1,23 @@
+id: changeset-1796150935427-vtz9l9oyw
+name: design-network-reach-and-dns
+description: |-
+  Build what the approved Claude design (https://claude.ai/artifact/PfvZouYfCBPSFPcovQnCW8) adds beyond PRs #92 to #94, on the Network view.
+
+  **In scope:**
+  - #95 How each hostname reaches the homelab: `ux.subview.routes-table` on `ux.view.network-view`, fed by the existing `application.applicationservice.topology-service` (route edges and node health; no new source).
+  - #96 DNS from Unbound: `data-store.collection.dns-unbound`, a server-side `application.applicationcomponent.unbound-dns-client`, `application.applicationfunction.transform-dns` realizing `application.applicationservice.dns-service` at `api.operation.get-api-dns` (`data-model.objectschema.dns-data`), the client hook `use-dns`, and `ux.subview.dns-queries-tile` and `ux.subview.top-lookups-panel` on the Network view.
+  - #97 (delete `design/`, point CLAUDE.md at the new design) changes no model element.
+
+  **Done when:** the Network view shows the routes table and the DNS tile and panel from live data, as the design draws them, with tests for the DNS query and the route rows.
+created: 2026-12-01T18:48:55.434Z
+modified: 2026-12-01T18:49:08.720Z
+status: staged
+baseSnapshot: v2:sha256:d325a951b71207fa22568784bbf3ecbcb829b4e44c950d482fa0a1c40d255448
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 33
+  modifications: 0
+  deletions: 0
+lastSequence: 32

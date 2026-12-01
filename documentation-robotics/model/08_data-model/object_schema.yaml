@@ -1,0 +1,266 @@
+data-model.objectschema.lab-data:
+  id: fb1f7945-2fd5-4d29-8c1a-5006e45b821d
+  path: data-model.objectschema.lab-data
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: LAB_DATA
+  description: "Cluster payload: cluster summary, servers, gateway, apps."
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: shared/src/index.ts
+        symbol: LAB_DATA
+  metadata:
+    created_at: 2026-12-01T18:43:24.061Z
+    updated_at: 2026-12-01T18:43:24.061Z
+    version: 1
+data-model.objectschema.server:
+  id: b040c0b1-7b85-4d92-870f-f1642c5760d2
+  path: data-model.objectschema.server
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Server
+  description: "One host: metrics, interfaces, OS, status, last seen."
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: shared/src/index.ts
+        symbol: Server
+  metadata:
+    created_at: 2026-12-01T18:43:24.061Z
+    updated_at: 2026-12-01T18:43:24.061Z
+    version: 1
+data-model.objectschema.gateway:
+  id: a8292b5f-7c66-4820-9c71-55061a193e47
+  path: data-model.objectschema.gateway
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Gateway
+  description: The UDM WAN link, gateway load and last speedtest.
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: shared/src/index.ts
+        symbol: Gateway
+  metadata:
+    created_at: 2026-12-01T18:43:24.061Z
+    updated_at: 2026-12-01T18:43:24.061Z
+    version: 1
+data-model.objectschema.app:
+  id: a58682d4-1933-4889-a169-c218b95efc06
+  path: data-model.objectschema.app
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: App
+  description: A container as an application.
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: shared/src/index.ts
+        symbol: App
+  metadata:
+    created_at: 2026-12-01T18:43:24.061Z
+    updated_at: 2026-12-01T18:43:24.061Z
+    version: 1
+data-model.objectschema.docker-data:
+  id: 9821c0db-402b-4d66-8a5d-ecf938be71fa
+  path: data-model.objectschema.docker-data
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: DOCKER_DATA
+  description: Docker inventory per host.
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: shared/src/index.ts
+        symbol: DOCKER_DATA
+  metadata:
+    created_at: 2026-12-01T18:43:24.061Z
+    updated_at: 2026-12-01T18:43:24.061Z
+    version: 1
+data-model.objectschema.container:
+  id: a3d970c3-be16-49d1-9a28-8a9c90db7445
+  path: data-model.objectschema.container
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Container
+  description: One container's state, health, ports, mounts.
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: shared/src/index.ts
+        symbol: Container
+  metadata:
+    created_at: 2026-12-01T18:43:24.061Z
+    updated_at: 2026-12-01T18:43:24.061Z
+    version: 1
+data-model.objectschema.topology-data:
+  id: ab3e83d8-93aa-4163-9a3f-eeec3c396dd3
+  path: data-model.objectschema.topology-data
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: TOPOLOGY_DATA
+  description: Topology nodes and edges with health and traffic.
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: shared/src/index.ts
+        symbol: TOPOLOGY_DATA
+  metadata:
+    created_at: 2026-12-01T18:43:24.061Z
+    updated_at: 2026-12-01T18:43:24.061Z
+    version: 1
+data-model.objectschema.topology-node:
+  id: 5d557376-6a54-4ca8-b0d9-1269ca439bef
+  path: data-model.objectschema.topology-node
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: TopologyNode
+  description: A node on one of the seven layers.
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: shared/src/index.ts
+        symbol: TopologyNode
+  metadata:
+    created_at: 2026-12-01T18:43:24.061Z
+    updated_at: 2026-12-01T18:43:24.061Z
+    version: 1
+data-model.objectschema.topology-edge:
+  id: 639ede48-430e-4d40-a1e6-b2552397237f
+  path: data-model.objectschema.topology-edge
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: TopologyEdge
+  description: A wan, tunnel, tailnet, route, link, attach, runs or traffic edge.
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: shared/src/index.ts
+        symbol: TopologyEdge
+  metadata:
+    created_at: 2026-12-01T18:43:24.061Z
+    updated_at: 2026-12-01T18:43:24.061Z
+    version: 1
+data-model.objectschema.status-data:
+  id: f4c11851-f522-4451-991f-d79fee595e80
+  path: data-model.objectschema.status-data
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: STATUS_DATA
+  description: Statusbar numbers.
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: shared/src/index.ts
+        symbol: STATUS_DATA
+  metadata:
+    created_at: 2026-12-01T18:43:24.061Z
+    updated_at: 2026-12-01T18:43:24.061Z
+    version: 1
+data-model.objectschema.network-data:
+  id: d30c9e2c-c04d-4476-a340-c7a9300fd50e
+  path: data-model.objectschema.network-data
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: NETWORK_DATA
+  description: UDM subsystems, clients, events.
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: shared/src/index.ts
+        symbol: NETWORK_DATA
+  metadata:
+    created_at: 2026-12-01T18:43:24.061Z
+    updated_at: 2026-12-01T18:43:24.061Z
+    version: 1
+data-model.objectschema.logs-data:
+  id: c626cfaf-612a-4a73-9a98-7e8e2b287868
+  path: data-model.objectschema.logs-data
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: LOGS_DATA
+  description: Log entries.
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: shared/src/index.ts
+        symbol: LOGS_DATA
+  metadata:
+    created_at: 2026-12-01T18:43:24.061Z
+    updated_at: 2026-12-01T18:43:24.061Z
+    version: 1
+data-model.objectschema.storage-data:
+  id: a0376755-1999-4dc3-bd84-2313009eb860
+  path: data-model.objectschema.storage-data
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: STORAGE_DATA
+  description: Filesystem capacity per host.
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: shared/src/index.ts
+        symbol: STORAGE_DATA
+  metadata:
+    created_at: 2026-12-01T18:43:24.061Z
+    updated_at: 2026-12-01T18:43:24.061Z
+    version: 1
+data-model.objectschema.edge-manifest:
+  id: 5d6ce50a-6b4c-4824-9c36-e6568a64d633
+  path: data-model.objectschema.edge-manifest
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: EdgeManifest
+  description: "The edge manifest Ansible writes: hosts, services, Caddy vhosts, tunnels, tailnet."
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/topology.ts
+        symbol: EdgeManifest
+  metadata:
+    created_at: 2026-12-01T18:43:24.061Z
+    updated_at: 2026-12-01T18:43:24.061Z
+    version: 1

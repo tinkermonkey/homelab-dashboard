@@ -1,0 +1,184 @@
+api.operation.get-api-cluster:
+  id: 021ac8f6-8b63-44c7-b366-e53771478824
+  path: api.operation.get-api-cluster
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: GET /api/cluster
+  description: Hosts, gateway, WAN, apps and cluster summary.
+  attributes:
+    operationId: getCluster
+    summary: Hosts, gateway, WAN, apps and cluster summary.
+    tags: dashboard
+    http_method: GET
+    http_path: /api/cluster
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.ts
+        symbol: registerRoutes
+  metadata:
+    created_at: 2026-12-01T18:43:24.060Z
+    updated_at: 2026-12-01T18:43:24.060Z
+    version: 1
+api.operation.get-api-status:
+  id: 59a20434-73c5-4659-82da-c5363153390f
+  path: api.operation.get-api-status
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: GET /api/status
+  description: "Statusbar numbers: WAN rates, ping, cluster CPU."
+  attributes:
+    operationId: getStatus
+    summary: "Statusbar numbers: WAN rates, ping, cluster CPU."
+    tags: dashboard
+    http_method: GET
+    http_path: /api/status
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.ts
+        symbol: registerRoutes
+  metadata:
+    created_at: 2026-12-01T18:43:24.060Z
+    updated_at: 2026-12-01T18:43:24.060Z
+    version: 1
+api.operation.get-api-docker:
+  id: df782eea-8805-4914-bb1b-099f61e2a344
+  path: api.operation.get-api-docker
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: GET /api/docker
+  description: Containers, networks and volumes per host.
+  attributes:
+    operationId: getDocker
+    summary: Containers, networks and volumes per host.
+    tags: dashboard
+    http_method: GET
+    http_path: /api/docker
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.ts
+        symbol: registerRoutes
+  metadata:
+    created_at: 2026-12-01T18:43:24.060Z
+    updated_at: 2026-12-01T18:43:24.060Z
+    version: 1
+api.operation.get-api-topology:
+  id: 01203215-f05c-4c18-9d17-4428d2b6a3d4
+  path: api.operation.get-api-topology
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: GET /api/topology
+  description: "The topology model: nodes, edges, health and traffic."
+  attributes:
+    operationId: getTopology
+    summary: "The topology model: nodes, edges, health and traffic."
+    tags: dashboard
+    http_method: GET
+    http_path: /api/topology
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.ts
+        symbol: registerRoutes
+  metadata:
+    created_at: 2026-12-01T18:43:24.061Z
+    updated_at: 2026-12-01T18:43:24.061Z
+    version: 1
+api.operation.get-api-network:
+  id: 8896f57f-9075-4bbd-9769-831bce9a661c
+  path: api.operation.get-api-network
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: GET /api/network
+  description: UDM subsystems, clients, IPS and network events.
+  attributes:
+    operationId: getNetwork
+    summary: UDM subsystems, clients, IPS and network events.
+    tags: dashboard
+    http_method: GET
+    http_path: /api/network
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.ts
+        symbol: registerRoutes
+  metadata:
+    created_at: 2026-12-01T18:43:24.061Z
+    updated_at: 2026-12-01T18:43:24.061Z
+    version: 1
+api.operation.get-api-logs:
+  id: ff948ab0-5d32-441b-b4cf-0fb35d78e98b
+  path: api.operation.get-api-logs
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: GET /api/logs
+  description: The last hour of OpenTelemetry logs.
+  attributes:
+    operationId: getLogs
+    summary: The last hour of OpenTelemetry logs.
+    tags: dashboard
+    http_method: GET
+    http_path: /api/logs
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.ts
+        symbol: registerRoutes
+  metadata:
+    created_at: 2026-12-01T18:43:24.061Z
+    updated_at: 2026-12-01T18:43:24.061Z
+    version: 1
+api.operation.get-api-storage:
+  id: a09762f1-58f9-453b-af02-3678073889c1
+  path: api.operation.get-api-storage
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: GET /api/storage
+  description: Root filesystem capacity per host.
+  attributes:
+    operationId: getStorage
+    summary: Root filesystem capacity per host.
+    tags: dashboard
+    http_method: GET
+    http_path: /api/storage
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.ts
+        symbol: registerRoutes
+  metadata:
+    created_at: 2026-12-01T18:43:24.061Z
+    updated_at: 2026-12-01T18:43:24.061Z
+    version: 1
+api.operation.get-health:
+  id: 4e021309-ee45-4d36-8f07-c844864db0f0
+  path: api.operation.get-health
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: GET /health
+  description: Liveness check.
+  attributes:
+    operationId: health
+    summary: Liveness check
+    tags: ops
+    http_method: GET
+    http_path: /health
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.ts
+        symbol: registerRoutes
+  metadata:
+    created_at: 2026-12-01T18:43:24.061Z
+    updated_at: 2026-12-01T18:43:24.061Z
+    version: 1

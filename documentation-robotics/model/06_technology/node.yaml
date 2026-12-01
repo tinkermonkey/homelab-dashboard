@@ -1,0 +1,14 @@
+technology.node.hp7052:
+  id: f86aa713-778e-4fd5-b830-6064776d4cb8
+  path: technology.node.hp7052
+  spec_node_id: technology.node
+  type: node
+  layer_id: technology
+  name: hp7052
+  description: The host that runs the dashboard container (port 8080).
+  attributes:
+    nodeType: physical-server
+  metadata:
+    created_at: 2026-12-01T18:43:24.062Z
+    updated_at: 2026-12-01T18:43:24.062Z
+    version: 1

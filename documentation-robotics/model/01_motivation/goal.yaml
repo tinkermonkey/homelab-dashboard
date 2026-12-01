@@ -1,0 +1,14 @@
+motivation.goal.see-homelab-health-from-real-data:
+  id: 0b618cd1-d429-4ff9-854a-6501535cc5f2
+  path: motivation.goal.see-homelab-health-from-real-data
+  spec_node_id: motivation.goal
+  type: goal
+  layer_id: motivation
+  name: See homelab health from real data
+  description: Show the homelab's hosts, network, apps and traffic in one place, from live monitoring sources only.
+  attributes:
+    priority: high
+  metadata:
+    created_at: 2026-12-01T18:43:24.058Z
+    updated_at: 2026-12-01T18:43:24.058Z
+    version: 1

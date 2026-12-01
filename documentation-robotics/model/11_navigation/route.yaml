@@ -1,0 +1,162 @@
+navigation.route.cluster-overview:
+  id: e0354cd5-8d53-4448-9af3-ecd1c26801d3
+  path: navigation.route.cluster-overview
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: /cluster/overview
+  description: Renders the Overview view.
+  attributes:
+    type: public
+  source_reference:
+    provenance: manual
+    locations:
+      - file: client/src/App.tsx
+  metadata:
+    created_at: 2026-12-01T18:43:24.059Z
+    updated_at: 2026-12-01T18:43:24.059Z
+    version: 1
+navigation.route.cluster-servers:
+  id: f9f90516-d7f5-4466-a2d8-01b356e62bfc
+  path: navigation.route.cluster-servers
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: /cluster/servers
+  description: Renders the Servers view.
+  attributes:
+    type: public
+  source_reference:
+    provenance: manual
+    locations:
+      - file: client/src/App.tsx
+  metadata:
+    created_at: 2026-12-01T18:43:24.059Z
+    updated_at: 2026-12-01T18:43:24.059Z
+    version: 1
+navigation.route.cluster-containers:
+  id: ab992ce0-1049-4b32-8a5e-60a0817c28c8
+  path: navigation.route.cluster-containers
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: /cluster/containers
+  description: Renders the Containers view.
+  attributes:
+    type: public
+  source_reference:
+    provenance: manual
+    locations:
+      - file: client/src/App.tsx
+  metadata:
+    created_at: 2026-12-01T18:43:24.059Z
+    updated_at: 2026-12-01T18:43:24.059Z
+    version: 1
+navigation.route.cluster-network:
+  id: 0bd39d16-73e1-4f61-ba83-274c5482dfb4
+  path: navigation.route.cluster-network
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: /cluster/network
+  description: Renders the Network view.
+  attributes:
+    type: public
+  source_reference:
+    provenance: manual
+    locations:
+      - file: client/src/App.tsx
+  metadata:
+    created_at: 2026-12-01T18:43:24.059Z
+    updated_at: 2026-12-01T18:43:24.059Z
+    version: 1
+navigation.route.cluster-applications:
+  id: 49d44df1-d6d5-49ec-952e-eb2e72321c11
+  path: navigation.route.cluster-applications
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: /cluster/applications
+  description: Renders the Applications view.
+  attributes:
+    type: public
+  source_reference:
+    provenance: manual
+    locations:
+      - file: client/src/App.tsx
+  metadata:
+    created_at: 2026-12-01T18:43:24.059Z
+    updated_at: 2026-12-01T18:43:24.059Z
+    version: 1
+navigation.route.cluster-storage:
+  id: 9632b416-3f52-4d46-8201-30bf5e29cfaf
+  path: navigation.route.cluster-storage
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: /cluster/storage
+  description: Renders the Storage view.
+  attributes:
+    type: public
+  source_reference:
+    provenance: manual
+    locations:
+      - file: client/src/App.tsx
+  metadata:
+    created_at: 2026-12-01T18:43:24.059Z
+    updated_at: 2026-12-01T18:43:24.059Z
+    version: 1
+navigation.route.cluster-topology:
+  id: f8555638-aec8-4dc3-9e36-bc6c96060acc
+  path: navigation.route.cluster-topology
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: /cluster/topology
+  description: Renders the Topology view.
+  attributes:
+    type: public
+  source_reference:
+    provenance: manual
+    locations:
+      - file: client/src/App.tsx
+  metadata:
+    created_at: 2026-12-01T18:43:24.059Z
+    updated_at: 2026-12-01T18:43:24.059Z
+    version: 1
+navigation.route.cluster-logs:
+  id: 9e971840-5311-4436-9460-c67dde2d7bca
+  path: navigation.route.cluster-logs
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: /cluster/logs
+  description: Renders the Logs view.
+  attributes:
+    type: public
+  source_reference:
+    provenance: manual
+    locations:
+      - file: client/src/App.tsx
+  metadata:
+    created_at: 2026-12-01T18:43:24.060Z
+    updated_at: 2026-12-01T18:43:24.060Z
+    version: 1
+navigation.route.cluster-configuration:
+  id: 308d22bb-cdd2-42a7-90ce-536a5936b16d
+  path: navigation.route.cluster-configuration
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: /cluster/configuration
+  description: Renders the Configuration view.
+  attributes:
+    type: public
+  source_reference:
+    provenance: manual
+    locations:
+      - file: client/src/App.tsx
+  metadata:
+    created_at: 2026-12-01T18:43:24.060Z
+    updated_at: 2026-12-01T18:43:24.060Z
+    version: 1

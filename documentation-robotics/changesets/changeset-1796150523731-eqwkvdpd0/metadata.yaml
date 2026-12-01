@@ -2,8 +2,8 @@ id: changeset-1796150523731-eqwkvdpd0
 name: bootstrap-homelab-dashboard
 description: "Bootstrap: model the homelab-dashboard as built (client views, server routes and clients, shared types, data sources), reviewed for completeness and accuracy."
 created: 2026-12-01T18:42:03.731Z
-modified: 2026-12-01T18:46:15.550Z
-status: staged
+modified: 2026-12-01T18:48:49.016Z
+status: committed
 baseSnapshot: v2:sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
 origin:
   kind: extract

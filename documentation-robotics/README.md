@@ -4,16 +4,29 @@
 
 | Metric              | Value                    |
 | ------------------- | ------------------------ |
-| Total Elements      | 0                        |
-| Total Relationships | 0                        |
-| Populated Layers    | 0                        |
-| Last Updated        | 2026-12-01T18:41:36.399Z |
+| Total Elements      | 292                      |
+| Total Relationships | 369                      |
+| Populated Layers    | 10                       |
+| Last Updated        | 2026-12-01T18:48:49.067Z |
 | CLI Version         | 0.9.0                    |
 | Spec Version        | 0.16.0                   |
 
 ## Project Summary
 
 The homelab's monitoring dashboard: a React SPA on Heimdall and a Fastify server that reads Elasticsearch (Metricbeat, ElastiFlow), homelab-data-mcp (UDM, Docker, logs) and the Ansible edge manifest.
+
+**Populated Layers**:
+
+- Motivation
+- Product
+- Application
+- Technology
+- API
+- Data Model
+- Data Store
+- UX
+- Navigation
+- Testing
 
 ## About Documentation Robotics
 
@@ -39,22 +52,22 @@ Each layer is independently managed but interconnected, allowing elements in hig
 
 ## Layer Reports
 
-| Layer       | Elements | Report |
-| ----------- | -------- | ------ |
-| Motivation  | 0        | —      |
-| Business    | 0        | —      |
-| Product     | 0        | —      |
-| Security    | 0        | —      |
-| Application | 0        | —      |
-| Technology  | 0        | —      |
-| API         | 0        | —      |
-| Data Model  | 0        | —      |
-| Data Store  | 0        | —      |
-| UX          | 0        | —      |
-| Navigation  | 0        | —      |
-| APM         | 0        | —      |
-| Testing     | 0        | —      |
+| Layer       | Elements | Report                                                                     |
+| ----------- | -------- | -------------------------------------------------------------------------- |
+| Motivation  | 2        | [01-motivation-layer-report.md](./reports/01-motivation-layer-report.md)   |
+| Business    | 0        | —                                                                          |
+| Product     | 10       | [03-product-layer-report.md](./reports/03-product-layer-report.md)         |
+| Security    | 0        | —                                                                          |
+| Application | 31       | [05-application-layer-report.md](./reports/05-application-layer-report.md) |
+| Technology  | 7        | [06-technology-layer-report.md](./reports/06-technology-layer-report.md)   |
+| API         | 8        | [07-api-layer-report.md](./reports/07-api-layer-report.md)                 |
+| Data Model  | 14       | [08-data-model-layer-report.md](./reports/08-data-model-layer-report.md)   |
+| Data Store  | 3        | [09-data-store-layer-report.md](./reports/09-data-store-layer-report.md)   |
+| UX          | 22       | [10-ux-layer-report.md](./reports/10-ux-layer-report.md)                   |
+| Navigation  | 10       | [11-navigation-layer-report.md](./reports/11-navigation-layer-report.md)   |
+| APM         | 0        | —                                                                          |
+| Testing     | 185      | [13-testing-layer-report.md](./reports/13-testing-layer-report.md)         |
 
 ---
 
-Generated: 2026-12-01T18:41:36.479Z | Model Version: 0.1.0
+Generated: 2026-12-01T18:48:49.078Z | Model Version: 0.1.0

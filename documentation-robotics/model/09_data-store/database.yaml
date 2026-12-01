@@ -1,0 +1,15 @@
+data-store.database.elasticsearch:
+  id: fd61ff63-1a33-410d-9b07-e0722e9ecdf7
+  path: data-store.database.elasticsearch
+  spec_node_id: data-store.database
+  type: database
+  layer_id: data-store
+  name: Elasticsearch
+  description: "The homelab's Elasticsearch on t5610 (9200): Metricbeat, ElastiFlow, Unbound DNS and log indices."
+  attributes:
+    engine: elasticsearch
+    paradigm: SEARCH_ENGINE
+  metadata:
+    created_at: 2026-12-01T18:43:24.062Z
+    updated_at: 2026-12-01T18:43:24.062Z
+    version: 1

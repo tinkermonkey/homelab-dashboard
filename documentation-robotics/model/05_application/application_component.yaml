@@ -1,0 +1,108 @@
+application.applicationcomponent.dashboard-client:
+  id: 23a91713-1ff6-4b74-b2af-d377b2d24a97
+  path: application.applicationcomponent.dashboard-client
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Dashboard client
+  description: React SPA built with Vite; polls the server's /api endpoints with React Query.
+  attributes:
+    type: internal
+  source_reference:
+    provenance: manual
+    locations:
+      - file: client/src/main.tsx
+  metadata:
+    created_at: 2026-12-01T18:43:24.060Z
+    updated_at: 2026-12-01T18:43:24.060Z
+    version: 1
+application.applicationcomponent.dashboard-server:
+  id: 7e3cb644-9109-4de4-98b2-ee9eca8d1061
+  path: application.applicationcomponent.dashboard-server
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Dashboard server
+  description: "Fastify backend-for-frontend: joins Elasticsearch, homelab-data-mcp and the edge manifest into the /api payloads, with a short TTL cache."
+  attributes:
+    type: internal
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.ts
+        symbol: registerRoutes
+  metadata:
+    created_at: 2026-12-01T18:43:24.060Z
+    updated_at: 2026-12-01T18:43:24.060Z
+    version: 1
+application.applicationcomponent.metricbeat-client:
+  id: 87733b1c-09e1-492d-815e-ae205ef116e4
+  path: application.applicationcomponent.metricbeat-client
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Metricbeat client
+  description: "Queries Metricbeat data in Elasticsearch: CPU, memory, disk histories, host snapshot (last seen, memory, LAN IP, OS), interface rates, filesystem capacity, load."
+  attributes:
+    type: internal
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/metricbeat-client.ts
+        symbol: MetricbeatClient
+  metadata:
+    created_at: 2026-12-01T18:43:24.060Z
+    updated_at: 2026-12-01T18:43:24.060Z
+    version: 1
+application.applicationcomponent.elasti-flow-client:
+  id: e8214dc0-8001-4bee-844b-8da3183abe0f
+  path: application.applicationcomponent.elasti-flow-client
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: ElastiFlow client
+  description: "Queries ElastiFlow flows: per-host throughput history and the external networks each host reaches."
+  attributes:
+    type: internal
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/elastiflow-client.ts
+        symbol: ElastiFlowClient
+  metadata:
+    created_at: 2026-12-01T18:43:24.060Z
+    updated_at: 2026-12-01T18:43:24.060Z
+    version: 1
+application.applicationcomponent.mcp-client:
+  id: df898ede-a19d-4cb3-935d-5543c18fa86a
+  path: application.applicationcomponent.mcp-client
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: MCP client
+  description: MCP Streamable HTTP client for homelab-data-mcp, with session recovery and per-call timeouts.
+  attributes:
+    type: internal
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/mcp-client.ts
+        symbol: MCPClient
+  metadata:
+    created_at: 2026-12-01T18:43:24.060Z
+    updated_at: 2026-12-01T18:43:24.060Z
+    version: 1
+application.applicationcomponent.homelab-data-mcp:
+  id: d9e4506e-2ae3-425a-adb6-5ba16642cd1f
+  path: application.applicationcomponent.homelab-data-mcp
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: homelab-data-mcp
+  description: "phone-home's MCP server on t5610: UDM health and clients, Docker inventory, log queries. Firewalled to hp7052."
+  attributes:
+    type: external
+  metadata:
+    created_at: 2026-12-01T18:43:24.060Z
+    updated_at: 2026-12-01T18:43:24.060Z
+    version: 1

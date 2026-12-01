@@ -1,0 +1,19 @@
+ux.uxapplication.homelab-dashboard:
+  id: 9a895fd4-f21c-435c-8a46-be1b62d4dbb6
+  path: ux.uxapplication.homelab-dashboard
+  spec_node_id: ux.uxapplication
+  type: uxapplication
+  layer_id: ux
+  name: Homelab Dashboard
+  description: "The web client: a Heimdall shell (sidebar, topbar, statusbar) around nine routed views."
+  attributes:
+    channel: web
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/App.tsx
+        symbol: App
+  metadata:
+    created_at: 2026-12-01T18:43:24.059Z
+    updated_at: 2026-12-01T18:43:24.059Z
+    version: 1

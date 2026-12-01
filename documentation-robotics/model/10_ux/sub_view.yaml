@@ -1,0 +1,119 @@
+ux.subview.host-card:
+  id: 5f00d2b3-ae62-4cf6-a2cd-e7bfce73e577
+  path: ux.subview.host-card
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: HostCard
+  description: "One host: CPU, memory, disk, NET, OS, load, containers; offline with last seen."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/overview/HostCard.tsx
+        symbol: HostCard
+  metadata:
+    created_at: 2026-12-01T18:44:15.863Z
+    updated_at: 2026-12-01T18:44:15.863Z
+    version: 1
+ux.subview.gateway-panel:
+  id: 766a9232-e6c6-4fd8-8790-127632472277
+  path: ux.subview.gateway-panel
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: GatewayPanel
+  description: "Internet connection: ISP, public IP, ping, clients, last speedtest, WAN throughput."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/overview/GatewayPanel.tsx
+        symbol: GatewayPanel
+  metadata:
+    created_at: 2026-12-01T18:44:15.863Z
+    updated_at: 2026-12-01T18:44:15.863Z
+    version: 1
+ux.subview.apps-panel:
+  id: 5853eac1-1c91-446f-b36d-fc837abe2169
+  path: ux.subview.apps-panel
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: AppsPanel
+  description: Containers as applications, tabbed by host.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/overview/AppsPanel.tsx
+        symbol: AppsPanel
+  metadata:
+    created_at: 2026-12-01T18:44:15.863Z
+    updated_at: 2026-12-01T18:44:15.863Z
+    version: 1
+ux.subview.host-containers-panel:
+  id: e7422cb7-d567-4149-b6dc-5778092e98a4
+  path: ux.subview.host-containers-panel
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: HostContainersPanel
+  description: One host's containers table.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/containers/HostContainersPanel.tsx
+        symbol: HostContainersPanel
+  metadata:
+    created_at: 2026-12-01T18:44:15.864Z
+    updated_at: 2026-12-01T18:44:15.864Z
+    version: 1
+ux.subview.containers-tab:
+  id: 9688dd40-12f4-48be-8d2a-30ed0680612d
+  path: ux.subview.containers-tab
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: ContainersTab
+  description: All containers, per host.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/containers/ContainersTab.tsx
+        symbol: ContainersTab
+  metadata:
+    created_at: 2026-12-01T18:44:15.864Z
+    updated_at: 2026-12-01T18:44:15.864Z
+    version: 1
+ux.subview.networks-tab:
+  id: 14bc6757-3892-4322-b114-db7058fce088
+  path: ux.subview.networks-tab
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: NetworksTab
+  description: Docker networks per host.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/containers/NetworksTab.tsx
+        symbol: NetworksTab
+  metadata:
+    created_at: 2026-12-01T18:44:15.864Z
+    updated_at: 2026-12-01T18:44:15.864Z
+    version: 1
+ux.subview.volumes-tab:
+  id: 70f57d36-9e1a-42fe-9e77-7e39cd1b3989
+  path: ux.subview.volumes-tab
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: VolumesTab
+  description: Docker volumes per host.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/containers/VolumesTab.tsx
+        symbol: VolumesTab
+  metadata:
+    created_at: 2026-12-01T18:44:15.864Z
+    updated_at: 2026-12-01T18:44:15.864Z
+    version: 1

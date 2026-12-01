@@ -1,0 +1,171 @@
+ux.view.overview-view:
+  id: bba1340b-d81b-4dbb-9343-842b70f47937
+  path: ux.view.overview-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Overview view
+  description: Host cards, WAN, cluster summary and applications.
+  attributes:
+    type: page
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/overview/OverviewView.tsx
+        symbol: OverviewView
+  metadata:
+    created_at: 2026-12-01T18:43:24.059Z
+    updated_at: 2026-12-01T18:43:24.059Z
+    version: 1
+ux.view.servers-view:
+  id: 62191736-6d83-44ac-80b3-94eda4be062e
+  path: ux.view.servers-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Servers view
+  description: Host table with CPU, memory, disk, OS, offline state.
+  attributes:
+    type: page
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/servers/ServersView.tsx
+        symbol: ServersView
+  metadata:
+    created_at: 2026-12-01T18:43:24.059Z
+    updated_at: 2026-12-01T18:43:24.059Z
+    version: 1
+ux.view.containers-view:
+  id: e8789d00-4e4b-4be6-9a5e-3e85d5956f23
+  path: ux.view.containers-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Containers view
+  description: "Docker inventory per host: containers, networks, volumes."
+  attributes:
+    type: page
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/containers/ContainersView.tsx
+        symbol: ContainersView
+  metadata:
+    created_at: 2026-12-01T18:43:24.059Z
+    updated_at: 2026-12-01T18:43:24.059Z
+    version: 1
+ux.view.network-view:
+  id: 996f4602-0741-4f08-a867-4e8b62979f2d
+  path: ux.view.network-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Network view
+  description: WAN link and speedtest from the UDM, published services.
+  attributes:
+    type: page
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/network/NetworkView.tsx
+        symbol: NetworkView
+  metadata:
+    created_at: 2026-12-01T18:43:24.059Z
+    updated_at: 2026-12-01T18:43:24.059Z
+    version: 1
+ux.view.applications-view:
+  id: f2390603-425b-45d4-a48e-55b9c8673bd4
+  path: ux.view.applications-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Applications view
+  description: Every container as an application, by host.
+  attributes:
+    type: page
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/applications/ApplicationsView.tsx
+        symbol: ApplicationsView
+  metadata:
+    created_at: 2026-12-01T18:43:24.059Z
+    updated_at: 2026-12-01T18:43:24.059Z
+    version: 1
+ux.view.storage-view:
+  id: 52203b36-51c6-41df-bdeb-3f1feb7fa9dd
+  path: ux.view.storage-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Storage view
+  description: Root filesystem capacity per host and Docker volumes.
+  attributes:
+    type: page
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/storage/StorageView.tsx
+        symbol: StorageView
+  metadata:
+    created_at: 2026-12-01T18:43:24.059Z
+    updated_at: 2026-12-01T18:43:24.059Z
+    version: 1
+ux.view.topology-view:
+  id: af9f6be6-f04e-482d-b7df-4221a8ceae7e
+  path: ux.view.topology-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Topology view
+  description: Layer-lanes graph from the internet through the edge, gateway, interfaces and hosts to apps and what they reach.
+  attributes:
+    type: page
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/topology/TopologyView.tsx
+        symbol: TopologyView
+  metadata:
+    created_at: 2026-12-01T18:43:24.059Z
+    updated_at: 2026-12-01T18:43:24.059Z
+    version: 1
+ux.view.logs-view:
+  id: 1a9f38db-ace3-43bf-ae9e-f2d5d250f9fe
+  path: ux.view.logs-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Logs view
+  description: OpenTelemetry log stream from Elasticsearch.
+  attributes:
+    type: page
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/logs/LogsView.tsx
+        symbol: LogsView
+  metadata:
+    created_at: 2026-12-01T18:43:24.060Z
+    updated_at: 2026-12-01T18:43:24.060Z
+    version: 1
+ux.view.configuration-view:
+  id: 8710356a-0188-4de8-a35e-e61eafe8cf24
+  path: ux.view.configuration-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Configuration view
+  description: Display preferences saved to the browser.
+  attributes:
+    type: page
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/settings/SettingsView.tsx
+        symbol: SettingsView
+  metadata:
+    created_at: 2026-12-01T18:43:24.060Z
+    updated_at: 2026-12-01T18:43:24.060Z
+    version: 1

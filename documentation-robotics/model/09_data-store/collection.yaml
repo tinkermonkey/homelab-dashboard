@@ -1,0 +1,24 @@
+data-store.collection.metricbeat:
+  id: f4c20cf8-bcc2-4a9f-ae9f-70244ea95329
+  path: data-store.collection.metricbeat
+  spec_node_id: data-store.collection
+  type: collection
+  layer_id: data-store
+  name: metricbeat-*
+  description: Metricbeat system and docker metricsets per host.
+  metadata:
+    created_at: 2026-12-01T18:43:24.062Z
+    updated_at: 2026-12-01T18:43:24.062Z
+    version: 1
+data-store.collection.elastiflow-flow-ecs:
+  id: 2a8d2e55-7304-4f54-9d11-d1d139eda097
+  path: data-store.collection.elastiflow-flow-ecs
+  spec_node_id: data-store.collection
+  type: collection
+  layer_id: data-store
+  name: elastiflow-flow-ecs-*
+  description: Flow records the UDM exports over IPFIX.
+  metadata:
+    created_at: 2026-12-01T18:43:24.062Z
+    updated_at: 2026-12-01T18:43:24.062Z
+    version: 1
