@@ -9,7 +9,9 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'http://localhost:3001',
+        // API_PROXY_TARGET points the dev client at another server, e.g. the
+        // deployed dashboard on hp7052 (http://192.168.0.72:8080) for real data.
+        target: process.env.API_PROXY_TARGET ?? 'http://localhost:3001',
         changeOrigin: true,
       },
     },
