@@ -1,0 +1,417 @@
+- type: add
+  elementId: testing.testcasesketch.to-lan-graph-draws-an-ips-detection-to-the-client-it-hit
+  layerName: testing
+  after:
+    id: 3dbf8974-a8fa-40bf-b6a1-94223b554a2d
+    path: testing.testcasesketch.to-lan-graph-draws-an-ips-detection-to-the-client-it-hit
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: toLanGraph > draws an IPS detection to the client it hit
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: client/src/components/network/lanGraph.test.ts
+          symbol: toLanGraph > draws an IPS detection to the client it hit
+    metadata:
+      created_at: 2026-12-01T20:57:21.873Z
+      updated_at: 2026-12-01T20:57:21.873Z
+      version: 1
+  timestamp: 2026-12-01T20:57:21.934Z
+  sequenceNumber: 0
+  origin:
+    by: tier0
+    rule: js_test_case_call
+- type: add
+  elementId: testing.testcasesketch.to-lan-graph-gives-every-node-and-edge-a-unique-id
+  layerName: testing
+  after:
+    id: fd9ab7e2-0de3-4dda-8211-e619b4d3110a
+    path: testing.testcasesketch.to-lan-graph-gives-every-node-and-edge-a-unique-id
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: toLanGraph > gives every node and edge a unique id
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: client/src/components/network/lanGraph.test.ts
+          symbol: toLanGraph > gives every node and edge a unique id
+    metadata:
+      created_at: 2026-12-01T20:57:21.873Z
+      updated_at: 2026-12-01T20:57:21.873Z
+      version: 1
+  timestamp: 2026-12-01T20:57:21.934Z
+  sequenceNumber: 1
+  origin:
+    by: tier0
+    rule: js_test_case_call
+- type: add
+  elementId: testing.testcasesketch.to-lan-graph-groups-clients-by-network-under-the-udm-and-weights-them-by-traffic
+  layerName: testing
+  after:
+    id: 458ca351-5696-4f76-be52-4d44573b6c52
+    path: testing.testcasesketch.to-lan-graph-groups-clients-by-network-under-the-udm-and-weights-them-by-traffic
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: toLanGraph > groups clients by network under the UDM and weights them by traffic
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: client/src/components/network/lanGraph.test.ts
+          symbol: toLanGraph > groups clients by network under the UDM and weights them by traffic
+    metadata:
+      created_at: 2026-12-01T20:57:21.873Z
+      updated_at: 2026-12-01T20:57:21.873Z
+      version: 1
+  timestamp: 2026-12-01T20:57:21.934Z
+  sequenceNumber: 2
+  origin:
+    by: tier0
+    rule: js_test_case_call
+- type: add
+  elementId: testing.testcasesketch.transform-network-data-degrades-udm-ips-gracefully-when-the-ips-call-fails
+  layerName: testing
+  after:
+    id: 2ab7ac9c-33eb-4b7a-8c9a-2f472605ecc1
+    path: testing.testcasesketch.transform-network-data-degrades-udm-ips-gracefully-when-the-ips-call-fails
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: transformNetworkData > degrades udm-ips gracefully when the IPS call fails
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/network-transformer.test.ts
+          symbol: transformNetworkData > degrades udm-ips gracefully when the IPS call fails
+    metadata:
+      created_at: 2026-12-01T20:57:21.873Z
+      updated_at: 2026-12-01T20:57:21.873Z
+      version: 1
+  timestamp: 2026-12-01T20:57:21.934Z
+  sequenceNumber: 3
+  origin:
+    by: tier0
+    rule: js_test_case_call
+- type: add
+  elementId: testing.testcasesketch.transform-network-data-extracts-gateway-cpu-and-mem-from-the-wan-subsystems-gw-system-stats
+  layerName: testing
+  after:
+    id: 73259937-3203-4494-bfb9-0c1dd115451a
+    path: testing.testcasesketch.transform-network-data-extracts-gateway-cpu-and-mem-from-the-wan-subsystems-gw-system-stats
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: transformNetworkData > extracts gateway CPU and mem from the wan subsystem's gw_system-stats
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/network-transformer.test.ts
+          symbol: transformNetworkData > extracts gateway CPU and mem from the wan subsystem's gw_system-stats
+    metadata:
+      created_at: 2026-12-01T20:57:21.873Z
+      updated_at: 2026-12-01T20:57:21.873Z
+      version: 1
+  timestamp: 2026-12-01T20:57:21.934Z
+  sequenceNumber: 4
+  origin:
+    by: tier0
+    rule: js_test_case_call
+- type: add
+  elementId: testing.testcasesketch.transform-network-data-lists-every-client-busiest-first-with-its-network-and-ap
+  layerName: testing
+  after:
+    id: 4d8a4269-55f5-459d-8079-9b3187706ee4
+    path: testing.testcasesketch.transform-network-data-lists-every-client-busiest-first-with-its-network-and-ap
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: transformNetworkData > lists every client busiest first, with its network and AP
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/network-transformer.test.ts
+          symbol: transformNetworkData > lists every client busiest first, with its network and AP
+    metadata:
+      created_at: 2026-12-01T20:57:21.873Z
+      updated_at: 2026-12-01T20:57:21.873Z
+      version: 1
+  timestamp: 2026-12-01T20:57:21.934Z
+  sequenceNumber: 5
+  origin:
+    by: tier0
+    rule: js_test_case_call
+- type: add
+  elementId: testing.testcasesketch.transform-network-data-reads-ips-detections-as-the-tool-returns-them
+  layerName: testing
+  after:
+    id: 1bd1ae6a-82d2-442c-ad53-e762763df01e
+    path: testing.testcasesketch.transform-network-data-reads-ips-detections-as-the-tool-returns-them
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: transformNetworkData > reads IPS detections as the tool returns them
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/network-transformer.test.ts
+          symbol: transformNetworkData > reads IPS detections as the tool returns them
+    metadata:
+      created_at: 2026-12-01T20:57:21.873Z
+      updated_at: 2026-12-01T20:57:21.873Z
+      version: 1
+  timestamp: 2026-12-01T20:57:21.934Z
+  sequenceNumber: 6
+  origin:
+    by: tier0
+    rule: js_test_case_call
+- type: add
+  elementId: testing.testcasesketch.transform-network-data-reads-network-events-as-the-tool-returns-them
+  layerName: testing
+  after:
+    id: a09bd968-609b-4cd7-936e-dd2a2c235e29
+    path: testing.testcasesketch.transform-network-data-reads-network-events-as-the-tool-returns-them
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: transformNetworkData > reads network events as the tool returns them
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/network-transformer.test.ts
+          symbol: transformNetworkData > reads network events as the tool returns them
+    metadata:
+      created_at: 2026-12-01T20:57:21.873Z
+      updated_at: 2026-12-01T20:57:21.873Z
+      version: 1
+  timestamp: 2026-12-01T20:57:21.934Z
+  sequenceNumber: 7
+  origin:
+    by: tier0
+    rule: js_test_case_call
+- type: relationship-add
+  elementId: testing.testcasesketch.transform-network-data-degrades-udm-ips-gracefully-when-the-ips-call-fails::tests::application.applicationfunction.transform-network-data
+  layerName: testing
+  after:
+    source: testing.testcasesketch.transform-network-data-degrades-udm-ips-gracefully-when-the-ips-call-fails
+    target: application.applicationfunction.transform-network-data
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T20:57:21.934Z
+  sequenceNumber: 8
+  origin:
+    by: tier0
+    rule: js_test_case_call
+- type: relationship-add
+  elementId: testing.testcasesketch.transform-network-data-extracts-gateway-cpu-and-mem-from-the-wan-subsystems-gw-system-stats::tests::application.applicationfunction.transform-network-data
+  layerName: testing
+  after:
+    source: testing.testcasesketch.transform-network-data-extracts-gateway-cpu-and-mem-from-the-wan-subsystems-gw-system-stats
+    target: application.applicationfunction.transform-network-data
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T20:57:21.934Z
+  sequenceNumber: 9
+  origin:
+    by: tier0
+    rule: js_test_case_call
+- type: relationship-add
+  elementId: testing.testcasesketch.transform-network-data-lists-every-client-busiest-first-with-its-network-and-ap::tests::application.applicationfunction.transform-network-data
+  layerName: testing
+  after:
+    source: testing.testcasesketch.transform-network-data-lists-every-client-busiest-first-with-its-network-and-ap
+    target: application.applicationfunction.transform-network-data
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T20:57:21.934Z
+  sequenceNumber: 10
+  origin:
+    by: tier0
+    rule: js_test_case_call
+- type: relationship-add
+  elementId: testing.testcasesketch.transform-network-data-reads-ips-detections-as-the-tool-returns-them::tests::application.applicationfunction.transform-network-data
+  layerName: testing
+  after:
+    source: testing.testcasesketch.transform-network-data-reads-ips-detections-as-the-tool-returns-them
+    target: application.applicationfunction.transform-network-data
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T20:57:21.934Z
+  sequenceNumber: 11
+  origin:
+    by: tier0
+    rule: js_test_case_call
+- type: relationship-add
+  elementId: testing.testcasesketch.transform-network-data-reads-network-events-as-the-tool-returns-them::tests::application.applicationfunction.transform-network-data
+  layerName: testing
+  after:
+    source: testing.testcasesketch.transform-network-data-reads-network-events-as-the-tool-returns-them
+    target: application.applicationfunction.transform-network-data
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T20:57:21.934Z
+  sequenceNumber: 12
+  origin:
+    by: tier0
+    rule: js_test_case_call
+- type: add
+  elementId: application.applicationfunction.to-lan-graph
+  layerName: application
+  after:
+    id: 804c8cf6-07a6-416f-acbc-abea90aabdeb
+    path: application.applicationfunction.to-lan-graph
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: toLanGraph
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: client/src/components/network/lanGraph.ts
+          symbol: toLanGraph
+    metadata:
+      created_at: 2026-12-01T20:57:37.122Z
+      updated_at: 2026-12-01T20:57:37.122Z
+      version: 1
+  origin:
+    by: agent
+    rule: project:decide-card-0
+  timestamp: 2026-12-01T20:57:37.291Z
+  sequenceNumber: 13
+- type: add
+  elementId: ux.subview.lan-map-panel
+  layerName: ux
+  after:
+    id: abdbe67b-cf83-4926-84da-ab3c34f2945f
+    path: ux.subview.lan-map-panel
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: LanMapPanel
+    description: "The LAN as the UDM Pro sees it, on Heimdall's galaxy layout: networks orbit the UDM, clients orbit their network, and a client's size is its traffic (log-scaled, see trafficWeight)."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: client/src/components/network/LanMapPanel.tsx
+          symbol: LanMapPanel
+    metadata:
+      created_at: 2026-12-01T20:57:37.122Z
+      updated_at: 2026-12-01T20:57:37.122Z
+      version: 1
+  origin:
+    by: agent
+    rule: project:decide-card-1
+  timestamp: 2026-12-01T20:57:37.291Z
+  sequenceNumber: 14
+- type: add
+  elementId: ux.subview.security-panel
+  layerName: ux
+  after:
+    id: 60873300-7d5e-4204-a213-0dfd9254a4f6
+    path: ux.subview.security-panel
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: SecurityPanel
+    description: The UDM's IPS detections, with each target named when it is a known client, and its recent network events.
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: client/src/components/network/SecurityPanel.tsx
+          symbol: SecurityPanel
+    metadata:
+      created_at: 2026-12-01T20:57:37.122Z
+      updated_at: 2026-12-01T20:57:37.122Z
+      version: 1
+  origin:
+    by: agent
+    rule: project:decide-card-2
+  timestamp: 2026-12-01T20:57:37.291Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: application.applicationfunction.to-lan-graph::accesses::data-model.objectschema.network-data
+  layerName: application
+  after:
+    source: application.applicationfunction.to-lan-graph
+    target: data-model.objectschema.network-data
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  origin:
+    by: agent
+    rule: project:decide-card-0
+  timestamp: 2026-12-01T20:57:37.291Z
+  sequenceNumber: 16
+- type: relationship-add
+  elementId: testing.testcasesketch.to-lan-graph-draws-an-ips-detection-to-the-client-it-hit::tests::application.applicationfunction.to-lan-graph
+  layerName: testing
+  after:
+    source: testing.testcasesketch.to-lan-graph-draws-an-ips-detection-to-the-client-it-hit
+    target: application.applicationfunction.to-lan-graph
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  origin:
+    by: tier0
+    rule: js_test_case_call
+  timestamp: 2026-12-01T20:57:37.291Z
+  sequenceNumber: 17
+- type: relationship-add
+  elementId: testing.testcasesketch.to-lan-graph-gives-every-node-and-edge-a-unique-id::tests::application.applicationfunction.to-lan-graph
+  layerName: testing
+  after:
+    source: testing.testcasesketch.to-lan-graph-gives-every-node-and-edge-a-unique-id
+    target: application.applicationfunction.to-lan-graph
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  origin:
+    by: tier0
+    rule: js_test_case_call
+  timestamp: 2026-12-01T20:57:37.291Z
+  sequenceNumber: 18
+- type: relationship-add
+  elementId: testing.testcasesketch.to-lan-graph-groups-clients-by-network-under-the-udm-and-weights-them-by-traffic::tests::application.applicationfunction.to-lan-graph
+  layerName: testing
+  after:
+    source: testing.testcasesketch.to-lan-graph-groups-clients-by-network-under-the-udm-and-weights-them-by-traffic
+    target: application.applicationfunction.to-lan-graph
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  origin:
+    by: tier0
+    rule: js_test_case_call
+  timestamp: 2026-12-01T20:57:37.291Z
+  sequenceNumber: 19

@@ -1,0 +1,19 @@
+id: changeset-1796158641923-76qbk1yx2
+name: extract-16ef3d8..e6a067c
+description: As-built record of the network-lan-graph build (#100), to verify the plan.
+created: 2026-12-01T20:57:21.926Z
+modified: 2026-12-01T20:57:37.298Z
+status: staged
+baseSnapshot: v2:sha256:d325a951b71207fa22568784bbf3ecbcb829b4e44c950d482fa0a1c40d255448
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796158286160-5m6ejldiu
+scope:
+  since: main
+  codeCommit: e6a067cf4a676f48fd7decb362fad2411fb7a266
+stats:
+  additions: 20
+  modifications: 0
+  deletions: 0
+lastSequence: 19
