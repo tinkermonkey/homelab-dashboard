@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { transformDockerData, transformTopologyData } from './mcp-transformer.js';
+import { transformDockerData } from './mcp-transformer.js';
 import { mcpClient } from '../clients/mcp-client.js';
 import type { FastifyBaseLogger } from 'fastify';
 
@@ -69,17 +69,6 @@ describe('MCP Transformer', () => {
         expect.objectContaining({ err: expect.any(Error) }),
         expect.stringContaining('Error fetching container inventory from homelab-data MCP'),
       );
-    });
-  });
-
-  describe('transformTopologyData', () => {
-    it('returns the registry hosts without calling MCP', async () => {
-      const result = await transformTopologyData();
-
-      expect(result.source).toBe('real');
-      expect(result.degraded).toEqual([]);
-      expect(result.data.hosts.length).toBeGreaterThan(0);
-      expect(mcpClient.callTool).not.toHaveBeenCalled();
     });
   });
 });

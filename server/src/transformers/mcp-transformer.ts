@@ -1,7 +1,6 @@
-import type { DOCKER_DATA, TOPOLOGY_DATA } from '@homelab/shared';
+import type { DOCKER_DATA } from '@homelab/shared';
 import type { FastifyBaseLogger } from 'fastify';
 import { mcpClient } from '../clients/mcp-client.js';
-import { SERVER_REGISTRY } from '../cluster-config.js';
 
 export async function transformDockerData(logger: FastifyBaseLogger): Promise<{
   data: DOCKER_DATA;
@@ -23,18 +22,4 @@ export async function transformDockerData(logger: FastifyBaseLogger): Promise<{
     logger.error({ err: error }, 'Error fetching container inventory from homelab-data MCP');
     return { data: { hosts: [] }, degraded: ['docker'], source: 'unavailable' };
   }
-}
-
-// Topology shows the physical cluster hosts. (It used to add an agent roster
-// from the phone-home control plane, retired in 2026-11.)
-export async function transformTopologyData(): Promise<{
-  data: TOPOLOGY_DATA;
-  degraded: string[];
-  source: 'real';
-}> {
-  return {
-    data: { hosts: SERVER_REGISTRY.map(s => s.id) },
-    degraded: [],
-    source: 'real',
-  };
 }

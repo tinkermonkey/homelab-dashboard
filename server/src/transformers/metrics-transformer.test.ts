@@ -141,6 +141,7 @@ describe('transformMetrics', () => {
     // Physical NICs only: docker0 and tailscale0 are left out of NET
     expect(t.net).toMatchObject({ down: '3.0', up: '1.0', v: 4, hist: [1.5] });
     expect(t.load).toBe('1.5 / 1.8 / 2.0');
+    expect(t.interfaces.map(i => i.name)).toEqual(['enp0s25', 'docker0', 'tailscale0']);
     expect(t.uptime).toBe('3d 4h');
   });
 

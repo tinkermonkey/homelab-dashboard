@@ -43,6 +43,42 @@ export class ElastiFlowClient {
 
   // Returns 48 half-hour buckets of bytes/sec for a server (by LAN IP)
   // hostname here is the dashboard server ID (t5610/petit-cochon/hp7052)
+  // The external networks (by AS organization) a host sent traffic to in the
+  // last 24 h, heaviest first. ElastiFlow sees flows at the UDM, so this is
+  // what crossed the WAN; it is sampled, so volumes are lower bounds.
+  async getExternalPeers(hostname: string, size = 4): Promise<Array<{ org: string; bytes: number }>> {
+    const ips = SERVER_IP_MAP[hostname];
+    if (!ips) return [];
+    const response = await fetchWithTimeout(`${this.baseUrl}/elastiflow-flow-ecs-*/_search`, {
+      method: 'POST',
+      headers: this.getHeaders(),
+      body: JSON.stringify({
+        size: 0,
+        query: {
+          bool: {
+            filter: [
+              { range: { '@timestamp': { gte: 'now-24h' } } },
+              { term: { 'flow.locality': 'public' } },
+              { terms: { 'client.ip': ips } },
+            ],
+          },
+        },
+        aggs: {
+          orgs: {
+            terms: { field: 'server.as.organization.name', size, order: { bytes: 'desc' } },
+            aggs: { bytes: { sum: { field: 'network.bytes' } } },
+          },
+        },
+      }),
+      timeout: 15000,
+    });
+    if (!response.ok) throw new Error(`ElastiFlow query failed: HTTP ${response.status}`);
+    const data = (await response.json()) as {
+      aggregations?: { orgs: { buckets: Array<{ key: string; bytes: { value: number } }> } };
+    };
+    return (data.aggregations?.orgs.buckets ?? []).map(b => ({ org: b.key, bytes: b.bytes.value ?? 0 }));
+  }
+
   async getHostThroughput(hostname: string): Promise<number[]> {
     const ips = SERVER_IP_MAP[hostname];
     if (!ips) return [];

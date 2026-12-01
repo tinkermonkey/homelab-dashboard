@@ -91,7 +91,9 @@ const mockNetworkData: NETWORK_DATA = {
 };
 
 const mockTopologyData: TOPOLOGY_DATA = {
-  hosts: [],
+  nodes: [],
+  edges: [],
+  generatedAt: '2026-12-01T12:00:00.000Z',
 };
 
 const mockStatusData: STATUS_DATA = {

@@ -31,6 +31,7 @@ export function emptyLabData(): LAB_DATA {
       mem: { v: 0, hist: [], used: '', total: '', unit: 'GB' as const },
       disk: { v: 0, hist: [], used: '', total: '', unit: 'GB' as const },
       net: { v: 0, hist: [], down: '', up: '', unit: 'Mbps' as const },
+      interfaces: [],
       load: '',
       containers: 0,
     })),
