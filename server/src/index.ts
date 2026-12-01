@@ -3,31 +3,21 @@ import cors from '@fastify/cors';
 import staticPlugin from '@fastify/static';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import type { LAB_DATA, STATUS_DATA } from '@homelab/shared';
+import type { LAB_DATA, STATUS_DATA, ALERTS_DATA, LOGS_DATA } from '@homelab/shared';
 import { getLabData } from './mock-data.js';
 import { config } from './config.js';
 import { getCachedData, peekCache } from './cache.js';
 import { transformMetrics } from './transformers/metrics-transformer.js';
 import { transformDockerData, transformTopologyData } from './transformers/mcp-transformer.js';
 import { transformNetworkData } from './transformers/network-transformer.js';
-import { signozClient } from './clients/signoz-client.js';
+import { transformLogRecords, type ApmLogRecord } from './transformers/logs-transformer.js';
 import { ntopngClient } from './clients/ntopng-client.js';
 import { mcpClient } from './clients/mcp-client.js';
 import { metricbeatClient } from './clients/metricbeat-client.js';
 import { SERVER_REGISTRY } from './cluster-config.js';
-import type { LogEntryDTO } from '@homelab/shared';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-
-// Map a SigNoz/OTEL severity string to the package LogStream level vocabulary.
-function normalizeLogLevel(severity?: string | null): LogEntryDTO['level'] {
-  const s = (severity ?? '').toLowerCase();
-  if (s.startsWith('err') || s === 'fatal' || s === 'critical') return 'ERROR';
-  if (s.startsWith('warn')) return 'WARN';
-  if (s.startsWith('debug') || s === 'trace') return 'DEBUG';
-  return 'INFO';
-}
 
 export async function registerRoutes(app: FastifyInstance) {
   // GET /api/status (2.2s cadence, 2s cache)
@@ -37,8 +27,9 @@ export async function registerRoutes(app: FastifyInstance) {
         const degraded: string[] = [];
         let downMbps = 0;
         let upMbps = 0;
-        let alertCount = 0;
-        let alertPrimary = '';
+        // No alert source is wired up (SigNoz Alertmanager was retired).
+        const alertCount = 0;
+        const alertPrimary = '';
 
         try {
           const stats = await ntopngClient.getWanInterfaceStats();
@@ -47,15 +38,6 @@ export async function registerRoutes(app: FastifyInstance) {
         } catch (err) {
           app.log.error(`ntopng stats unavailable: ${err instanceof Error ? err.message : String(err)}`);
           degraded.push('ntopng');
-        }
-
-        try {
-          const alerts = await signozClient.getActiveAlerts();
-          alertCount = alerts.length;
-          alertPrimary = alerts[0]?.name ?? '';
-        } catch (err) {
-          app.log.error(`signoz alerts unavailable: ${err instanceof Error ? err.message : String(err)}`);
-          degraded.push('signoz');
         }
 
         // Ping latency from UDM Pro WAN monitoring (uptime_stats.WAN.latency_average)
@@ -170,33 +152,10 @@ export async function registerRoutes(app: FastifyInstance) {
     }
   });
 
-  // GET /api/alerts (5s cadence, 3s cache) - active alerts from SigNoz Alertmanager
+  // GET /api/alerts — no alert source is wired up since SigNoz Alertmanager
+  // was retired, so this always reports an empty list with source 'none'.
   app.get('/api/alerts', async (request, reply) => {
-    try {
-      const data = await getCachedData('alerts', 3, async () => {
-        try {
-          // Try to fetch from SigNoz Alertmanager
-          const alerts = await signozClient.getActiveAlerts();
-          return {
-            alerts,
-            source: 'alertmanager',
-          };
-        } catch (error) {
-          const message = error instanceof Error ? error.message : 'Unknown error';
-          app.log.warn(`SigNoz Alertmanager unavailable: ${message}`);
-          return {
-            alerts: [],
-            source: 'unavailable',
-          };
-        }
-      }, (msg) => app.log.error(msg));
-
-      reply.send(data);
-    } catch (error) {
-      const message = error instanceof Error ? error.message : 'Unknown error';
-      app.log.error(`Failed to fetch alerts: ${message}`);
-      reply.status(500).send({ error: 'Failed to fetch alerts' });
-    }
+    reply.send({ alerts: [], source: 'none' } satisfies ALERTS_DATA);
   });
 
   // GET /api/network (30s cadence, 20s cache) — UDM subsystem health, clients, IPS events
@@ -219,24 +178,15 @@ export async function registerRoutes(app: FastifyInstance) {
     }
   });
 
-  // GET /api/logs (10s cache) — operational log stream from SigNoz via homelab-data MCP
+  // GET /api/logs (10s cache) — OpenTelemetry log stream from Elasticsearch via
+  // homelab-data MCP's apm_query_logs (default window: last hour, newest first)
   app.get('/api/logs', async (request, reply) => {
     try {
       const data = await getCachedData('logs', 10, async () => {
-        const raw = await mcpClient.callTool('signoz_query_logs', { limit: 100 }) as
-          | { result?: Array<{ timestamp?: number; severity?: string | null; service?: string | null; body?: string; trace_id?: string | null }> }
-          | Array<{ timestamp?: number; severity?: string | null; service?: string | null; body?: string; trace_id?: string | null }>;
-        const records = Array.isArray(raw) ? raw : (raw?.result ?? []);
-        const entries: LogEntryDTO[] = records.map((r, i) => ({
-          id: r.trace_id || `log-${i}`,
-          // SigNoz timestamps are epoch nanoseconds
-          timestamp: r.timestamp ? Math.floor(r.timestamp / 1e6) : Date.now(),
-          level: normalizeLogLevel(r.severity),
-          op: r.service || 'signoz',
-          target: r.service || '',
-          message: r.body ?? '',
-        }));
-        return { entries, source: 'signoz' as const };
+        const raw = await mcpClient.callTool('apm_query_logs', { limit: 100 }) as
+          | { result?: ApmLogRecord[] }
+          | ApmLogRecord[];
+        return { entries: transformLogRecords(raw), source: 'elasticsearch' } satisfies LOGS_DATA;
       }, (msg) => app.log.error(msg));
       reply.send(data);
     } catch (error) {

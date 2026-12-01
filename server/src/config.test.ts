@@ -36,18 +36,13 @@ describe('config', () => {
     expect(config.host).toBe('localhost');
   });
 
-  it('reads SIGNOZ_URL from environment', async () => {
+  it('no longer exposes SigNoz settings', async () => {
     process.env.SIGNOZ_URL = 'http://signoz:4317';
-    vi.resetModules();
-    const { config } = await import('./config.js');
-    expect(config.signozUrl).toBe('http://signoz:4317');
-  });
-
-  it('reads SIGNOZ_API_TOKEN from environment', async () => {
     process.env.SIGNOZ_API_TOKEN = 'test-token';
     vi.resetModules();
     const { config } = await import('./config.js');
-    expect(config.signozApiToken).toBe('test-token');
+    expect(config).not.toHaveProperty('signozUrl');
+    expect(config).not.toHaveProperty('signozApiToken');
   });
 
   it('reads ntopng token from environment', async () => {
@@ -106,8 +101,6 @@ describe('config', () => {
     const expectedKeys = [
       'port',
       'host',
-      'signozUrl',
-      'signozApiToken',
       'ntopngUrl',
       'ntopngToken',
       'elastiflowUrl',

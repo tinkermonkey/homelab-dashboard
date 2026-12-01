@@ -4,6 +4,8 @@ import cors from '@fastify/cors';
 import type { LAB_DATA, DOCKER_DATA, TOPOLOGY_DATA, STATUS_DATA, Alert, NETWORK_DATA } from '@homelab/shared';
 import { registerRoutes } from './index.js';
 import { getCachedData, clearCache } from './cache.js';
+import { mcpClient } from './clients/mcp-client.js';
+import { ntopngClient } from './clients/ntopng-client.js';
 
 // Mock modules
 vi.mock('./mock-data.js', () => ({
@@ -17,14 +19,13 @@ vi.mock('./mock-data.js', () => ({
 vi.mock('./cache.js');
 vi.mock('./transformers/metrics-transformer.js');
 vi.mock('./transformers/mcp-transformer.js');
-vi.mock('./clients/signoz-client.js');
+vi.mock('./clients/mcp-client.js');
+vi.mock('./clients/ntopng-client.js');
 
 vi.mock('./config.js', () => ({
   config: {
     port: 3001,
     host: 'localhost',
-    signozUrl: 'http://signoz:4317',
-    signozApiToken: '',
     ntopngUrl: 'http://ntopng:3000',
     ntopngToken: '',
     elastiflowUrl: 'http://elastiflow:9200',
@@ -170,6 +171,26 @@ describe('Server Routes', () => {
       expect(JSON.parse(response.body)).toEqual(mockStatusData);
     });
 
+    it('reports zero alerts and does not mark alerts degraded', async () => {
+      vi.mocked(getCachedData).mockImplementation(async (_key, _ttl, fetcher) => fetcher());
+      vi.mocked(ntopngClient.getWanInterfaceStats).mockResolvedValue({
+        downMbps: 500, upMbps: 100, downHist: [], upHist: [], egressTodayGB: 0,
+      });
+      vi.mocked(mcpClient.callTool).mockResolvedValue({
+        result: [{ subsystem: 'wan', uptime_stats: { WAN: { latency_average: 12 } } }],
+      });
+
+      const response = await fastify.inject({ method: 'GET', url: '/api/status' });
+
+      expect(response.statusCode).toBe(200);
+      const body = JSON.parse(response.body);
+      expect(body.alertCount).toBe(0);
+      expect(body.alertPrimary).toBe('');
+      expect(body.degraded).toEqual([]);
+      expect(body.downMbps).toBe(500);
+      expect(body.ping).toBe(12);
+    });
+
     it('returns 500 when cache fails', async () => {
       vi.mocked(getCachedData).mockRejectedValue(new Error('Cache error'));
 
@@ -198,7 +219,7 @@ describe('Server Routes', () => {
     });
 
     it('returns cluster data with status 206 when degraded', async () => {
-      const clusterData = { ...mockLabData, degraded: ['signoz'] };
+      const clusterData = { ...mockLabData, degraded: ['ntopng'] };
       vi.mocked(getCachedData).mockResolvedValue(clusterData);
 
       const response = await fastify.inject({
@@ -207,7 +228,7 @@ describe('Server Routes', () => {
       });
 
       expect(response.statusCode).toBe(206);
-      expect(JSON.parse(response.body).degraded).toEqual(['signoz']);
+      expect(JSON.parse(response.body).degraded).toEqual(['ntopng']);
     });
 
     it('returns 500 when cache fails', async () => {
@@ -325,51 +346,21 @@ describe('Server Routes', () => {
   });
 
   describe('GET /api/alerts', () => {
-    it('returns alerts from alertmanager when available', async () => {
-      const alertData = { alerts: mockAlerts, source: 'alertmanager' };
-      vi.mocked(getCachedData).mockResolvedValue(alertData);
-
+    it('returns no alerts with source none (no alert source configured)', async () => {
       const response = await fastify.inject({
         method: 'GET',
         url: '/api/alerts',
       });
 
       expect(response.statusCode).toBe(200);
-      const body = JSON.parse(response.body);
-      expect(body.alerts).toEqual(mockAlerts);
-      expect(body.source).toBe('alertmanager');
-    });
-
-    it('falls back to mock alerts when alertmanager fails', async () => {
-      const alertData = { alerts: mockAlerts, source: 'mock' };
-      vi.mocked(getCachedData).mockResolvedValue(alertData);
-
-      const response = await fastify.inject({
-        method: 'GET',
-        url: '/api/alerts',
-      });
-
-      expect(response.statusCode).toBe(200);
-      const body = JSON.parse(response.body);
-      expect(body.source).toBe('mock');
-    });
-
-    it('returns 500 when cache fails', async () => {
-      vi.mocked(getCachedData).mockRejectedValue(new Error('Cache error'));
-
-      const response = await fastify.inject({
-        method: 'GET',
-        url: '/api/alerts',
-      });
-
-      expect(response.statusCode).toBe(500);
-      expect(JSON.parse(response.body)).toEqual({ error: 'Failed to fetch alerts' });
+      expect(JSON.parse(response.body)).toEqual({ alerts: [], source: 'none' });
+      expect(getCachedData).not.toHaveBeenCalled();
     });
   });
 
   describe('GET /api/logs', () => {
-    it('returns log entries from the signoz source', async () => {
-      vi.mocked(getCachedData).mockResolvedValue({ entries: mockLogEntries, source: 'signoz' });
+    it('returns log entries from the elasticsearch source', async () => {
+      vi.mocked(getCachedData).mockResolvedValue({ entries: mockLogEntries, source: 'elasticsearch' });
 
       const response = await fastify.inject({
         method: 'GET',
@@ -378,7 +369,7 @@ describe('Server Routes', () => {
 
       expect(response.statusCode).toBe(200);
       const body = JSON.parse(response.body);
-      expect(body.source).toBe('signoz');
+      expect(body.source).toBe('elasticsearch');
       expect(body.entries).toEqual(mockLogEntries);
     });
 
@@ -394,8 +385,51 @@ describe('Server Routes', () => {
       expect(JSON.parse(response.body)).toEqual({ entries: [], source: 'unavailable' });
     });
 
+    it('queries apm_query_logs and maps ISO timestamps to entries', async () => {
+      vi.mocked(getCachedData).mockImplementation(async (_key, _ttl, fetcher) => fetcher());
+      vi.mocked(mcpClient.callTool).mockResolvedValue({
+        result: [
+          {
+            timestamp: '2026-11-30T23:27:31.095Z',
+            severity: 'ERROR',
+            service: 'phone-home-maps-mcp',
+            body: 'upstream failed',
+            trace_id: 'abc',
+            span_id: 'def',
+            event_name: null,
+          },
+        ],
+      });
+
+      const response = await fastify.inject({ method: 'GET', url: '/api/logs' });
+
+      expect(mcpClient.callTool).toHaveBeenCalledWith('apm_query_logs', { limit: 100 });
+      const body = JSON.parse(response.body);
+      expect(body.source).toBe('elasticsearch');
+      expect(body.entries).toEqual([
+        {
+          id: 'abc:def:2026-11-30T23:27:31.095Z',
+          timestamp: Date.parse('2026-11-30T23:27:31.095Z'),
+          level: 'ERROR',
+          op: 'phone-home-maps-mcp',
+          target: 'phone-home-maps-mcp',
+          message: 'upstream failed',
+        },
+      ]);
+    });
+
+    it('returns unavailable when the MCP call fails', async () => {
+      vi.mocked(getCachedData).mockImplementation(async (_key, _ttl, fetcher) => fetcher());
+      vi.mocked(mcpClient.callTool).mockRejectedValue(new Error('unknown tool'));
+
+      const response = await fastify.inject({ method: 'GET', url: '/api/logs' });
+
+      expect(response.statusCode).toBe(200);
+      expect(JSON.parse(response.body)).toEqual({ entries: [], source: 'unavailable' });
+    });
+
     it('uses a 10s cache TTL', async () => {
-      vi.mocked(getCachedData).mockResolvedValue({ entries: [], source: 'signoz' });
+      vi.mocked(getCachedData).mockResolvedValue({ entries: [], source: 'elasticsearch' });
 
       await fastify.inject({ method: 'GET', url: '/api/logs' });
 
@@ -522,24 +556,13 @@ describe('Server Routes', () => {
 
       expect(vi.mocked(getCachedData).mock.calls[0][1]).toBe(20);
     });
-
-    it('passes correct cache TTL for alerts endpoint', async () => {
-      vi.mocked(getCachedData).mockResolvedValue({ alerts: mockAlerts, source: 'mock' });
-
-      await fastify.inject({
-        method: 'GET',
-        url: '/api/alerts',
-      });
-
-      expect(vi.mocked(getCachedData).mock.calls[0][1]).toBe(3);
-    });
   });
 
   describe('Degradation signaling', () => {
     it('returns 206 when multiple services are degraded', async () => {
       const clusterData = {
         ...mockLabData,
-        degraded: ['signoz', 'ntopng', 'elastiflow']
+        degraded: ['udm', 'ntopng', 'elastiflow']
       };
       vi.mocked(getCachedData).mockResolvedValue(clusterData);
 

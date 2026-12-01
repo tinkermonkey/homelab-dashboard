@@ -30,10 +30,12 @@ Browser SPA
   └── Canvas area: routed views (Overview, Containers, Topology, + 7 more)
 
 Server (thin, to be built)
-  ├── Direct clients: SigNoz, ntopng, Elasticsearch (Metricbeat/ElastiFlow)
+  ├── Direct clients: ntopng, Elasticsearch (Metricbeat/ElastiFlow)
   └── homelab-data-mcp (../phone-home) via MCP Streamable HTTP:
       HOMELAB_DATA_MCP_URL + HOMELAB_DATA_MCP_TOKEN (server/src/clients/mcp-client.ts)
 ```
+
+The Logs view reads OpenTelemetry logs from Elasticsearch through homelab-data-mcp's `apm_query_logs` tool (`/api/logs`, `source: 'elasticsearch'`). SigNoz was retired in 2026-12 and with it the only alert source (its Alertmanager): `/api/alerts` returns `{ alerts: [], source: 'none' }`, and `/api/status` and the cluster stats report zero alerts. The alert UI stays in place and shows nothing until a new alert source is wired up.
 
 ## CSS Architecture (three-layer stack)
 

@@ -10,7 +10,6 @@ import { ntopngClient } from '../clients/ntopng-client.js';
 import { elastiflowClient } from '../clients/elastiflow-client.js';
 import { metricbeatClient } from '../clients/metricbeat-client.js';
 import { mcpClient } from '../clients/mcp-client.js';
-import { signozClient } from '../clients/signoz-client.js';
 import type { LAB_DATA } from '@homelab/shared';
 import type { FastifyBaseLogger } from 'fastify';
 
@@ -304,13 +303,20 @@ describe('transformMetrics', () => {
       return {};
     });
     vi.spyOn(elastiflowClient, 'getHostThroughput').mockResolvedValue([1.5]);
-    vi.spyOn(signozClient, 'getActiveAlerts').mockResolvedValue([]);
   }
 
   it('returns no degraded services when all succeed', async () => {
     setupAllMocks();
     const result = await transformMetrics(mockLabData, mockLogger);
     expect(result.degraded).toEqual([]);
+  });
+
+  it('reports zero active alerts without a degraded entry (no alert source)', async () => {
+    setupAllMocks();
+    const withAlerts = { ...mockLabData, cluster: { ...mockLabData.cluster, activeAlerts: 3 } };
+    const result = await transformMetrics(withAlerts, mockLogger);
+    expect(result.data.cluster.activeAlerts).toBe(0);
+    expect(result.degraded.some((d) => d.includes('alert'))).toBe(false);
   });
 
   it('updates server cpu/mem/disk/load from metricbeat', async () => {

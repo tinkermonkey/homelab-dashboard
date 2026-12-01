@@ -152,7 +152,7 @@ export function useAlerts() {
         console.warn('Invalid alerts response: alerts field is not an array');
         return {
           alerts: [],
-          source: response.source as 'alertmanager' | 'mock' | 'unavailable' | undefined,
+          source: response.source as ALERTS_DATA['source'],
         };
       }
 
@@ -177,7 +177,7 @@ export function useAlerts() {
 
       return {
         alerts: validAlerts,
-        source: response.source as 'alertmanager' | 'mock' | 'unavailable' | undefined,
+        source: response.source as ALERTS_DATA['source'],
       };
     },
     refetchInterval: 5000,
@@ -186,7 +186,7 @@ export function useAlerts() {
   });
 }
 
-// Logs hook (15s polling) — operational log stream from SigNoz
+// Logs hook (15s polling) — OpenTelemetry log stream from Elasticsearch
 export function useLogs() {
   return useQuery({
     queryKey: ['logs'],

@@ -23,7 +23,7 @@ export const LogsView: React.FC = () => {
       <PageHeader
         eyebrow={asEyebrow(
           <span className="eyebrow-row">
-            <Chip variant="cyan">logs · signoz</Chip>
+            <Chip variant="cyan">logs · elasticsearch</Chip>
             <span className="mono-meta">{all.length} entries · retain 30d</span>
           </span>
         )}
