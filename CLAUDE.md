@@ -41,7 +41,7 @@ The Logs view reads OpenTelemetry logs from Elasticsearch through homelab-data-m
 
 ### Data sources
 
-Every field the dashboard shows has a real source; a field without one is removed, not left at zero. The WAN figures come from the UDM Pro, the only place that sees all internet traffic (ntopng on t5610 only sees that host's own NIC, so the dashboard no longer reads it). The UDM keeps no history, so the server samples it every 10 s and keeps the last 30 minutes in memory. A host whose newest Metricbeat sample is more than 5 minutes old shows as offline. Applications are the containers in the Docker inventory. The topology (`/api/topology`) joins those live sources with an edge manifest the homelab repo's `homelab-dashboard` role writes (`TOPOLOGY_MANIFEST`: Caddy virtual hosts, Cloudflare tunnel routes, the tailnet); without it the view draws the live parts only and says the manifest is missing. There is no alert source since SigNoz was retired in 2026-12 (`/api/alerts` is gone), and no power, temperature or GPU data.
+Every field the dashboard shows has a real source; a field without one is removed, not left at zero. The WAN figures come from the UDM Pro, the only place that sees all internet traffic (ntopng on t5610 only sees that host's own NIC, so the dashboard no longer reads it). The UDM keeps no history, so the server keeps the readings it takes while the dashboard is polled (at most one every 10 s, the last 30 minutes) in memory; with no dashboard open, nothing is sampled. A host whose newest Metricbeat sample is more than 5 minutes old shows as offline. Applications are the containers in the Docker inventory. The topology (`/api/topology`) joins those live sources with an edge manifest the homelab repo's `homelab-dashboard` role writes (`TOPOLOGY_MANIFEST`: Caddy virtual hosts, Cloudflare tunnel routes, the tailnet); without it the view draws the live parts only and says the manifest is missing. There is no alert source since SigNoz was retired in 2026-12 (`/api/alerts` is gone), and no power, temperature or GPU data.
 
 ## CSS Architecture (three-layer stack)
 
@@ -131,6 +131,8 @@ The phone-home control plane (chat endpoint, agent roster, `/v1/servers/.../tool
 ## Browser Testing & Screenshots
 
 When using browser automation (Playwright MCP or similar), save all screenshots to `.playwright-mcp/` or `screenshots/` — both are gitignored. Never save screenshots to the repo root.
+
+To see real data without local credentials, point the dev client's API proxy at the deployed dashboard: `API_PROXY_TARGET=http://192.168.0.72:8080 npm run dev --workspace=client`. Without it the proxy targets the local server on `localhost:3001`.
 
 ## Routes
 
