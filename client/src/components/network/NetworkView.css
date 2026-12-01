@@ -1,0 +1,19 @@
+.lan-map {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  height: 560px;
+  overflow: hidden;
+}
+
+.lan-map__canvas {
+  background: rgb(var(--canvas-card));
+  border: none;
+  border-radius: 0;
+}
+
+.lan-map__inspector {
+  background: rgb(var(--canvas-bg-2));
+  border-left: 1px solid rgb(var(--canvas-border));
+  border-radius: 0;
+  overflow: auto;
+}

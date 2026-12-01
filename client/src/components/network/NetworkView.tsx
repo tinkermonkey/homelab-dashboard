@@ -3,11 +3,13 @@ import {
   PageHeader, StatGrid, StatTile, Panel, LineChart, KVGrid, Table, Chip, AlertStrip,
 } from '@tinkermonkey/heimdall-ui';
 import type { Column } from '@tinkermonkey/heimdall-ui';
-import { useCluster, useDocker } from '../../hooks/useAPI';
+import { useCluster, useDocker, useNetwork } from '../../hooks/useAPI';
 import { timeAgo } from '../../utils/time';
 import { parsePortMapping } from '../../utils/ports';
 import { ErrorView } from '../shared/ErrorView';
 import { asEyebrow } from '../../utils/pageHeader';
+import { LanMapPanel } from './LanMapPanel';
+import { SecurityPanel } from './SecurityPanel';
 
 interface PublishedService {
   _key: string;
@@ -40,9 +42,10 @@ const PUB_COLS: Column<PublishedService>[] = [
 export const NetworkView: React.FC = () => {
   const { data: cluster, isLoading, error: clusterError } = useCluster();
   const { data: docker } = useDocker();
+  const { data: network } = useNetwork();
 
   const gw = cluster?.gateway;
-  const degraded = cluster?.degraded;
+  const degraded = [...new Set([...(cluster?.degraded ?? []), ...(network?.degraded ?? [])])];
   const clusterSlug = (cluster?.cluster?.name ?? 'cluster').toLowerCase();
 
   const published = useMemo((): PublishedService[] => {
@@ -118,10 +121,10 @@ export const NetworkView: React.FC = () => {
         )}
         idChip={`/cluster/${clusterSlug}/network`}
         title="Network"
-        subtitle="The WAN link as the UDM Pro sees it, and the services published across the cluster."
+        subtitle="The WAN link and the LAN as the UDM Pro sees them, its security events, and the services published across the cluster."
       />
 
-      {degraded && degraded.length > 0 && (
+      {degraded.length > 0 && (
         <AlertStrip
           alerts={[{ id: 'degradation', severity: 'warn', message: `Partial Data: ${degraded.join(', ')} are temporarily unavailable. Showing cached data.` }]}
           style={{ marginBottom: '24px' }}
@@ -157,7 +160,7 @@ export const NetworkView: React.FC = () => {
       <Panel
         className="panel-flush"
         title="WAN throughput"
-        subtitle="download / upload, Mbps, sampled from the UDM every 10 s (up to 30 min)"
+        subtitle="download / upload, Mbps: the UDM's readings while the dashboard is open, at most every 10 s (up to 30 min)"
       >
         <div style={{ padding: 14 }}>
           <LineChart
@@ -174,6 +177,9 @@ export const NetworkView: React.FC = () => {
       <Panel title="WAN link" subtitle={gw.asn || '—'}>
         <KVGrid rows={wanKv} />
       </Panel>
+
+      {network && <LanMapPanel data={network} />}
+      {network && <SecurityPanel data={network} />}
 
       <Panel
         className="panel-flush"
