@@ -1,0 +1,14 @@
+technology.device.udm-pro:
+  id: afd62468-d0eb-4312-864d-def0c4488a91
+  path: technology.device.udm-pro
+  spec_node_id: technology.device
+  type: device
+  layer_id: technology
+  name: UDM Pro
+  description: The UniFi Dream Machine Pro gateway; its WAN, health and clients reach the dashboard through homelab-data-mcp.
+  attributes:
+    deviceType: network-device
+  metadata:
+    created_at: 2026-12-01T18:43:24.062Z
+    updated_at: 2026-12-01T18:43:24.062Z
+    version: 1

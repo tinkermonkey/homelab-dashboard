@@ -1,0 +1,54 @@
+technology.systemsoftware.node-js:
+  id: ac555958-b136-41a7-8df9-879f66f5204f
+  path: technology.systemsoftware.node-js
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: Node.js
+  description: Server runtime (node:20-alpine).
+  attributes:
+    softwareType: language-runtime
+  source_reference:
+    provenance: manual
+    locations:
+      - file: Dockerfile
+  metadata:
+    created_at: 2026-12-01T18:43:24.062Z
+    updated_at: 2026-12-01T18:43:24.062Z
+    version: 1
+technology.systemsoftware.fastify:
+  id: 2318db67-25f8-4ef7-9c59-d7b7f1b7983e
+  path: technology.systemsoftware.fastify
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: Fastify
+  description: HTTP framework for the server.
+  attributes:
+    softwareType: middleware
+  source_reference:
+    provenance: manual
+    locations:
+      - file: server/package.json
+  metadata:
+    created_at: 2026-12-01T18:43:24.062Z
+    updated_at: 2026-12-01T18:43:24.062Z
+    version: 1
+technology.systemsoftware.heimdall-ui:
+  id: ac30a257-a04d-4286-93a7-5dbb1ee89baa
+  path: technology.systemsoftware.heimdall-ui
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: Heimdall UI
+  description: "@tinkermonkey/heimdall-ui 0.16.2: the design system and graph library every view is built from (shell, panels, charts, GraphCanvas layer-lanes)."
+  attributes:
+    softwareType: library
+  source_reference:
+    provenance: manual
+    locations:
+      - file: client/package.json
+  metadata:
+    created_at: 2026-12-01T18:45:58.697Z
+    updated_at: 2026-12-01T18:45:58.697Z
+    version: 1

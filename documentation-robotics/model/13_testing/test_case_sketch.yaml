@@ -1,0 +1,3330 @@
+testing.testcasesketch.edge-weight-scales-throughput-and-daily-volume-capped-at-full-width:
+  id: 6b36386c-0ffb-4bb7-8294-241b801b3ef6
+  path: testing.testcasesketch.edge-weight-scales-throughput-and-daily-volume-capped-at-full-width
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: edgeWeight > scales throughput and daily volume, capped at full width
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/topology/topologyGraph.test.ts
+        symbol: edgeWeight > scales throughput and daily volume, capped at full width
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.relationships-of-lists-both-directions-with-a-readable-predicate:
+  id: b088af75-275c-41a5-a4d0-bda772954103
+  path: testing.testcasesketch.relationships-of-lists-both-directions-with-a-readable-predicate
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: relationshipsOf > lists both directions with a readable predicate
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/topology/topologyGraph.test.ts
+        symbol: relationshipsOf > lists both directions with a readable predicate
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.to-graph-puts-the-layer-and-status-on-node-attributes-and-the-kind-on-edge-attributes:
+  id: 8c79e58d-7eba-4963-bbff-47ef38fc2d26
+  path: testing.testcasesketch.to-graph-puts-the-layer-and-status-on-node-attributes-and-the-kind-on-edge-attributes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: toGraph > puts the layer and status on node attributes and the kind on edge attributes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/topology/topologyGraph.test.ts
+        symbol: toGraph > puts the layer and status on node attributes and the kind on edge attributes
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-api-react-query-hooks-use-logs-hook-returns-entries-and-the-elasticsearch-source:
+  id: f5d4735d-dfe1-4b5b-a7e6-231aba4e9d59
+  path: testing.testcasesketch.use-api-react-query-hooks-use-logs-hook-returns-entries-and-the-elasticsearch-source
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useAPI - React Query Hooks > useLogs hook > returns entries and the elasticsearch source
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.hooks.test.ts
+        symbol: useAPI - React Query Hooks > useLogs hook > returns entries and the elasticsearch source
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-api-fetch-json-degraded-data-handling-handles-empty-degraded-array:
+  id: ab7e67d1-5f2d-4d76-878e-31f2b5d129f3
+  path: testing.testcasesketch.use-api-fetch-json-degraded-data-handling-handles-empty-degraded-array
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useAPI - fetchJSON > degraded data handling > handles empty degraded array
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.test.ts
+        symbol: useAPI - fetchJSON > degraded data handling > handles empty degraded array
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-api-fetch-json-degraded-data-handling-includes-degraded-array-from-206-response:
+  id: 4b48172f-6cc7-4340-b531-4ad9dc6fd6ff
+  path: testing.testcasesketch.use-api-fetch-json-degraded-data-handling-includes-degraded-array-from-206-response
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useAPI - fetchJSON > degraded data handling > includes degraded array from 206 response
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.test.ts
+        symbol: useAPI - fetchJSON > degraded data handling > includes degraded array from 206 response
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-api-fetch-json-degraded-data-handling-preserves-multiple-degraded-sources:
+  id: d82fd851-ca5d-4e5e-a8bd-2adb6d28eaf7
+  path: testing.testcasesketch.use-api-fetch-json-degraded-data-handling-preserves-multiple-degraded-sources
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useAPI - fetchJSON > degraded data handling > preserves multiple degraded sources
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.test.ts
+        symbol: useAPI - fetchJSON > degraded data handling > preserves multiple degraded sources
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-api-fetch-json-degraded-data-handling-sets-degraded-to-undefined-for-200-response:
+  id: 0f2eb625-c130-4eb3-bbd3-a287d82ff091
+  path: testing.testcasesketch.use-api-fetch-json-degraded-data-handling-sets-degraded-to-undefined-for-200-response
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useAPI - fetchJSON > degraded data handling > sets degraded to undefined for 200 response
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.test.ts
+        symbol: useAPI - fetchJSON > degraded data handling > sets degraded to undefined for 200 response
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-api-fetch-json-edge-cases-handles-large-json-responses:
+  id: 1a54cd9c-7c74-48ec-839d-20414194a883
+  path: testing.testcasesketch.use-api-fetch-json-edge-cases-handles-large-json-responses
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useAPI - fetchJSON > edge cases > handles large JSON responses
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.test.ts
+        symbol: useAPI - fetchJSON > edge cases > handles large JSON responses
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-api-fetch-json-edge-cases-handles-response-with-boolean-value:
+  id: 9f9f12b2-2342-40f0-ae38-bdd3304104f4
+  path: testing.testcasesketch.use-api-fetch-json-edge-cases-handles-response-with-boolean-value
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useAPI - fetchJSON > edge cases > handles response with boolean value
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.test.ts
+        symbol: useAPI - fetchJSON > edge cases > handles response with boolean value
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-api-fetch-json-edge-cases-handles-response-with-null-data:
+  id: c43c6424-9417-4f99-b1d9-f2f79660b572
+  path: testing.testcasesketch.use-api-fetch-json-edge-cases-handles-response-with-null-data
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useAPI - fetchJSON > edge cases > handles response with null data
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.test.ts
+        symbol: useAPI - fetchJSON > edge cases > handles response with null data
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-api-fetch-json-edge-cases-handles-response-with-numeric-value:
+  id: 92c7efa7-cecb-40d9-ac82-709dbac50c44
+  path: testing.testcasesketch.use-api-fetch-json-edge-cases-handles-response-with-numeric-value
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useAPI - fetchJSON > edge cases > handles response with numeric value
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.test.ts
+        symbol: useAPI - fetchJSON > edge cases > handles response with numeric value
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-api-fetch-json-edge-cases-throws-error-when-200-response-has-invalid-json-body:
+  id: e163ce48-e35a-4367-8409-0bf00ae75445
+  path: testing.testcasesketch.use-api-fetch-json-edge-cases-throws-error-when-200-response-has-invalid-json-body
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useAPI - fetchJSON > edge cases > throws error when 200 response has invalid JSON body
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.test.ts
+        symbol: useAPI - fetchJSON > edge cases > throws error when 200 response has invalid JSON body
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-api-fetch-json-edge-cases-throws-error-when-206-response-has-invalid-json-body:
+  id: 78574707-51ba-4d74-9cce-862fdf0bd9e8
+  path: testing.testcasesketch.use-api-fetch-json-edge-cases-throws-error-when-206-response-has-invalid-json-body
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useAPI - fetchJSON > edge cases > throws error when 206 response has invalid JSON body
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.test.ts
+        symbol: useAPI - fetchJSON > edge cases > throws error when 206 response has invalid JSON body
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-api-fetch-json-error-responses-does-not-throw-for-206-status-partial-content:
+  id: fa527bb1-6eb6-4762-ae06-0f5c57983e74
+  path: testing.testcasesketch.use-api-fetch-json-error-responses-does-not-throw-for-206-status-partial-content
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useAPI - fetchJSON > error responses > does not throw for 206 status (partial content)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.test.ts
+        symbol: useAPI - fetchJSON > error responses > does not throw for 206 status (partial content)
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-api-fetch-json-error-responses-extracts-json-error-message-and-preserves-status-code:
+  id: 6155d345-2729-4d7c-a611-cf289876f830
+  path: testing.testcasesketch.use-api-fetch-json-error-responses-extracts-json-error-message-and-preserves-status-code
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useAPI - fetchJSON > error responses > extracts JSON error message and preserves status code
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.test.ts
+        symbol: useAPI - fetchJSON > error responses > extracts JSON error message and preserves status code
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-api-fetch-json-error-responses-extracts-plain-text-error-message-and-preserves-status-code:
+  id: 49b75632-9f34-4b7c-91fd-9220120d6109
+  path: testing.testcasesketch.use-api-fetch-json-error-responses-extracts-plain-text-error-message-and-preserves-status-code
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useAPI - fetchJSON > error responses > extracts plain-text error message and preserves status code
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.test.ts
+        symbol: useAPI - fetchJSON > error responses > extracts plain-text error message and preserves status code
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-api-fetch-json-error-responses-falls-back-to-default-message-when-error-body-parsing-fails:
+  id: 25704712-6be8-4b25-8d5f-60ab9f0b4e84
+  path: testing.testcasesketch.use-api-fetch-json-error-responses-falls-back-to-default-message-when-error-body-parsing-fails
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useAPI - fetchJSON > error responses > falls back to default message when error body parsing fails
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.test.ts
+        symbol: useAPI - fetchJSON > error responses > falls back to default message when error body parsing fails
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-api-fetch-json-error-responses-throws-error-for-401-response:
+  id: a5075048-fb36-41bd-9c90-a5385f338f74
+  path: testing.testcasesketch.use-api-fetch-json-error-responses-throws-error-for-401-response
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useAPI - fetchJSON > error responses > throws error for 401 response
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.test.ts
+        symbol: useAPI - fetchJSON > error responses > throws error for 401 response
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-api-fetch-json-error-responses-throws-error-for-404-response:
+  id: 4d35a5da-3b82-440d-b67d-c6b77d66a546
+  path: testing.testcasesketch.use-api-fetch-json-error-responses-throws-error-for-404-response
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useAPI - fetchJSON > error responses > throws error for 404 response
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.test.ts
+        symbol: useAPI - fetchJSON > error responses > throws error for 404 response
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-api-fetch-json-error-responses-throws-error-for-500-response:
+  id: f1aa6f12-3cd9-4920-bdbd-de36c5fcc94f
+  path: testing.testcasesketch.use-api-fetch-json-error-responses-throws-error-for-500-response
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useAPI - fetchJSON > error responses > throws error for 500 response
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.test.ts
+        symbol: useAPI - fetchJSON > error responses > throws error for 500 response
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-api-fetch-json-error-responses-throws-error-when-fetch-itself-fails:
+  id: 6fbcb62c-9589-402f-baef-c9377773989c
+  path: testing.testcasesketch.use-api-fetch-json-error-responses-throws-error-when-fetch-itself-fails
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useAPI - fetchJSON > error responses > throws error when fetch itself fails
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.test.ts
+        symbol: useAPI - fetchJSON > error responses > throws error when fetch itself fails
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-api-fetch-json-error-responses-throws-error-with-status-code-for-various-http-errors:
+  id: e644d7b1-361e-48c6-9e3e-8858571c254e
+  path: testing.testcasesketch.use-api-fetch-json-error-responses-throws-error-with-status-code-for-various-http-errors
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useAPI - fetchJSON > error responses > throws error with status code for various HTTP errors
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.test.ts
+        symbol: useAPI - fetchJSON > error responses > throws error with status code for various HTTP errors
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-api-fetch-json-error-responses-truncates-long-plain-text-error-messages-to-100-characters:
+  id: 60d470b5-18c8-4f6c-9d92-7260c1c5df29
+  path: testing.testcasesketch.use-api-fetch-json-error-responses-truncates-long-plain-text-error-messages-to-100-characters
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useAPI - fetchJSON > error responses > truncates long plain-text error messages to 100 characters
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.test.ts
+        symbol: useAPI - fetchJSON > error responses > truncates long plain-text error messages to 100 characters
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-api-fetch-json-successful-responses-handles-206-partial-content-response-with-degraded-flag:
+  id: 89161748-ac32-48f0-9896-4cefe5d1500f
+  path: testing.testcasesketch.use-api-fetch-json-successful-responses-handles-206-partial-content-response-with-degraded-flag
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useAPI - fetchJSON > successful responses > handles 206 partial content response with degraded flag
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.test.ts
+        symbol: useAPI - fetchJSON > successful responses > handles 206 partial content response with degraded flag
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-api-fetch-json-successful-responses-parses-json-response-correctly:
+  id: 180ec464-7245-4df7-ad7f-d98615c98b41
+  path: testing.testcasesketch.use-api-fetch-json-successful-responses-parses-json-response-correctly
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useAPI - fetchJSON > successful responses > parses JSON response correctly
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.test.ts
+        symbol: useAPI - fetchJSON > successful responses > parses JSON response correctly
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-api-fetch-json-successful-responses-passes-url-to-fetch:
+  id: 395e82fc-4440-41af-acae-7fa5fe28f6fd
+  path: testing.testcasesketch.use-api-fetch-json-successful-responses-passes-url-to-fetch
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useAPI - fetchJSON > successful responses > passes URL to fetch
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.test.ts
+        symbol: useAPI - fetchJSON > successful responses > passes URL to fetch
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-api-fetch-json-successful-responses-returns-data-for-200-response:
+  id: bb049445-501b-4960-8ff4-f62f0a7a3fd8
+  path: testing.testcasesketch.use-api-fetch-json-successful-responses-returns-data-for-200-response
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: useAPI - fetchJSON > successful responses > returns data for 200 response
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.test.ts
+        symbol: useAPI - fetchJSON > successful responses > returns data for 200 response
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-persisted-state-hook-falls-back-to-default-value-when-local-storage-is-empty:
+  id: a357b47b-5de8-4783-8635-a9067ba7d66b
+  path: testing.testcasesketch.use-persisted-state-hook-falls-back-to-default-value-when-local-storage-is-empty
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: usePersistedState hook > falls back to default value when localStorage is empty
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/utils/localStorage.test.ts
+        symbol: usePersistedState hook > falls back to default value when localStorage is empty
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-persisted-state-hook-handles-various-json-serializable-types:
+  id: d3af6cb8-32d1-4ecf-b34c-8646063fe834
+  path: testing.testcasesketch.use-persisted-state-hook-handles-various-json-serializable-types
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: usePersistedState hook > handles various JSON-serializable types
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/utils/localStorage.test.ts
+        symbol: usePersistedState hook > handles various JSON-serializable types
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-persisted-state-hook-handles-write-errors-gracefully:
+  id: 47b64e05-5952-4112-a40b-3a881671e1d1
+  path: testing.testcasesketch.use-persisted-state-hook-handles-write-errors-gracefully
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: usePersistedState hook > handles write errors gracefully
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/utils/localStorage.test.ts
+        symbol: usePersistedState hook > handles write errors gracefully
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-persisted-state-hook-maintains-separate-values-for-different-keys:
+  id: 20142c4a-d365-4f0b-aae9-353abe4eff7c
+  path: testing.testcasesketch.use-persisted-state-hook-maintains-separate-values-for-different-keys
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: usePersistedState hook > maintains separate values for different keys
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/utils/localStorage.test.ts
+        symbol: usePersistedState hook > maintains separate values for different keys
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-persisted-state-hook-reads-persisted-value-on-init:
+  id: a55b53ce-538f-4c5e-838c-3b672fbea5ac
+  path: testing.testcasesketch.use-persisted-state-hook-reads-persisted-value-on-init
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: usePersistedState hook > reads persisted value on init
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/utils/localStorage.test.ts
+        symbol: usePersistedState hook > reads persisted value on init
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-persisted-state-hook-recovers-from-corrupted-json-with-default-value:
+  id: 4806e1c0-f49b-4ad0-866d-f6ed6e8cfaf7
+  path: testing.testcasesketch.use-persisted-state-hook-recovers-from-corrupted-json-with-default-value
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: usePersistedState hook > recovers from corrupted JSON with default value
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/utils/localStorage.test.ts
+        symbol: usePersistedState hook > recovers from corrupted JSON with default value
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.use-persisted-state-hook-set-persisted-updates-state-and-writes-to-local-storage:
+  id: 8ebcf7c7-fb70-4e1b-be1d-7532faec1b5f
+  path: testing.testcasesketch.use-persisted-state-hook-set-persisted-updates-state-and-writes-to-local-storage
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: usePersistedState hook > setPersisted updates state and writes to localStorage
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/utils/localStorage.test.ts
+        symbol: usePersistedState hook > setPersisted updates state and writes to localStorage
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.parse-port-mapping-reads-published-ports-with-and-without-a-bind-address:
+  id: a08ffae5-8a00-4263-ad01-32642f38e9c3
+  path: testing.testcasesketch.parse-port-mapping-reads-published-ports-with-and-without-a-bind-address
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: parsePortMapping > reads published ports with and without a bind address
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/utils/ports.test.ts
+        symbol: parsePortMapping > reads published ports with and without a bind address
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.parse-port-mapping-skips-ports-that-are-exposed-but-not-published:
+  id: c1513a75-fc93-428b-bfa4-20ff894ad218
+  path: testing.testcasesketch.parse-port-mapping-skips-ports-that-are-exposed-but-not-published
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: parsePortMapping > skips ports that are exposed but not published
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/utils/ports.test.ts
+        symbol: parsePortMapping > skips ports that are exposed but not published
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.time-ago-formats-recent-and-older-times:
+  id: 76bbb203-6abf-424e-9f2b-252b58b109fc
+  path: testing.testcasesketch.time-ago-formats-recent-and-older-times
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: timeAgo > formats recent and older times
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/utils/time.test.ts
+        symbol: timeAgo > formats recent and older times
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.time-ago-returns-a-dash-for-missing-or-invalid-times:
+  id: 3a131e7c-cccd-4c61-b96a-18386c49e941
+  path: testing.testcasesketch.time-ago-returns-a-dash-for-missing-or-invalid-times
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: timeAgo > returns a dash for missing or invalid times
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/utils/time.test.ts
+        symbol: timeAgo > returns a dash for missing or invalid times
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.get-cached-data-calls-error-handler-on-generator-failure:
+  id: 867f7656-175a-4458-ba69-12b140341961
+  path: testing.testcasesketch.get-cached-data-calls-error-handler-on-generator-failure
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: getCachedData > calls error handler on generator failure
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/cache.test.ts
+        symbol: getCachedData > calls error handler on generator failure
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.get-cached-data-handles-missing-ttl-boundary-correctly:
+  id: c3696063-0c83-41fe-85ed-d5f8e4e926f3
+  path: testing.testcasesketch.get-cached-data-handles-missing-ttl-boundary-correctly
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: getCachedData > handles missing TTL boundary correctly
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/cache.test.ts
+        symbol: getCachedData > handles missing TTL boundary correctly
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.get-cached-data-handles-multiple-independent-cache-keys:
+  id: 64c80f26-06d3-4a64-b101-83fc782c6111
+  path: testing.testcasesketch.get-cached-data-handles-multiple-independent-cache-keys
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: getCachedData > handles multiple independent cache keys
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/cache.test.ts
+        symbol: getCachedData > handles multiple independent cache keys
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.get-cached-data-immediately-regenerates-data-exactly-at-ttl-boundary:
+  id: 7073d701-1574-4d0d-a993-6700034b6052
+  path: testing.testcasesketch.get-cached-data-immediately-regenerates-data-exactly-at-ttl-boundary
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: getCachedData > immediately regenerates data exactly at TTL boundary
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/cache.test.ts
+        symbol: getCachedData > immediately regenerates data exactly at TTL boundary
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.get-cached-data-prevents-stale-data-from-being-returned-after-miss:
+  id: 907be39a-6d89-486f-9895-c2c93d68b9cd
+  path: testing.testcasesketch.get-cached-data-prevents-stale-data-from-being-returned-after-miss
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: getCachedData > prevents stale data from being returned after miss
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/cache.test.ts
+        symbol: getCachedData > prevents stale data from being returned after miss
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.get-cached-data-regenerates-data-when-cache-expires:
+  id: 3801b9b6-9ab8-4323-b0b0-289700fe72ea
+  path: testing.testcasesketch.get-cached-data-regenerates-data-when-cache-expires
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: getCachedData > regenerates data when cache expires
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/cache.test.ts
+        symbol: getCachedData > regenerates data when cache expires
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.get-cached-data-returns-cached-data-when-within-ttl:
+  id: f08cbd5c-e9ba-467d-a13d-2b742ee80d35
+  path: testing.testcasesketch.get-cached-data-returns-cached-data-when-within-ttl
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: getCachedData > returns cached data when within TTL
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/cache.test.ts
+        symbol: getCachedData > returns cached data when within TTL
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.elasti-flow-client-get-host-throughput-converts-bucket-bytes-into-mbps-averages-last-48-buckets:
+  id: 628f1c0f-f041-4801-bb6d-cc9208682be3
+  path: testing.testcasesketch.elasti-flow-client-get-host-throughput-converts-bucket-bytes-into-mbps-averages-last-48-buckets
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ElastiFlowClient > getHostThroughput > converts bucket bytes into Mbps averages (last 48 buckets)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/elastiflow-client.test.ts
+        symbol: ElastiFlowClient > getHostThroughput > converts bucket bytes into Mbps averages (last 48 buckets)
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.elasti-flow-client-get-host-throughput-derives-its-ip-map-from-server-registry-no-legacy-demo-ids:
+  id: 190d5132-1615-4378-84c3-3137e755d851
+  path: testing.testcasesketch.elasti-flow-client-get-host-throughput-derives-its-ip-map-from-server-registry-no-legacy-demo-ids
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ElastiFlowClient > getHostThroughput > derives its IP map from SERVER_REGISTRY (no legacy demo ids)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/elastiflow-client.test.ts
+        symbol: ElastiFlowClient > getHostThroughput > derives its IP map from SERVER_REGISTRY (no legacy demo ids)
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.elasti-flow-client-get-host-throughput-matches-flows-by-every-address-of-registry-id-s:
+  id: 01841c2e-62a7-4888-b879-29adb14cd19a
+  path: testing.testcasesketch.elasti-flow-client-get-host-throughput-matches-flows-by-every-address-of-registry-id-s
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ElastiFlowClient > getHostThroughput > matches flows by every address of registry id %s
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/elastiflow-client.test.ts
+        symbol: ElastiFlowClient > getHostThroughput > matches flows by every address of registry id %s
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.elasti-flow-client-get-host-throughput-returns-for-an-unknown-host-id-not-in-the-registry:
+  id: ff619a25-813b-448e-9544-137caf0d4e85
+  path: testing.testcasesketch.elasti-flow-client-get-host-throughput-returns-for-an-unknown-host-id-not-in-the-registry
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ElastiFlowClient > getHostThroughput > returns [] for an unknown host id (not in the registry)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/elastiflow-client.test.ts
+        symbol: ElastiFlowClient > getHostThroughput > returns [] for an unknown host id (not in the registry)
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.elasti-flow-client-get-host-throughput-sends-basic-auth-header-when-credentials-are-configured:
+  id: 91da0cb1-c8bf-4a09-a9b7-aafa971a2247
+  path: testing.testcasesketch.elasti-flow-client-get-host-throughput-sends-basic-auth-header-when-credentials-are-configured
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ElastiFlowClient > getHostThroughput > sends Basic auth header when credentials are configured
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/elastiflow-client.test.ts
+        symbol: ElastiFlowClient > getHostThroughput > sends Basic auth header when credentials are configured
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.elasti-flow-client-get-host-throughput-throws-a-wrapped-error-on-http-failure:
+  id: 1f5ee7b7-d274-4a04-9f72-049b4b424919
+  path: testing.testcasesketch.elasti-flow-client-get-host-throughput-throws-a-wrapped-error-on-http-failure
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ElastiFlowClient > getHostThroughput > throws a wrapped error on HTTP failure
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/elastiflow-client.test.ts
+        symbol: ElastiFlowClient > getHostThroughput > throws a wrapped error on HTTP failure
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.elasti-flow-client-get-host-throughput-treats-null-bucket-values-as-0:
+  id: 71d1f1e4-9217-4d10-b4c4-cf6ed130832a
+  path: testing.testcasesketch.elasti-flow-client-get-host-throughput-treats-null-bucket-values-as-0
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: ElastiFlowClient > getHostThroughput > treats null bucket values as 0
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/elastiflow-client.test.ts
+        symbol: ElastiFlowClient > getHostThroughput > treats null bucket values as 0
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.mcp-client-call-tool-accepts-a-plain-json-response-instead-of-sse:
+  id: d0eb39c9-99fc-40e7-b0b9-55b518342ee2
+  path: testing.testcasesketch.mcp-client-call-tool-accepts-a-plain-json-response-instead-of-sse
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MCPClient > callTool > accepts a plain JSON response instead of SSE
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/mcp-client.test.ts
+        symbol: MCPClient > callTool > accepts a plain JSON response instead of SSE
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.mcp-client-call-tool-cancels-the-body-of-an-error-response:
+  id: 6caeb9d5-87ff-421f-8ca3-d294983cbd53
+  path: testing.testcasesketch.mcp-client-call-tool-cancels-the-body-of-an-error-response
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MCPClient > callTool > cancels the body of an error response
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/mcp-client.test.ts
+        symbol: MCPClient > callTool > cancels the body of an error response
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.mcp-client-call-tool-falls-back-to-content-array-when-structured-content-is-absent-and-no-type-field:
+  id: 4fa4d947-3ac0-4f50-bbc7-0c01072ef41e
+  path: testing.testcasesketch.mcp-client-call-tool-falls-back-to-content-array-when-structured-content-is-absent-and-no-type-field
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MCPClient > callTool > falls back to content array when structuredContent is absent and no type field
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/mcp-client.test.ts
+        symbol: MCPClient > callTool > falls back to content array when structuredContent is absent and no type field
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.mcp-client-call-tool-initializes-a-session-then-calls-the-tool-with-its-arguments:
+  id: 728d9548-c406-478f-87bf-cb34b506ee0d
+  path: testing.testcasesketch.mcp-client-call-tool-initializes-a-session-then-calls-the-tool-with-its-arguments
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MCPClient > callTool > initializes a session, then calls the tool with its arguments
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/mcp-client.test.ts
+        symbol: MCPClient > callTool > initializes a session, then calls the tool with its arguments
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.mcp-client-call-tool-json-parses-a-single-text-content-item-when-structured-content-is-absent:
+  id: 03ade792-b6a7-4754-b9f9-19e241fc64ed
+  path: testing.testcasesketch.mcp-client-call-tool-json-parses-a-single-text-content-item-when-structured-content-is-absent
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MCPClient > callTool > JSON-parses a single text content item when structuredContent is absent
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/mcp-client.test.ts
+        symbol: MCPClient > callTool > JSON-parses a single text content item when structuredContent is absent
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.mcp-client-call-tool-omits-auth-header-when-no-token-configured:
+  id: 4af7ad8d-7de0-4e6c-a080-bfbd021280f0
+  path: testing.testcasesketch.mcp-client-call-tool-omits-auth-header-when-no-token-configured
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MCPClient > callTool > omits auth header when no token configured
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/mcp-client.test.ts
+        symbol: MCPClient > callTool > omits auth header when no token configured
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.mcp-client-call-tool-re-initializes-once-when-the-server-forgets-the-session-404:
+  id: 97697b2c-ac3b-4646-bef7-299b854cdbbd
+  path: testing.testcasesketch.mcp-client-call-tool-re-initializes-once-when-the-server-forgets-the-session-404
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MCPClient > callTool > re-initializes once when the server forgets the session (404)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/mcp-client.test.ts
+        symbol: MCPClient > callTool > re-initializes once when the server forgets the session (404)
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.mcp-client-call-tool-recovers-every-concurrent-call-after-a-server-restart-with-one-handshake:
+  id: 50de00c7-827d-47a0-bb96-3a9aac74fa8f
+  path: testing.testcasesketch.mcp-client-call-tool-recovers-every-concurrent-call-after-a-server-restart-with-one-handshake
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MCPClient > callTool > recovers every concurrent call after a server restart with one handshake
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/mcp-client.test.ts
+        symbol: MCPClient > callTool > recovers every concurrent call after a server restart with one handshake
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.mcp-client-call-tool-returns-raw-string-when-single-text-item-is-not-valid-json:
+  id: c3504a3b-c7ff-4c58-8d7e-afc7f8fc09f3
+  path: testing.testcasesketch.mcp-client-call-tool-returns-raw-string-when-single-text-item-is-not-valid-json
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MCPClient > callTool > returns raw string when single text item is not valid JSON
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/mcp-client.test.ts
+        symbol: MCPClient > callTool > returns raw string when single text item is not valid JSON
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.mcp-client-call-tool-reuses-one-session-across-calls-including-concurrent-ones:
+  id: dcb281c0-e466-409e-8038-0d89d62fe85a
+  path: testing.testcasesketch.mcp-client-call-tool-reuses-one-session-across-calls-including-concurrent-ones
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MCPClient > callTool > reuses one session across calls, including concurrent ones
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/mcp-client.test.ts
+        symbol: MCPClient > callTool > reuses one session across calls, including concurrent ones
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.mcp-client-call-tool-sends-bearer-auth-accept-for-json-and-sse-and-the-session-id-after-initialize:
+  id: 510ba6ed-f73c-419f-ab16-f0a7b9e30700
+  path: testing.testcasesketch.mcp-client-call-tool-sends-bearer-auth-accept-for-json-and-sse-and-the-session-id-after-initialize
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MCPClient > callTool > sends bearer auth, Accept for JSON and SSE, and the session id after initialize
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/mcp-client.test.ts
+        symbol: MCPClient > callTool > sends bearer auth, Accept for JSON and SSE, and the session id after initialize
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.mcp-client-call-tool-throws-on-a-json-rpc-error:
+  id: c0ab89ec-2068-4f97-abd4-17c7f773e203
+  path: testing.testcasesketch.mcp-client-call-tool-throws-on-a-json-rpc-error
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MCPClient > callTool > throws on a JSON-RPC error
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/mcp-client.test.ts
+        symbol: MCPClient > callTool > throws on a JSON-RPC error
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.mcp-client-call-tool-throws-on-http-error-and-retries-the-handshake-next-time:
+  id: bde97afb-56a4-4e82-8f97-6de461982cf9
+  path: testing.testcasesketch.mcp-client-call-tool-throws-on-http-error-and-retries-the-handshake-next-time
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MCPClient > callTool > throws on HTTP error and retries the handshake next time
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/mcp-client.test.ts
+        symbol: MCPClient > callTool > throws on HTTP error and retries the handshake next time
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.mcp-client-call-tool-throws-on-network-failure:
+  id: 232480e2-b3fe-46fe-8f65-c0fdb0f3342f
+  path: testing.testcasesketch.mcp-client-call-tool-throws-on-network-failure
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MCPClient > callTool > throws on network failure
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/mcp-client.test.ts
+        symbol: MCPClient > callTool > throws on network failure
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.mcp-client-call-tool-throws-when-the-tool-result-has-is-error:
+  id: 43ab9207-b2ba-4187-8c3c-b2be85d650a7
+  path: testing.testcasesketch.mcp-client-call-tool-throws-when-the-tool-result-has-is-error
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MCPClient > callTool > throws when the tool result has isError
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/mcp-client.test.ts
+        symbol: MCPClient > callTool > throws when the tool result has isError
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.mcp-client-call-tool-wraps-non-error-throws:
+  id: 881fa43f-d2ff-40c7-a188-ce7d35b0909f
+  path: testing.testcasesketch.mcp-client-call-tool-wraps-non-error-throws
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MCPClient > callTool > wraps non-Error throws
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/mcp-client.test.ts
+        symbol: MCPClient > callTool > wraps non-Error throws
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.mcp-client-parse-sse-messages-joins-multi-line-data-and-skips-non-json-events:
+  id: 2d56f1d3-5cfe-43fc-858b-655d8b116693
+  path: testing.testcasesketch.mcp-client-parse-sse-messages-joins-multi-line-data-and-skips-non-json-events
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MCPClient > parseSseMessages > joins multi-line data and skips non-JSON events
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/mcp-client.test.ts
+        symbol: MCPClient > parseSseMessages > joins multi-line data and skips non-JSON events
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.mcp-client-timeouts-times-out-while-the-tool-is-still-running-after-the-headers-arrived:
+  id: 11bef552-f340-4d3a-9fb5-eced04efd426
+  path: testing.testcasesketch.mcp-client-timeouts-times-out-while-the-tool-is-still-running-after-the-headers-arrived
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MCPClient > timeouts > times out while the tool is still running, after the headers arrived
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/mcp-client.test.ts
+        symbol: MCPClient > timeouts > times out while the tool is still running, after the headers arrived
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.mcp-client-timeouts-waits-for-a-slow-tool-within-a-longer-budget:
+  id: ea342672-6460-43d7-baad-4fe965f9c98e
+  path: testing.testcasesketch.mcp-client-timeouts-waits-for-a-slow-tool-within-a-longer-budget
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MCPClient > timeouts > waits for a slow tool within a longer budget
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/mcp-client.test.ts
+        symbol: MCPClient > timeouts > waits for a slow tool within a longer budget
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.metricbeat-client-get-cpu-history-keeps-empty-buckets-as-null-so-callers-can-tell-no-data-from-0:
+  id: 9a31b4bc-0053-458d-9cb3-fdd5b45ea3b6
+  path: testing.testcasesketch.metricbeat-client-get-cpu-history-keeps-empty-buckets-as-null-so-callers-can-tell-no-data-from-0
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MetricbeatClient > getCpuHistory > keeps empty buckets as null so callers can tell no data from 0
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/metricbeat-client.test.ts
+        symbol: MetricbeatClient > getCpuHistory > keeps empty buckets as null so callers can tell no data from 0
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.metricbeat-client-get-cpu-history-queries-metricbeat-index-with-cpu-metricset:
+  id: 742b9b59-18cb-4649-b74b-9fc952226e03
+  path: testing.testcasesketch.metricbeat-client-get-cpu-history-queries-metricbeat-index-with-cpu-metricset
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MetricbeatClient > getCpuHistory > queries metricbeat-* index with cpu metricset
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/metricbeat-client.test.ts
+        symbol: MetricbeatClient > getCpuHistory > queries metricbeat-* index with cpu metricset
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.metricbeat-client-get-cpu-history-returns-percentage-array-from-norm-pct-values:
+  id: 9b0d431e-84a7-4bf1-a034-89aa7ab3ad52
+  path: testing.testcasesketch.metricbeat-client-get-cpu-history-returns-percentage-array-from-norm-pct-values
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MetricbeatClient > getCpuHistory > returns percentage array from norm.pct values
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/metricbeat-client.test.ts
+        symbol: MetricbeatClient > getCpuHistory > returns percentage array from norm.pct values
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.metricbeat-client-get-cpu-history-sends-basic-auth-header:
+  id: 51e5e0e6-3c7c-4e03-b66e-560eb7551870
+  path: testing.testcasesketch.metricbeat-client-get-cpu-history-sends-basic-auth-header
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MetricbeatClient > getCpuHistory > sends Basic auth header
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/metricbeat-client.test.ts
+        symbol: MetricbeatClient > getCpuHistory > sends Basic auth header
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.metricbeat-client-get-cpu-history-throws-on-http-error:
+  id: ad636742-b4ae-4030-9e53-a48a789767fa
+  path: testing.testcasesketch.metricbeat-client-get-cpu-history-throws-on-http-error
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MetricbeatClient > getCpuHistory > throws on HTTP error
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/metricbeat-client.test.ts
+        symbol: MetricbeatClient > getCpuHistory > throws on HTTP error
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.metricbeat-client-get-disk-history-queries-with-filesystem-metricset-and-mount-point-filter:
+  id: 608d52de-71a5-4e54-a90f-f9017f99897d
+  path: testing.testcasesketch.metricbeat-client-get-disk-history-queries-with-filesystem-metricset-and-mount-point-filter
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MetricbeatClient > getDiskHistory > queries with filesystem metricset and mount_point filter
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/metricbeat-client.test.ts
+        symbol: MetricbeatClient > getDiskHistory > queries with filesystem metricset and mount_point filter
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.metricbeat-client-get-host-snapshot-returns-null-for-a-host-that-has-never-reported:
+  id: 169bf972-d966-4264-8827-ffed1dcb1f48
+  path: testing.testcasesketch.metricbeat-client-get-host-snapshot-returns-null-for-a-host-that-has-never-reported
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MetricbeatClient > getHostSnapshot > returns null for a host that has never reported
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/metricbeat-client.test.ts
+        symbol: MetricbeatClient > getHostSnapshot > returns null for a host that has never reported
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.metricbeat-client-get-host-snapshot-returns-the-newest-sample-with-memory-lan-ip-and-a-short-os-name:
+  id: d003f3e8-a811-456a-8b27-9845ac031e3d
+  path: testing.testcasesketch.metricbeat-client-get-host-snapshot-returns-the-newest-sample-with-memory-lan-ip-and-a-short-os-name
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MetricbeatClient > getHostSnapshot > returns the newest sample with memory, LAN IP and a short OS name
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/metricbeat-client.test.ts
+        symbol: MetricbeatClient > getHostSnapshot > returns the newest sample with memory, LAN IP and a short OS name
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.metricbeat-client-get-interface-rates-turns-counter-deltas-into-mbps-and-leaves-out-loopback-veth-fdcff2a3:
+  id: d6bcca83-0410-465a-9825-7aed93916de6
+  path: testing.testcasesketch.metricbeat-client-get-interface-rates-turns-counter-deltas-into-mbps-and-leaves-out-loopback-veth-fdcff2a3
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MetricbeatClient > getInterfaceRates > turns counter deltas into Mbps and leaves out loopback, veth and macOS virtual interfaces
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/metricbeat-client.test.ts
+        symbol: MetricbeatClient > getInterfaceRates > turns counter deltas into Mbps and leaves out loopback, veth and macOS virtual interfaces
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.metricbeat-client-get-load-average-returns-formatted-load-string-from-latest-doc:
+  id: 15996a0e-8bc1-4595-ae08-4513749c2669
+  path: testing.testcasesketch.metricbeat-client-get-load-average-returns-formatted-load-string-from-latest-doc
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MetricbeatClient > getLoadAverage > returns formatted load string from latest doc
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/metricbeat-client.test.ts
+        symbol: MetricbeatClient > getLoadAverage > returns formatted load string from latest doc
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.metricbeat-client-get-load-average-throws-when-no-data-returned:
+  id: 6758f580-3378-4520-9098-0999b7919330
+  path: testing.testcasesketch.metricbeat-client-get-load-average-throws-when-no-data-returned
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MetricbeatClient > getLoadAverage > throws when no data returned
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/metricbeat-client.test.ts
+        symbol: MetricbeatClient > getLoadAverage > throws when no data returned
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.metricbeat-client-get-memory-history-queries-with-memory-metricset-and-correct-field:
+  id: 854e5d6f-e306-4bcd-95c5-7b45caf157ad
+  path: testing.testcasesketch.metricbeat-client-get-memory-history-queries-with-memory-metricset-and-correct-field
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MetricbeatClient > getMemoryHistory > queries with memory metricset and correct field
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/clients/metricbeat-client.test.ts
+        symbol: MetricbeatClient > getMemoryHistory > queries with memory metricset and correct field
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.config-defaults-homelab-data-mcp-url-to-localhost-and-token-to-empty:
+  id: da8066cd-b103-4967-be59-be8743b4bbee
+  path: testing.testcasesketch.config-defaults-homelab-data-mcp-url-to-localhost-and-token-to-empty
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: config > defaults homelab-data MCP URL to localhost and token to empty
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/config.test.ts
+        symbol: config > defaults homelab-data MCP URL to localhost and token to empty
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.config-defaults-host-to-localhost:
+  id: 297a9fff-7d36-419a-b423-40eba907d2b8
+  path: testing.testcasesketch.config-defaults-host-to-localhost
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: config > defaults HOST to localhost
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/config.test.ts
+        symbol: config > defaults HOST to localhost
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.config-defaults-port-to-3001:
+  id: 32474d0f-d072-448d-a32b-41ac9232503a
+  path: testing.testcasesketch.config-defaults-port-to-3001
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: config > defaults PORT to 3001
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/config.test.ts
+        symbol: config > defaults PORT to 3001
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.config-has-no-ntopng-settings-the-wan-comes-from-the-udm:
+  id: ae8e6349-8ecb-4620-9215-9777dc084fad
+  path: testing.testcasesketch.config-has-no-ntopng-settings-the-wan-comes-from-the-udm
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: config > has no ntopng settings (the WAN comes from the UDM)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/config.test.ts
+        symbol: config > has no ntopng settings (the WAN comes from the UDM)
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.config-includes-all-expected-properties:
+  id: b0c5d5e9-ba93-4573-8372-16438e38f23c
+  path: testing.testcasesketch.config-includes-all-expected-properties
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: config > includes all expected properties
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/config.test.ts
+        symbol: config > includes all expected properties
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.config-no-longer-exposes-sig-noz-settings:
+  id: b2cc6579-d842-42ae-bf6f-807f57d30bb0
+  path: testing.testcasesketch.config-no-longer-exposes-sig-noz-settings
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: config > no longer exposes SigNoz settings
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/config.test.ts
+        symbol: config > no longer exposes SigNoz settings
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.config-reads-elasti-flow-credentials-from-environment:
+  id: 872c3898-8fe8-4835-b44c-3b27adb6aa03
+  path: testing.testcasesketch.config-reads-elasti-flow-credentials-from-environment
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: config > reads ElastiFlow credentials from environment
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/config.test.ts
+        symbol: config > reads ElastiFlow credentials from environment
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.config-reads-homelab-data-mcp-url-and-token-from-environment:
+  id: 1449f2ef-8314-4fc9-8e2d-350f26c258d9
+  path: testing.testcasesketch.config-reads-homelab-data-mcp-url-and-token-from-environment
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: config > reads homelab-data MCP URL and token from environment
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/config.test.ts
+        symbol: config > reads homelab-data MCP URL and token from environment
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.config-reads-host-from-environment:
+  id: 7d5f578b-1bde-464e-a387-e72e3658ccc6
+  path: testing.testcasesketch.config-reads-host-from-environment
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: config > reads HOST from environment
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/config.test.ts
+        symbol: config > reads HOST from environment
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.config-reads-log-level-from-environment:
+  id: 9df39f95-393a-4699-bc72-0c33333428a8
+  path: testing.testcasesketch.config-reads-log-level-from-environment
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: config > reads LOG_LEVEL from environment
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/config.test.ts
+        symbol: config > reads LOG_LEVEL from environment
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.config-reads-port-from-environment-with-numeric-parsing:
+  id: 47da11cd-965f-43aa-9748-3a58b629bf41
+  path: testing.testcasesketch.config-reads-port-from-environment-with-numeric-parsing
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: config > reads PORT from environment with numeric parsing
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/config.test.ts
+        symbol: config > reads PORT from environment with numeric parsing
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-cache-behavior-passes-correct-cache-ttl-for-cluster-endpoint:
+  id: 2be3a5c1-da6a-409d-a196-b781d934c11f
+  path: testing.testcasesketch.server-routes-cache-behavior-passes-correct-cache-ttl-for-cluster-endpoint
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > Cache behavior > passes correct cache TTL for cluster endpoint
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > Cache behavior > passes correct cache TTL for cluster endpoint
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-cache-behavior-passes-correct-cache-ttl-for-docker-endpoint:
+  id: 91fe8359-ee66-4ea1-96ac-aa4760c450d5
+  path: testing.testcasesketch.server-routes-cache-behavior-passes-correct-cache-ttl-for-docker-endpoint
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > Cache behavior > passes correct cache TTL for docker endpoint
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > Cache behavior > passes correct cache TTL for docker endpoint
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-cache-behavior-passes-correct-cache-ttl-for-network-endpoint:
+  id: a088efc9-d34b-4afd-b885-70c095ef4db9
+  path: testing.testcasesketch.server-routes-cache-behavior-passes-correct-cache-ttl-for-network-endpoint
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > Cache behavior > passes correct cache TTL for network endpoint
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > Cache behavior > passes correct cache TTL for network endpoint
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-cache-behavior-passes-correct-cache-ttl-for-status-endpoint:
+  id: c28369f3-d7fd-4f07-ba9a-019962c243a5
+  path: testing.testcasesketch.server-routes-cache-behavior-passes-correct-cache-ttl-for-status-endpoint
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > Cache behavior > passes correct cache TTL for status endpoint
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > Cache behavior > passes correct cache TTL for status endpoint
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-degradation-signaling-returns-200-when-no-services-are-degraded:
+  id: e6f44345-9819-4596-91b3-49e1425db25e
+  path: testing.testcasesketch.server-routes-degradation-signaling-returns-200-when-no-services-are-degraded
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > Degradation signaling > returns 200 when no services are degraded
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > Degradation signaling > returns 200 when no services are degraded
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-degradation-signaling-returns-206-when-multiple-services-are-degraded:
+  id: e7b6b140-8688-4911-81a8-75a1645f318e
+  path: testing.testcasesketch.server-routes-degradation-signaling-returns-206-when-multiple-services-are-degraded
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > Degradation signaling > returns 206 when multiple services are degraded
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > Degradation signaling > returns 206 when multiple services are degraded
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-alerts-is-gone-the-homelab-has-no-alert-source-since-sig-noz-was-retired:
+  id: 24014c73-08c0-4f66-86eb-871af6ad6817
+  path: testing.testcasesketch.server-routes-get-api-alerts-is-gone-the-homelab-has-no-alert-source-since-sig-noz-was-retired
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "Server Routes > GET /api/alerts > is gone: the homelab has no alert source since SigNoz was retired"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: "Server Routes > GET /api/alerts > is gone: the homelab has no alert source since SigNoz was retired"
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-cluster-returns-500-when-cache-fails:
+  id: 161cf119-6023-4c37-aba7-fdd323376052
+  path: testing.testcasesketch.server-routes-get-api-cluster-returns-500-when-cache-fails
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/cluster > returns 500 when cache fails
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/cluster > returns 500 when cache fails
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-cluster-returns-cluster-data-with-status-200-when-no-degradation:
+  id: bfaf7c23-128b-40d4-a4a6-6deed904a073
+  path: testing.testcasesketch.server-routes-get-api-cluster-returns-cluster-data-with-status-200-when-no-degradation
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/cluster > returns cluster data with status 200 when no degradation
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/cluster > returns cluster data with status 200 when no degradation
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-cluster-returns-cluster-data-with-status-206-when-degraded:
+  id: d0901916-b753-49a5-85b3-b8a13e37f68d
+  path: testing.testcasesketch.server-routes-get-api-cluster-returns-cluster-data-with-status-206-when-degraded
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/cluster > returns cluster data with status 206 when degraded
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/cluster > returns cluster data with status 206 when degraded
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-docker-returns-docker-data-with-status-200-when-no-degradation:
+  id: dfba2b8d-893c-4002-90fa-69eb19f69bd3
+  path: testing.testcasesketch.server-routes-get-api-docker-returns-docker-data-with-status-200-when-no-degradation
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/docker > returns docker data with status 200 when no degradation
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/docker > returns docker data with status 200 when no degradation
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-docker-returns-docker-data-with-status-206-when-degraded:
+  id: a629a626-ae3e-4dc4-9d94-986019ada87b
+  path: testing.testcasesketch.server-routes-get-api-docker-returns-docker-data-with-status-206-when-degraded
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/docker > returns docker data with status 206 when degraded
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/docker > returns docker data with status 206 when degraded
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-logs-queries-apm-query-logs-and-maps-iso-timestamps-to-entries:
+  id: baf21373-82c1-4c71-8602-f6923a5b011d
+  path: testing.testcasesketch.server-routes-get-api-logs-queries-apm-query-logs-and-maps-iso-timestamps-to-entries
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/logs > queries apm_query_logs and maps ISO timestamps to entries
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/logs > queries apm_query_logs and maps ISO timestamps to entries
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-logs-returns-empty-entries-with-unavailable-source-on-error:
+  id: 0bd48368-2e93-4196-a359-85a5deab488b
+  path: testing.testcasesketch.server-routes-get-api-logs-returns-empty-entries-with-unavailable-source-on-error
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/logs > returns empty entries with unavailable source on error
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/logs > returns empty entries with unavailable source on error
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-logs-returns-log-entries-from-the-elasticsearch-source:
+  id: e3ad492d-ea76-48cd-9ba3-71e2a174c8ec
+  path: testing.testcasesketch.server-routes-get-api-logs-returns-log-entries-from-the-elasticsearch-source
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/logs > returns log entries from the elasticsearch source
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/logs > returns log entries from the elasticsearch source
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-logs-returns-unavailable-when-the-mcp-call-fails:
+  id: a574e3fb-74b4-475c-99a4-ae364dea7327
+  path: testing.testcasesketch.server-routes-get-api-logs-returns-unavailable-when-the-mcp-call-fails
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/logs > returns unavailable when the MCP call fails
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/logs > returns unavailable when the MCP call fails
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-logs-uses-a-10s-cache-ttl:
+  id: 8ee05ad5-88ef-4624-baac-7229a6fad66e
+  path: testing.testcasesketch.server-routes-get-api-logs-uses-a-10s-cache-ttl
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/logs > uses a 10s cache TTL
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/logs > uses a 10s cache TTL
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-network-returns-500-when-cache-fails:
+  id: 3a251f2e-da52-4cf1-913a-a5dd67433462
+  path: testing.testcasesketch.server-routes-get-api-network-returns-500-when-cache-fails
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/network > returns 500 when cache fails
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/network > returns 500 when cache fails
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-network-returns-network-data-with-status-200-when-no-degradation:
+  id: 43d966d5-4c73-40cf-be5d-bc5a42d3f486
+  path: testing.testcasesketch.server-routes-get-api-network-returns-network-data-with-status-200-when-no-degradation
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/network > returns network data with status 200 when no degradation
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/network > returns network data with status 200 when no degradation
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-network-returns-network-data-with-status-206-when-degraded:
+  id: 1aa20595-8254-4104-a212-507b26d936e8
+  path: testing.testcasesketch.server-routes-get-api-network-returns-network-data-with-status-206-when-degraded
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/network > returns network data with status 206 when degraded
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/network > returns network data with status 206 when degraded
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-status-marks-the-udm-degraded-when-its-health-call-fails:
+  id: eeb05cbd-d9ee-4e24-97fb-810e65e7ea35
+  path: testing.testcasesketch.server-routes-get-api-status-marks-the-udm-degraded-when-its-health-call-fails
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/status > marks the UDM degraded when its health call fails
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/status > marks the UDM degraded when its health call fails
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-status-reads-wan-throughput-and-ping-from-the-udm:
+  id: 851d4640-8cf2-45a6-ba16-50b75b320648
+  path: testing.testcasesketch.server-routes-get-api-status-reads-wan-throughput-and-ping-from-the-udm
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/status > reads WAN throughput and ping from the UDM
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/status > reads WAN throughput and ping from the UDM
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-status-returns-500-when-cache-fails:
+  id: f4ad916e-9032-4ae4-87a9-e048ae2ada78
+  path: testing.testcasesketch.server-routes-get-api-status-returns-500-when-cache-fails
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/status > returns 500 when cache fails
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/status > returns 500 when cache fails
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-status-returns-status-data:
+  id: d8cd1b87-6c0c-4e58-8837-083f9df49366
+  path: testing.testcasesketch.server-routes-get-api-status-returns-status-data
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/status > returns status data
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/status > returns status data
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-storage-returns-206-when-storage-data-is-degraded:
+  id: 6afccc8e-0cd0-405e-9cac-2746e7062c00
+  path: testing.testcasesketch.server-routes-get-api-storage-returns-206-when-storage-data-is-degraded
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/storage > returns 206 when storage data is degraded
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/storage > returns 206 when storage data is degraded
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-storage-returns-empty-filesystems-with-unavailable-source-on-error:
+  id: a66a0a91-ffef-4f6c-910a-b1f07623cfaf
+  path: testing.testcasesketch.server-routes-get-api-storage-returns-empty-filesystems-with-unavailable-source-on-error
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/storage > returns empty filesystems with unavailable source on error
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/storage > returns empty filesystems with unavailable source on error
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-storage-returns-filesystems-with-status-200-when-not-degraded:
+  id: 59494132-8a22-49f9-b373-25f288116bc0
+  path: testing.testcasesketch.server-routes-get-api-storage-returns-filesystems-with-status-200-when-not-degraded
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/storage > returns filesystems with status 200 when not degraded
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/storage > returns filesystems with status 200 when not degraded
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-storage-uses-a-30s-cache-ttl:
+  id: aed08e28-2694-412f-a539-7f06cf87d805
+  path: testing.testcasesketch.server-routes-get-api-storage-uses-a-30s-cache-ttl
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/storage > uses a 30s cache TTL
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/storage > uses a 30s cache TTL
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-topology-returns-topology-data-with-status-200-when-no-degradation:
+  id: b595d0e8-167e-442f-8e2d-1366e2e4312e
+  path: testing.testcasesketch.server-routes-get-api-topology-returns-topology-data-with-status-200-when-no-degradation
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/topology > returns topology data with status 200 when no degradation
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/topology > returns topology data with status 200 when no degradation
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-topology-returns-topology-data-with-status-206-when-degraded:
+  id: 0e9d24f1-8a19-4f9e-9426-01ddc06cdb1f
+  path: testing.testcasesketch.server-routes-get-api-topology-returns-topology-data-with-status-206-when-degraded
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/topology > returns topology data with status 206 when degraded
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/topology > returns topology data with status 206 when degraded
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-get-health-returns-200-with-ok-status:
+  id: b594d1d9-5033-4bbd-b3ff-519b4f67714e
+  path: testing.testcasesketch.server-routes-get-health-returns-200-with-ok-status
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /health > returns 200 with ok status
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /health > returns 200 with ok status
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.server-routes-retired-chat-routes-s-s-is-gone-404:
+  id: 880e2303-a27f-4e6e-bd68-794f77145766
+  path: testing.testcasesketch.server-routes-retired-chat-routes-s-s-is-gone-404
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > retired chat routes > %s %s is gone (404)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > retired chat routes > %s %s is gone (404)
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.normalize-log-level-maps-s-to-s:
+  id: 336ccb29-eec2-403c-8817-cb9a3054b409
+  path: testing.testcasesketch.normalize-log-level-maps-s-to-s
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: normalizeLogLevel > maps %s to %s
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/logs-transformer.test.ts
+        symbol: normalizeLogLevel > maps %s to %s
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.normalize-log-level-treats-null-and-undefined-severity-as-info:
+  id: d389cdcf-0947-4f89-9718-a1f716b2ad57
+  path: testing.testcasesketch.normalize-log-level-treats-null-and-undefined-severity-as-info
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: normalizeLogLevel > treats null and undefined severity as INFO
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/logs-transformer.test.ts
+        symbol: normalizeLogLevel > treats null and undefined severity as INFO
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.parse-log-timestamp-parses-iso-8601-strings-to-epoch-ms:
+  id: 7e4d8382-8154-4543-aba5-e40ba8816181
+  path: testing.testcasesketch.parse-log-timestamp-parses-iso-8601-strings-to-epoch-ms
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: parseLogTimestamp > parses ISO 8601 strings to epoch ms
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/logs-transformer.test.ts
+        symbol: parseLogTimestamp > parses ISO 8601 strings to epoch ms
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.parse-log-timestamp-returns-null-for-missing-or-unparsable-values:
+  id: cddfab57-639a-4914-a537-a632fd784447
+  path: testing.testcasesketch.parse-log-timestamp-returns-null-for-missing-or-unparsable-values
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: parseLogTimestamp > returns null for missing or unparsable values
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/logs-transformer.test.ts
+        symbol: parseLogTimestamp > returns null for missing or unparsable values
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-log-records-accepts-a-bare-array:
+  id: 6d9e8da9-dffc-46f3-9520-63ab1873624f
+  path: testing.testcasesketch.transform-log-records-accepts-a-bare-array
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformLogRecords > accepts a bare array
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/logs-transformer.test.ts
+        symbol: transformLogRecords > accepts a bare array
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-log-records-builds-ids-from-timestamp-and-service-when-there-is-no-trace:
+  id: 832820d5-babe-4cf0-972d-e2265e637bb7
+  path: testing.testcasesketch.transform-log-records-builds-ids-from-timestamp-and-service-when-there-is-no-trace
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformLogRecords > builds ids from timestamp and service when there is no trace
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/logs-transformer.test.ts
+        symbol: transformLogRecords > builds ids from timestamp and service when there is no trace
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-log-records-falls-back-to-now-only-when-the-timestamp-is-missing-or-unparsable:
+  id: a80efda7-b82b-498c-9b8f-522b49c5ced8
+  path: testing.testcasesketch.transform-log-records-falls-back-to-now-only-when-the-timestamp-is-missing-or-unparsable
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformLogRecords > falls back to now() only when the timestamp is missing or unparsable
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/logs-transformer.test.ts
+        symbol: transformLogRecords > falls back to now() only when the timestamp is missing or unparsable
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-log-records-gives-distinct-ids-to-lines-that-share-a-trace-and-span:
+  id: b4b203f5-712a-43e9-89a9-20c0441a78f2
+  path: testing.testcasesketch.transform-log-records-gives-distinct-ids-to-lines-that-share-a-trace-and-span
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformLogRecords > gives distinct ids to lines that share a trace and span
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/logs-transformer.test.ts
+        symbol: transformLogRecords > gives distinct ids to lines that share a trace and span
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-log-records-keeps-an-entry-id-stable-when-newer-lines-arrive-ahead-of-it:
+  id: 47fe9fa1-28d4-4c7b-b2f7-82f851163323
+  path: testing.testcasesketch.transform-log-records-keeps-an-entry-id-stable-when-newer-lines-arrive-ahead-of-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformLogRecords > keeps an entry id stable when newer lines arrive ahead of it
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/logs-transformer.test.ts
+        symbol: transformLogRecords > keeps an entry id stable when newer lines arrive ahead of it
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-log-records-maps-apm-query-logs-records-to-log-entries:
+  id: 66fe52b9-7890-4eb9-838a-a03cd10cd910
+  path: testing.testcasesketch.transform-log-records-maps-apm-query-logs-records-to-log-entries
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformLogRecords > maps apm_query_logs records to log entries
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/logs-transformer.test.ts
+        symbol: transformLogRecords > maps apm_query_logs records to log entries
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-log-records-returns-no-entries-for-an-empty-or-missing-result:
+  id: 65871ebd-bd4b-465a-b546-1e5095f4590c
+  path: testing.testcasesketch.transform-log-records-returns-no-entries-for-an-empty-or-missing-result
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformLogRecords > returns no entries for an empty or missing result
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/logs-transformer.test.ts
+        symbol: transformLogRecords > returns no entries for an empty or missing result
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-log-records-uses-a-non-sig-noz-fallback-for-op-when-service-is-missing-and-passes-null-47f46fca:
+  id: a6055011-bef3-49f1-95d5-a64355837990
+  path: testing.testcasesketch.transform-log-records-uses-a-non-sig-noz-fallback-for-op-when-service-is-missing-and-passes-null-47f46fca
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformLogRecords > uses a non-SigNoz fallback for op when service is missing, and passes null severity as INFO
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/logs-transformer.test.ts
+        symbol: transformLogRecords > uses a non-SigNoz fallback for op when service is missing, and passes null severity as INFO
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.mcp-transformer-transform-docker-data-degrades-to-unavailable-when-the-mcp-tool-call-throws:
+  id: 0c3625d4-bf4f-4f31-8f62-6e196c134de8
+  path: testing.testcasesketch.mcp-transformer-transform-docker-data-degrades-to-unavailable-when-the-mcp-tool-call-throws
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MCP Transformer > transformDockerData > degrades to unavailable when the MCP tool call throws
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/mcp-transformer.test.ts
+        symbol: MCP Transformer > transformDockerData > degrades to unavailable when the MCP tool call throws
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.mcp-transformer-transform-docker-data-returns-empty-hosts-when-the-tool-result-has-no-hosts-array:
+  id: 3619fd80-19de-4150-9bb7-9878c2929ece
+  path: testing.testcasesketch.mcp-transformer-transform-docker-data-returns-empty-hosts-when-the-tool-result-has-no-hosts-array
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MCP Transformer > transformDockerData > returns empty hosts when the tool result has no hosts array
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/mcp-transformer.test.ts
+        symbol: MCP Transformer > transformDockerData > returns empty hosts when the tool result has no hosts array
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.mcp-transformer-transform-docker-data-returns-hosts-from-the-list-containers-mcp-tool:
+  id: 9ed67670-b72a-4991-9a71-3af60df6e66f
+  path: testing.testcasesketch.mcp-transformer-transform-docker-data-returns-hosts-from-the-list-containers-mcp-tool
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: MCP Transformer > transformDockerData > returns hosts from the list_containers MCP tool
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/mcp-transformer.test.ts
+        symbol: MCP Transformer > transformDockerData > returns hosts from the list_containers MCP tool
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.container-state-apps-from-docker-lists-every-container-as-an-application-on-its-host:
+  id: ed9e17cb-1e33-44f0-a88d-78599af17742
+  path: testing.testcasesketch.container-state-apps-from-docker-lists-every-container-as-an-application-on-its-host
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: containerState / appsFromDocker > lists every container as an application on its host
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/metrics-transformer.test.ts
+        symbol: containerState / appsFromDocker > lists every container as an application on its host
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.container-state-apps-from-docker-maps-docker-state-and-health-onto-application-state:
+  id: 97518b0d-ee94-4641-9e5b-e47311caa7bb
+  path: testing.testcasesketch.container-state-apps-from-docker-maps-docker-state-and-health-onto-application-state
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: containerState / appsFromDocker > maps Docker state and health onto application state
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/metrics-transformer.test.ts
+        symbol: containerState / appsFromDocker > maps Docker state and health onto application state
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.latest-fill-gaps-carries-values-across-empty-buckets-and-drops-leading-gaps:
+  id: 395c1a82-4c61-4c2a-9136-ff7d74659a7b
+  path: testing.testcasesketch.latest-fill-gaps-carries-values-across-empty-buckets-and-drops-leading-gaps
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: latest / fillGaps > carries values across empty buckets and drops leading gaps
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/metrics-transformer.test.ts
+        symbol: latest / fillGaps > carries values across empty buckets and drops leading gaps
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.latest-fill-gaps-takes-the-newest-bucket-that-has-data:
+  id: 80a09ec1-714e-47a3-abb2-e5d1e6824c95
+  path: testing.testcasesketch.latest-fill-gaps-takes-the-newest-bucket-that-has-data
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: latest / fillGaps > takes the newest bucket that has data
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/metrics-transformer.test.ts
+        symbol: latest / fillGaps > takes the newest bucket that has data
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-metrics-counts-running-containers-per-host-and-lists-apps-from-docker:
+  id: d1137905-a07e-43f2-baea-32c05f2a3d85
+  path: testing.testcasesketch.transform-metrics-counts-running-containers-per-host-and-lists-apps-from-docker
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformMetrics > counts running containers per host and lists apps from Docker
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/metrics-transformer.test.ts
+        symbol: transformMetrics > counts running containers per host and lists apps from Docker
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-metrics-fills-current-values-memory-disk-and-nic-throughput-for-a-live-host:
+  id: cffc0545-6afe-4578-944e-c0efc5caba67
+  path: testing.testcasesketch.transform-metrics-fills-current-values-memory-disk-and-nic-throughput-for-a-live-host
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformMetrics > fills current values, memory, disk and NIC throughput for a live host
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/metrics-transformer.test.ts
+        symbol: transformMetrics > fills current values, memory, disk and NIC throughput for a live host
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-metrics-marks-docker-degraded-when-the-inventory-is-unavailable:
+  id: d30fe432-6ad7-44a5-8157-c0c64570fce9
+  path: testing.testcasesketch.transform-metrics-marks-docker-degraded-when-the-inventory-is-unavailable
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformMetrics > marks docker degraded when the inventory is unavailable
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/metrics-transformer.test.ts
+        symbol: transformMetrics > marks docker degraded when the inventory is unavailable
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-metrics-marks-metricbeat-degraded-when-a-host-query-fails:
+  id: 2d9511dd-0a1f-43da-9d09-0c4a4d72b8cf
+  path: testing.testcasesketch.transform-metrics-marks-metricbeat-degraded-when-a-host-query-fails
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformMetrics > marks metricbeat degraded when a host query fails
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/metrics-transformer.test.ts
+        symbol: transformMetrics > marks metricbeat degraded when a host query fails
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-metrics-marks-the-udm-degraded-when-its-tools-fail:
+  id: 3013890a-ecf2-43e3-9369-5895f99cba32
+  path: testing.testcasesketch.transform-metrics-marks-the-udm-degraded-when-its-tools-fail
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformMetrics > marks the UDM degraded when its tools fail
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/metrics-transformer.test.ts
+        symbol: transformMetrics > marks the UDM degraded when its tools fail
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-metrics-reads-the-wan-link-speedtest-and-gateway-from-the-udm:
+  id: 2962616c-b3c9-4f54-a96b-068e33b3c22f
+  path: testing.testcasesketch.transform-metrics-reads-the-wan-link-speedtest-and-gateway-from-the-udm
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformMetrics > reads the WAN link, speedtest and gateway from the UDM
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/metrics-transformer.test.ts
+        symbol: transformMetrics > reads the WAN link, speedtest and gateway from the UDM
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-metrics-reports-nothing-degraded-when-every-source-answers:
+  id: 711ee0d4-8129-4035-a1f3-cc57b0096257
+  path: testing.testcasesketch.transform-metrics-reports-nothing-degraded-when-every-source-answers
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformMetrics > reports nothing degraded when every source answers
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/metrics-transformer.test.ts
+        symbol: transformMetrics > reports nothing degraded when every source answers
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-metrics-reports-the-shortest-uptime-among-online-hosts:
+  id: a832b8eb-1a46-4d88-b986-8612a16b8dd2
+  path: testing.testcasesketch.transform-metrics-reports-the-shortest-uptime-among-online-hosts
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformMetrics > reports the shortest uptime among online hosts
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/metrics-transformer.test.ts
+        symbol: transformMetrics > reports the shortest uptime among online hosts
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-metrics-shows-a-host-whose-last-metricbeat-sample-is-stale-as-offline-with-no-current-d46a301c:
+  id: c2bbef60-ff52-4458-afd2-0520e89a2434
+  path: testing.testcasesketch.transform-metrics-shows-a-host-whose-last-metricbeat-sample-is-stale-as-offline-with-no-current-d46a301c
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformMetrics > shows a host whose last Metricbeat sample is stale as offline, with no current values
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/metrics-transformer.test.ts
+        symbol: transformMetrics > shows a host whose last Metricbeat sample is stale as offline, with no current values
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-network-data-builds-subsystems-in-canonical-order-wan-wlan-lan-vpn-www:
+  id: 5b969263-1bc8-4664-b723-e425a0bef730
+  path: testing.testcasesketch.transform-network-data-builds-subsystems-in-canonical-order-wan-wlan-lan-vpn-www
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: "transformNetworkData > builds subsystems in canonical order: wan, wlan, lan, vpn, www"
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/network-transformer.test.ts
+        symbol: "transformNetworkData > builds subsystems in canonical order: wan, wlan, lan, vpn, www"
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-network-data-counts-total-wired-and-wireless-clients:
+  id: 1c6c9f21-8c2d-47a8-9836-dd98dc93ce99
+  path: testing.testcasesketch.transform-network-data-counts-total-wired-and-wireless-clients
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformNetworkData > counts total, wired, and wireless clients
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/network-transformer.test.ts
+        symbol: transformNetworkData > counts total, wired, and wireless clients
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-network-data-degrades-udm-health-independently-when-health-call-fails:
+  id: b42f959c-cc3d-49e5-9e32-f3b06909f173
+  path: testing.testcasesketch.transform-network-data-degrades-udm-health-independently-when-health-call-fails
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformNetworkData > degrades udm-health independently when health call fails
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/network-transformer.test.ts
+        symbol: transformNetworkData > degrades udm-health independently when health call fails
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-network-data-degrades-udm-ips-gracefully-when-ips-returns-404-site-slug-bug:
+  id: cf698427-985f-4e64-ac24-146913928069
+  path: testing.testcasesketch.transform-network-data-degrades-udm-ips-gracefully-when-ips-returns-404-site-slug-bug
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformNetworkData > degrades udm-ips gracefully when IPS returns 404 (site-slug bug)
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/network-transformer.test.ts
+        symbol: transformNetworkData > degrades udm-ips gracefully when IPS returns 404 (site-slug bug)
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-network-data-extracts-gateway-cpu-and-mem-from-gw-system-stats:
+  id: 357165ec-9586-4a05-82fb-ee2bf487ec0b
+  path: testing.testcasesketch.transform-network-data-extracts-gateway-cpu-and-mem-from-gw-system-stats
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformNetworkData > extracts gateway CPU and mem from gw_system-stats
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/network-transformer.test.ts
+        symbol: transformNetworkData > extracts gateway CPU and mem from gw_system-stats
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-network-data-maps-ips-event-severity-from-priority:
+  id: 7d3402ed-17c8-44f0-98fe-12c1c821406e
+  path: testing.testcasesketch.transform-network-data-maps-ips-event-severity-from-priority
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformNetworkData > maps IPS event severity from priority
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/network-transformer.test.ts
+        symbol: transformNetworkData > maps IPS event severity from priority
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-network-data-maps-lan-subsystem-with-error-status-and-disconnected-switches:
+  id: 4c37d40f-2e8d-4306-af59-d876ffd51e29
+  path: testing.testcasesketch.transform-network-data-maps-lan-subsystem-with-error-status-and-disconnected-switches
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformNetworkData > maps LAN subsystem with error status and disconnected switches
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/network-transformer.test.ts
+        symbol: transformNetworkData > maps LAN subsystem with error status and disconnected switches
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-network-data-maps-network-event-type-from-key-pattern:
+  id: 4b676bb8-b754-478f-bf4d-055f0d15bec9
+  path: testing.testcasesketch.transform-network-data-maps-network-event-type-from-key-pattern
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformNetworkData > maps network event type from key pattern
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/network-transformer.test.ts
+        symbol: transformNetworkData > maps network event type from key pattern
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-network-data-maps-vpn-active-and-total-peer-counts:
+  id: 245b0d21-a99c-4af7-b56b-5325da7678da
+  path: testing.testcasesketch.transform-network-data-maps-vpn-active-and-total-peer-counts
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformNetworkData > maps VPN active and total peer counts
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/network-transformer.test.ts
+        symbol: transformNetworkData > maps VPN active and total peer counts
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-network-data-maps-wan-subsystem-latency-and-client-count:
+  id: f36b1f7f-551f-4801-9d8b-a5f50f854c39
+  path: testing.testcasesketch.transform-network-data-maps-wan-subsystem-latency-and-client-count
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformNetworkData > maps WAN subsystem latency and client count
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/network-transformer.test.ts
+        symbol: transformNetworkData > maps WAN subsystem latency and client count
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-network-data-maps-wlan-subsystem-with-error-status-and-disconnected-count:
+  id: 9072227d-f098-492d-b3d0-7291f1ab6c7b
+  path: testing.testcasesketch.transform-network-data-maps-wlan-subsystem-with-error-status-and-disconnected-count
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformNetworkData > maps WLAN subsystem with error status and disconnected count
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/network-transformer.test.ts
+        symbol: transformNetworkData > maps WLAN subsystem with error status and disconnected count
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-network-data-maps-www-latency:
+  id: 664982b4-2d63-4c45-a693-c099905da032
+  path: testing.testcasesketch.transform-network-data-maps-www-latency
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformNetworkData > maps WWW latency
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/network-transformer.test.ts
+        symbol: transformNetworkData > maps WWW latency
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-network-data-returns-empty-ips-events-and-events-arrays-when-both-fail:
+  id: 23770b63-a4ec-436e-810a-834c99e0f590
+  path: testing.testcasesketch.transform-network-data-returns-empty-ips-events-and-events-arrays-when-both-fail
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformNetworkData > returns empty ipsEvents and events arrays when both fail
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/network-transformer.test.ts
+        symbol: transformNetworkData > returns empty ipsEvents and events arrays when both fail
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-network-data-returns-no-degraded-sources-when-all-calls-succeed:
+  id: 326996a9-bd14-4de3-b377-4cb2386897aa
+  path: testing.testcasesketch.transform-network-data-returns-no-degraded-sources-when-all-calls-succeed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformNetworkData > returns no degraded sources when all calls succeed
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/network-transformer.test.ts
+        symbol: transformNetworkData > returns no degraded sources when all calls succeed
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.transform-network-data-sorts-top-talkers-by-total-bytes-descending:
+  id: 85220c86-ad44-45ae-9456-8054eae09955
+  path: testing.testcasesketch.transform-network-data-sorts-top-talkers-by-total-bytes-descending
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: transformNetworkData > sorts top talkers by total bytes descending
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/network-transformer.test.ts
+        symbol: transformNetworkData > sorts top talkers by total bytes descending
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.build-topology-carries-the-wan-from-the-internet-to-the-gateway-with-its-throughput:
+  id: 6f775335-30d4-43e7-9bf8-c63e277c401b
+  path: testing.testcasesketch.build-topology-carries-the-wan-from-the-internet-to-the-gateway-with-its-throughput
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: buildTopology > carries the WAN from the internet to the gateway with its throughput
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/topology.test.ts
+        symbol: buildTopology > carries the WAN from the internet to the gateway with its throughput
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.build-topology-draws-each-host-nic-off-the-gateway-and-the-tailnet-interface-off-tailscale:
+  id: 054f9d51-a7a3-4ab4-8d6c-8fd79492255d
+  path: testing.testcasesketch.build-topology-draws-each-host-nic-off-the-gateway-and-the-tailnet-interface-off-tailscale
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: buildTopology > draws each host NIC off the gateway and the tailnet interface off Tailscale
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/topology.test.ts
+        symbol: buildTopology > draws each host NIC off the gateway and the tailnet interface off Tailscale
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.build-topology-puts-every-node-on-a-layer-and-every-edge-between-known-nodes:
+  id: 97022216-9904-431b-a0bf-5369297f0dd8
+  path: testing.testcasesketch.build-topology-puts-every-node-on-a-layer-and-every-edge-between-known-nodes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: buildTopology > puts every node on a layer and every edge between known nodes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/topology.test.ts
+        symbol: buildTopology > puts every node on a layer and every edge between known nodes
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.build-topology-routes-caddy-virtual-hosts-to-their-upstream-apps-or-hosts:
+  id: 56e0cf89-48ef-43dc-8660-ac1ce50e7e91
+  path: testing.testcasesketch.build-topology-routes-caddy-virtual-hosts-to-their-upstream-apps-or-hosts
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: buildTopology > routes Caddy virtual hosts to their upstream apps or hosts
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/topology.test.ts
+        symbol: buildTopology > routes Caddy virtual hosts to their upstream apps or hosts
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.build-topology-routes-the-cloudflare-tunnel-through-its-connector-to-the-mcp-servers:
+  id: 12d68fe1-80ab-41ee-abe3-05a5dc3808cf
+  path: testing.testcasesketch.build-topology-routes-the-cloudflare-tunnel-through-its-connector-to-the-mcp-servers
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: buildTopology > routes the Cloudflare tunnel through its connector to the MCP servers
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/topology.test.ts
+        symbol: buildTopology > routes the Cloudflare tunnel through its connector to the MCP servers
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.build-topology-shows-what-each-host-reaches-outside-the-homelab:
+  id: 906f7df0-000d-4989-b12e-57ada2064657
+  path: testing.testcasesketch.build-topology-shows-what-each-host-reaches-outside-the-homelab
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: buildTopology > shows what each host reaches outside the homelab
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/topology.test.ts
+        symbol: buildTopology > shows what each host reaches outside the homelab
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.build-topology-still-draws-the-live-parts-without-a-manifest:
+  id: ce089b4a-2218-4c6d-9c66-ef4fc5dae85a
+  path: testing.testcasesketch.build-topology-still-draws-the-live-parts-without-a-manifest
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: buildTopology > still draws the live parts without a manifest
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/topology.test.ts
+        symbol: buildTopology > still draws the live parts without a manifest
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.build-topology-takes-app-health-from-docker-and-host-status-from-metrics:
+  id: 3cce46b1-3f63-44fe-bec1-981f208bceb4
+  path: testing.testcasesketch.build-topology-takes-app-health-from-docker-and-host-status-from-metrics
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: buildTopology > takes app health from Docker and host status from metrics
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/topology.test.ts
+        symbol: buildTopology > takes app health from Docker and host status from metrics
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.container-for-matches-by-name-by-compose-prefix-and-through-the-alias-table:
+  id: dc80891d-e461-48a9-b188-b4cd76f06ba5
+  path: testing.testcasesketch.container-for-matches-by-name-by-compose-prefix-and-through-the-alias-table
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: containerFor > matches by name, by compose prefix, and through the alias table
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/topology.test.ts
+        symbol: containerFor > matches by name, by compose prefix, and through the alias table
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.drawn-interfaces-keeps-busy-nics-and-the-tailnet-interface-and-drops-docker-bridges:
+  id: 12820b3c-3d81-46c6-a115-d74cbb1d7ecb
+  path: testing.testcasesketch.drawn-interfaces-keeps-busy-nics-and-the-tailnet-interface-and-drops-docker-bridges
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: drawnInterfaces > keeps busy NICs and the tailnet interface, and drops Docker bridges
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/topology.test.ts
+        symbol: drawnInterfaces > keeps busy NICs and the tailnet interface, and drops Docker bridges
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.drawn-interfaces-keeps-the-busiest-nic-when-every-nic-is-idle:
+  id: 70be114c-dd0e-42d7-9d0e-aa48264c221e
+  path: testing.testcasesketch.drawn-interfaces-keeps-the-busiest-nic-when-every-nic-is-idle
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: drawnInterfaces > keeps the busiest NIC when every NIC is idle
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/topology.test.ts
+        symbol: drawnInterfaces > keeps the busiest NIC when every NIC is idle
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.wan-history-drops-samples-older-than-30-minutes:
+  id: 852d7ebd-4cf4-4fed-92dd-502af43252c3
+  path: testing.testcasesketch.wan-history-drops-samples-older-than-30-minutes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: WAN history > drops samples older than 30 minutes
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/wan.test.ts
+        symbol: WAN history > drops samples older than 30 minutes
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.wan-history-keeps-samples-at-least-10-s-apart:
+  id: dc15602b-2825-456a-8f15-6049c3c459fe
+  path: testing.testcasesketch.wan-history-keeps-samples-at-least-10-s-apart
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: WAN history > keeps samples at least 10 s apart
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/wan.test.ts
+        symbol: WAN history > keeps samples at least 10 s apart
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.wan-rates-converts-the-udm-wan-byte-rates-to-mbps:
+  id: 2f1d7536-9118-4ff0-81c4-ca877d913403
+  path: testing.testcasesketch.wan-rates-converts-the-udm-wan-byte-rates-to-mbps
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: wanRates > converts the UDM WAN byte rates to Mbps
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/wan.test.ts
+        symbol: wanRates > converts the UDM WAN byte rates to Mbps
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1
+testing.testcasesketch.wan-rates-returns-null-without-a-wan-subsystem-or-rates:
+  id: 157d8047-19aa-402b-b159-6f7b09654cbf
+  path: testing.testcasesketch.wan-rates-returns-null-without-a-wan-subsystem-or-rates
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: wanRates > returns null without a WAN subsystem or rates
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/wan.test.ts
+        symbol: wanRates > returns null without a WAN subsystem or rates
+  metadata:
+    created_at: 2026-12-01T18:42:03.718Z
+    updated_at: 2026-12-01T18:42:03.718Z
+    version: 1

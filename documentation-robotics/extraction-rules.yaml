@@ -1,0 +1,51 @@
+# Extraction rules for this project, applied by codebase_extract before it makes cards.
+# Each rule: name, where (files, file, label, visibility, nested, name, symbol, declaration, ownerType) or
+# relationship (source, predicate, target), as (a layer.type, or none) and reason; attributes for a
+# typed rule; overrideTier0: true for a none rule that also takes what Tier 0 decided as elements.
+# The first rule that matches a symbol wins. Written by codebase_extract (decide with keep: true);
+# edit by hand as you like.
+version: 1
+rules:
+  - name: not-in-design
+    where:
+      files: design/**
+    as: none
+    reason: Retired June prototype of a fictional cluster, being deleted (#97); not product code.
+    decided:
+      at: 2026-12-01T18:42:13.926Z
+      changeset: bootstrap-homelab-dashboard
+  - name: not-method-of-applicationcomponent
+    where:
+      label: Method
+      ownerType: application.applicationcomponent
+    as: none
+    reason: Query methods of a client component; the component models them.
+    decided:
+      at: 2026-12-01T18:44:33.637Z
+      changeset: bootstrap-homelab-dashboard
+  - name: not-interface-type
+    where:
+      label:
+        - Interface
+        - Type
+    as: none
+    reason: Helper and sub-shapes; the payload object schemas model the data that crosses boundaries.
+    decided:
+      at: 2026-12-01T18:44:33.637Z
+      changeset: bootstrap-homelab-dashboard
+  - name: not-route
+    where:
+      label: Route
+    as: none
+    reason: Server routes are modelled by hand as api.operation elements (sourceSymbol registerRoutes); the rest are test URLs and client paths.
+    decided:
+      at: 2026-12-01T18:44:50.691Z
+      changeset: bootstrap-homelab-dashboard
+  - name: not-process
+    where:
+      label: Process
+    as: none
+    reason: Shell processes run by scripts, not part of the deployed system.
+    decided:
+      at: 2026-12-01T18:44:50.691Z
+      changeset: bootstrap-homelab-dashboard

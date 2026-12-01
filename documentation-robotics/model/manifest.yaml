@@ -1,0 +1,123 @@
+version: 0.1.0
+schema: documentation-robotics-v1
+cli_version: 0.9.0
+spec_version: 0.16.0
+created: 2026-12-01T18:41:36.394Z
+updated: 2026-12-01T18:48:49.067Z
+project:
+  name: homelab-dashboard
+  description: "The homelab's monitoring dashboard: a React SPA on Heimdall and a Fastify server that reads Elasticsearch (Metricbeat, ElastiFlow), homelab-data-mcp (UDM, Docker, logs) and the Ansible edge manifest."
+  version: 0.1.0
+documentation: .dr/README.md
+layers:
+  motivation:
+    order: 1
+    name: Motivation
+    path: documentation-robotics/model/01_motivation/
+    enabled: true
+    elements:
+      goal: 1
+      requirement: 1
+  business:
+    order: 2
+    name: Business
+    path: documentation-robotics/model/02_business/
+    enabled: true
+    elements: {}
+  product:
+    order: 3
+    name: Product
+    path: documentation-robotics/model/03_product/
+    enabled: true
+    elements:
+      persona: 1
+      feature: 9
+  security:
+    order: 4
+    name: Security
+    path: documentation-robotics/model/04_security/
+    enabled: true
+    elements: {}
+  application:
+    order: 5
+    name: Application
+    path: documentation-robotics/model/05_application/
+    enabled: true
+    elements:
+      applicationcomponent: 6
+      applicationfunction: 18
+      applicationservice: 7
+  technology:
+    order: 6
+    name: Technology
+    path: documentation-robotics/model/06_technology/
+    enabled: true
+    elements:
+      node: 1
+      artifact: 2
+      systemsoftware: 3
+      device: 1
+  api:
+    order: 7
+    name: Api
+    path: documentation-robotics/model/07_api/
+    enabled: true
+    elements:
+      operation: 8
+  data-model:
+    order: 8
+    name: Data model
+    path: documentation-robotics/model/08_data-model/
+    enabled: true
+    elements:
+      objectschema: 14
+  data-store:
+    order: 9
+    name: Data store
+    path: documentation-robotics/model/09_data-store/
+    enabled: true
+    elements:
+      database: 1
+      collection: 2
+  ux:
+    order: 10
+    name: Ux
+    path: documentation-robotics/model/10_ux/
+    enabled: true
+    elements:
+      uxapplication: 1
+      view: 9
+      subview: 7
+      librarysubview: 3
+      uxlibrary: 1
+      uxspec: 1
+  navigation:
+    order: 11
+    name: Navigation
+    path: documentation-robotics/model/11_navigation/
+    enabled: true
+    elements:
+      navigationgraph: 1
+      route: 9
+  apm:
+    order: 12
+    name: Apm
+    path: documentation-robotics/model/12_apm/
+    enabled: true
+    elements: {}
+  testing:
+    order: 13
+    name: Testing
+    path: documentation-robotics/model/13_testing/
+    enabled: true
+    elements:
+      testcasesketch: 185
+changeset_history:
+  - name: bootstrap-homelab-dashboard
+    committed_at: 2026-12-01T18:48:49.003Z
+    action: committed
+reconciled:
+  changeset: bootstrap-homelab-dashboard
+  changeset_id: changeset-1796150523731-eqwkvdpd0
+  landed_at: 2026-12-01T18:48:49.003Z
+  code_commit: c096724a447e2ca628bd680a502828a0fe99012a

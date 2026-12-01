@@ -1,0 +1,51 @@
+ux.librarysubview.command-palette:
+  id: e15c3b14-b02e-4acb-9f9e-9ca764271da3
+  path: ux.librarysubview.command-palette
+  spec_node_id: ux.librarysubview
+  type: librarysubview
+  layer_id: ux
+  name: CommandPalette
+  description: Cmd-K palette for jumping between views.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/shell/CommandPalette.tsx
+        symbol: CommandPalette
+  metadata:
+    created_at: 2026-12-01T18:44:15.864Z
+    updated_at: 2026-12-01T18:44:15.864Z
+    version: 1
+ux.librarysubview.error-view:
+  id: e508a5f3-4eac-4f51-831d-66f7796b88e9
+  path: ux.librarysubview.error-view
+  spec_node_id: ux.librarysubview
+  type: librarysubview
+  layer_id: ux
+  name: ErrorView
+  description: Full-view error and degraded message.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/shared/ErrorView.tsx
+        symbol: ErrorView
+  metadata:
+    created_at: 2026-12-01T18:44:15.865Z
+    updated_at: 2026-12-01T18:44:15.865Z
+    version: 1
+ux.librarysubview.error-boundary:
+  id: 9709dd71-b1ca-467c-bc30-694c4af1e2e8
+  path: ux.librarysubview.error-boundary
+  spec_node_id: ux.librarysubview
+  type: librarysubview
+  layer_id: ux
+  name: ErrorBoundary
+  description: Catches render errors and shows ErrorView.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/shared/ErrorBoundary.tsx
+        symbol: ErrorBoundary
+  metadata:
+    created_at: 2026-12-01T18:44:15.866Z
+    updated_at: 2026-12-01T18:44:15.866Z
+    version: 1

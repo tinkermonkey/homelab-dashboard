@@ -1,0 +1,306 @@
+application.applicationfunction.transform-metrics:
+  id: 531a4d35-c7ce-4bf0-95c2-12348bc54d85
+  path: application.applicationfunction.transform-metrics
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: transformMetrics
+  description: "Builds the cluster payload: host metrics and offline state from Metricbeat, gateway and WAN from the UDM, apps and container counts from Docker."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/metrics-transformer.ts
+        symbol: transformMetrics
+  metadata:
+    created_at: 2026-12-01T18:43:24.060Z
+    updated_at: 2026-12-01T18:43:24.060Z
+    version: 1
+application.applicationfunction.build-topology:
+  id: d6384996-1883-48ae-ba51-595954587edc
+  path: application.applicationfunction.build-topology
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: buildTopology
+  description: Builds the topology model's nodes and edges on seven layers from the edge manifest and live data.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/topology.ts
+        symbol: buildTopology
+  metadata:
+    created_at: 2026-12-01T18:43:24.060Z
+    updated_at: 2026-12-01T18:43:24.060Z
+    version: 1
+application.applicationfunction.transform-docker-data:
+  id: 5a13ecae-f369-4bea-949b-dce5ecb465c5
+  path: application.applicationfunction.transform-docker-data
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: transformDockerData
+  description: Reads the Docker inventory through list_containers.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/mcp-transformer.ts
+        symbol: transformDockerData
+  metadata:
+    created_at: 2026-12-01T18:43:24.060Z
+    updated_at: 2026-12-01T18:43:24.060Z
+    version: 1
+application.applicationfunction.transform-network-data:
+  id: 5746cba8-8990-434c-9a94-f6fa34a5b9ce
+  path: application.applicationfunction.transform-network-data
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: transformNetworkData
+  description: "Builds the network payload: UDM subsystems, clients, IPS and network events."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/network-transformer.ts
+        symbol: transformNetworkData
+  metadata:
+    created_at: 2026-12-01T18:43:24.060Z
+    updated_at: 2026-12-01T18:43:24.060Z
+    version: 1
+application.applicationfunction.transform-log-records:
+  id: 07aebef0-8d7e-4d30-89f2-ad34ede3699a
+  path: application.applicationfunction.transform-log-records
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: transformLogRecords
+  description: Maps apm_query_logs records onto log entries.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/logs-transformer.ts
+        symbol: transformLogRecords
+  metadata:
+    created_at: 2026-12-01T18:43:24.060Z
+    updated_at: 2026-12-01T18:43:24.060Z
+    version: 1
+application.applicationfunction.record-wan-sample:
+  id: ac78caf8-80f3-439f-bb0e-d287c7c95bce
+  path: application.applicationfunction.record-wan-sample
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: recordWanSample
+  description: Samples UDM WAN throughput every 10 s and keeps 30 minutes in memory, since the UDM keeps no history.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/wan.ts
+        symbol: recordWanSample
+  metadata:
+    created_at: 2026-12-01T18:43:24.060Z
+    updated_at: 2026-12-01T18:43:24.060Z
+    version: 1
+application.applicationfunction.get-cached-data:
+  id: dd9d44ec-aeba-4d07-9520-397e107200eb
+  path: application.applicationfunction.get-cached-data
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: getCachedData
+  description: Per-key TTL cache in front of every route.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/cache.ts
+        symbol: getCachedData
+  metadata:
+    created_at: 2026-12-01T18:43:24.060Z
+    updated_at: 2026-12-01T18:43:24.060Z
+    version: 1
+application.applicationfunction.load-manifest:
+  id: 48db9589-0f49-4317-9585-50d9c9591acf
+  path: application.applicationfunction.load-manifest
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: loadManifest
+  description: Reads the edge manifest at TOPOLOGY_MANIFEST on each topology rebuild.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.ts
+        symbol: loadManifest
+  metadata:
+    created_at: 2026-12-01T18:43:24.060Z
+    updated_at: 2026-12-01T18:43:24.060Z
+    version: 1
+application.applicationfunction.use-cluster:
+  id: de3d5b49-a507-4dd2-a844-03981fb37c73
+  path: application.applicationfunction.use-cluster
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: useCluster
+  description: React Query hook polling the Cluster service.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.ts
+        symbol: useCluster
+  metadata:
+    created_at: 2026-12-01T18:44:15.863Z
+    updated_at: 2026-12-01T18:44:15.863Z
+    version: 1
+application.applicationfunction.use-status:
+  id: c1333892-ccd1-41a4-a283-dfbbd17aefa8
+  path: application.applicationfunction.use-status
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: useStatus
+  description: React Query hook polling the Status service.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.ts
+        symbol: useStatus
+  metadata:
+    created_at: 2026-12-01T18:44:15.863Z
+    updated_at: 2026-12-01T18:44:15.863Z
+    version: 1
+application.applicationfunction.use-docker:
+  id: 425ddba3-c898-4e94-8e12-5ab156400207
+  path: application.applicationfunction.use-docker
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: useDocker
+  description: React Query hook polling the Docker inventory service.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.ts
+        symbol: useDocker
+  metadata:
+    created_at: 2026-12-01T18:44:15.863Z
+    updated_at: 2026-12-01T18:44:15.863Z
+    version: 1
+application.applicationfunction.use-topology:
+  id: 7924f716-ae64-4e50-a428-74ce1bb3899c
+  path: application.applicationfunction.use-topology
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: useTopology
+  description: React Query hook polling the Topology service.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.ts
+        symbol: useTopology
+  metadata:
+    created_at: 2026-12-01T18:44:15.863Z
+    updated_at: 2026-12-01T18:44:15.863Z
+    version: 1
+application.applicationfunction.use-network:
+  id: b1f15caf-cae4-4de0-bc29-35e01860e8bd
+  path: application.applicationfunction.use-network
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: useNetwork
+  description: React Query hook polling the Network service.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.ts
+        symbol: useNetwork
+  metadata:
+    created_at: 2026-12-01T18:44:15.863Z
+    updated_at: 2026-12-01T18:44:15.863Z
+    version: 1
+application.applicationfunction.use-logs:
+  id: 93ca792a-4e1a-48b9-94d9-9eaf17915681
+  path: application.applicationfunction.use-logs
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: useLogs
+  description: React Query hook polling the Logs service.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.ts
+        symbol: useLogs
+  metadata:
+    created_at: 2026-12-01T18:44:15.863Z
+    updated_at: 2026-12-01T18:44:15.863Z
+    version: 1
+application.applicationfunction.use-storage:
+  id: b4b0e23a-5530-4e29-8604-b740bcb02f75
+  path: application.applicationfunction.use-storage
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: useStorage
+  description: React Query hook polling the Storage service.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.ts
+        symbol: useStorage
+  metadata:
+    created_at: 2026-12-01T18:44:15.863Z
+    updated_at: 2026-12-01T18:44:15.863Z
+    version: 1
+application.applicationfunction.fetch-json:
+  id: 45a7489b-b118-412a-811f-471ab00f1a61
+  path: application.applicationfunction.fetch-json
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: fetchJSON
+  description: Fetches an /api endpoint and reads its degraded list and source.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.ts
+        symbol: fetchJSON
+  metadata:
+    created_at: 2026-12-01T18:44:15.863Z
+    updated_at: 2026-12-01T18:44:15.863Z
+    version: 1
+application.applicationfunction.to-graph:
+  id: bf64d63b-c4f1-427d-9948-8a175319aeca
+  path: application.applicationfunction.to-graph
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: toGraph
+  description: "Maps the topology model onto Heimdall GraphCanvas nodes and edges: layer attribute, health, edge width from throughput."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/topology/topologyGraph.ts
+        symbol: toGraph
+  metadata:
+    created_at: 2026-12-01T18:44:15.863Z
+    updated_at: 2026-12-01T18:44:15.863Z
+    version: 1
+application.applicationfunction.relationships-of:
+  id: 942f81f7-70f2-48bf-b60a-b342bfa5d064
+  path: application.applicationfunction.relationships-of
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: relationshipsOf
+  description: Lists a topology node's connections in both directions for the inspector.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/topology/topologyGraph.ts
+        symbol: relationshipsOf
+  metadata:
+    created_at: 2026-12-01T18:44:15.863Z
+    updated_at: 2026-12-01T18:44:15.863Z
+    version: 1

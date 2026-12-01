@@ -1,0 +1,98 @@
+application.applicationservice.cluster-service:
+  id: c784357f-801d-42d0-8c5e-1793556c9eb6
+  path: application.applicationservice.cluster-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Cluster service
+  description: Hosts, gateway, WAN, apps and cluster summary.
+  attributes:
+    serviceType: synchronous
+  metadata:
+    created_at: 2026-12-01T18:43:24.060Z
+    updated_at: 2026-12-01T18:43:24.060Z
+    version: 1
+application.applicationservice.status-service:
+  id: 59540175-fd8e-4f65-b079-fd7426c6004b
+  path: application.applicationservice.status-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Status service
+  description: "Statusbar numbers: WAN rates from the UDM (recording WAN samples), ping and cluster CPU. Read by the app shell's statusbar."
+  attributes:
+    serviceType: synchronous
+  metadata:
+    created_at: 2026-12-01T18:43:24.060Z
+    updated_at: 2026-12-01T18:43:24.060Z
+    version: 1
+application.applicationservice.docker-inventory-service:
+  id: 6a9939dc-e25f-42ce-bc7a-9e14d0e8bded
+  path: application.applicationservice.docker-inventory-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Docker inventory service
+  description: Containers, networks and volumes per host.
+  attributes:
+    serviceType: synchronous
+  metadata:
+    created_at: 2026-12-01T18:43:24.060Z
+    updated_at: 2026-12-01T18:43:24.060Z
+    version: 1
+application.applicationservice.topology-service:
+  id: eaff4e0f-77e1-4a7c-b6e1-5d4f5a9f5fb7
+  path: application.applicationservice.topology-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Topology service
+  description: "The topology model: nodes, edges, health and traffic."
+  attributes:
+    serviceType: synchronous
+  metadata:
+    created_at: 2026-12-01T18:43:24.061Z
+    updated_at: 2026-12-01T18:43:24.061Z
+    version: 1
+application.applicationservice.network-service:
+  id: e4c836b8-4fac-4472-9a91-e632b2f84d0b
+  path: application.applicationservice.network-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Network service
+  description: "UDM subsystems, clients, IPS and network events. No view reads it today: useNetwork is defined but unused, and the Network view reads /api/cluster and /api/docker."
+  attributes:
+    serviceType: synchronous
+  metadata:
+    created_at: 2026-12-01T18:43:24.061Z
+    updated_at: 2026-12-01T18:43:24.061Z
+    version: 1
+application.applicationservice.logs-service:
+  id: 823b2f2d-17eb-4012-8994-eeacb6d26c76
+  path: application.applicationservice.logs-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Logs service
+  description: The last hour of OpenTelemetry logs.
+  attributes:
+    serviceType: synchronous
+  metadata:
+    created_at: 2026-12-01T18:43:24.061Z
+    updated_at: 2026-12-01T18:43:24.061Z
+    version: 1
+application.applicationservice.storage-service:
+  id: d4a200df-c84a-46b5-befe-1d4965650350
+  path: application.applicationservice.storage-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Storage service
+  description: Root filesystem capacity per host.
+  attributes:
+    serviceType: synchronous
+  metadata:
+    created_at: 2026-12-01T18:43:24.061Z
+    updated_at: 2026-12-01T18:43:24.061Z
+    version: 1

@@ -1,0 +1,15 @@
+product.persona.homelab-operator:
+  id: 1cc2c4ae-da38-4ff2-9ff3-40768ed1eef0
+  path: product.persona.homelab-operator
+  spec_node_id: product.persona
+  type: persona
+  layer_id: product
+  name: Homelab operator
+  description: The person who runs the homelab and checks its health, network and apps.
+  attributes:
+    category: primary
+    proficiency: expert
+  metadata:
+    created_at: 2026-12-01T18:43:24.059Z
+    updated_at: 2026-12-01T18:43:24.059Z
+    version: 1

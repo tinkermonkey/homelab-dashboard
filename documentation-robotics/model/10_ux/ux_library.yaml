@@ -1,0 +1,18 @@
+ux.uxlibrary.dashboard-shared-components:
+  id: 8d4d8bc5-900d-4319-ad82-3f167e3017ae
+  path: ux.uxlibrary.dashboard-shared-components
+  spec_node_id: ux.uxlibrary
+  type: uxlibrary
+  layer_id: ux
+  name: Dashboard shared components
+  description: "The client's own shared building blocks: the command palette, the error view and the error boundary."
+  attributes:
+    version: 1.0.0
+  source_reference:
+    provenance: manual
+    locations:
+      - file: client/src/components/shared
+  metadata:
+    created_at: 2026-12-01T18:45:36.696Z
+    updated_at: 2026-12-01T18:45:36.696Z
+    version: 1

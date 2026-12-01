@@ -1,0 +1,15 @@
+motivation.requirement.show-only-fields-with-a-real-source:
+  id: 128040ab-ecb6-4ca5-945a-56b9da099655
+  path: motivation.requirement.show-only-fields-with-a-real-source
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Show only fields with a real source
+  description: Every value the dashboard shows comes from a live source (Metricbeat, ElastiFlow, the UDM, Docker, the edge manifest); a field without one is removed, not shown as zero.
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-01T18:43:24.059Z
+    updated_at: 2026-12-01T18:43:24.059Z
+    version: 1
