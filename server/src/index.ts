@@ -3,21 +3,30 @@ import cors from '@fastify/cors';
 import staticPlugin from '@fastify/static';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import type { LAB_DATA, STATUS_DATA, ALERTS_DATA, LOGS_DATA } from '@homelab/shared';
-import { getLabData } from './mock-data.js';
+import type { LAB_DATA, STATUS_DATA, LOGS_DATA, DOCKER_DATA } from '@homelab/shared';
+import { emptyLabData } from './lab-data.js';
 import { config } from './config.js';
 import { getCachedData, peekCache } from './cache.js';
 import { transformMetrics } from './transformers/metrics-transformer.js';
 import { transformDockerData, transformTopologyData } from './transformers/mcp-transformer.js';
 import { transformNetworkData } from './transformers/network-transformer.js';
 import { transformLogRecords, type ApmLogRecord } from './transformers/logs-transformer.js';
-import { ntopngClient } from './clients/ntopng-client.js';
 import { mcpClient } from './clients/mcp-client.js';
 import { metricbeatClient } from './clients/metricbeat-client.js';
 import { SERVER_REGISTRY } from './cluster-config.js';
+import { recordWanSample, wanRates, type UdmWanSubsystem } from './transformers/wan.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+// The Docker inventory, shared by /api/docker and /api/cluster (container
+// counts and applications) under one cache entry.
+function loadDocker(app: FastifyInstance): Promise<DOCKER_DATA> {
+  return getCachedData('docker', 20, async () => {
+    const { data: dockerData, degraded, source } = await transformDockerData(app.log);
+    return { ...dockerData, degraded, source };
+  }, (msg) => app.log.error(msg));
+}
 
 export async function registerRoutes(app: FastifyInstance) {
   // GET /api/status (2.2s cadence, 2s cache)
@@ -27,27 +36,20 @@ export async function registerRoutes(app: FastifyInstance) {
         const degraded: string[] = [];
         let downMbps = 0;
         let upMbps = 0;
-        // No alert source is wired up (SigNoz Alertmanager was retired).
-        const alertCount = 0;
-        const alertPrimary = '';
 
-        try {
-          const stats = await ntopngClient.getWanInterfaceStats();
-          downMbps = stats.downMbps;
-          upMbps = stats.upMbps;
-        } catch (err) {
-          app.log.error(`ntopng stats unavailable: ${err instanceof Error ? err.message : String(err)}`);
-          degraded.push('ntopng');
-        }
-
-        // Ping latency from UDM Pro WAN monitoring (uptime_stats.WAN.latency_average)
+        // WAN throughput and ping from the UDM Pro, which sees all internet traffic
         let ping = 0;
         try {
-          const raw = await mcpClient.callTool('udm_get_network_health') as {
-            result?: Array<{ subsystem: string; uptime_stats?: { WAN?: { latency_average?: number } } }>;
-          };
-          const wan = (raw?.result ?? []).find(s => s.subsystem === 'wan');
+          const raw = await mcpClient.callTool('udm_get_network_health') as { result?: UdmWanSubsystem[] };
+          const subsystems = raw?.result ?? [];
+          const wan = subsystems.find(s => s.subsystem === 'wan');
           ping = wan?.uptime_stats?.WAN?.latency_average ?? 0;
+          const rates = wanRates(subsystems);
+          if (rates) {
+            recordWanSample(rates);
+            downMbps = rates.downMbps;
+            upMbps = rates.upMbps;
+          }
         } catch (err) {
           app.log.error(`udm network health unavailable: ${err instanceof Error ? err.message : String(err)}`);
           degraded.push('udm');
@@ -65,8 +67,6 @@ export async function registerRoutes(app: FastifyInstance) {
           ping,
           downMbps,
           upMbps,
-          alertCount,
-          alertPrimary,
           degraded,
           source: 'real',
         } satisfies STATUS_DATA;
@@ -83,8 +83,11 @@ export async function registerRoutes(app: FastifyInstance) {
   app.get('/api/cluster', async (request, reply) => {
     try {
       const data = await getCachedData('cluster', 10, async () => {
-        const baseData = getLabData();
-        const { data: transformedData, degraded } = await transformMetrics(baseData, app.log);
+        // An unavailable inventory comes back as an empty list; treat it as missing
+        // so the cluster is marked degraded rather than showing zero containers.
+        const inventory = await loadDocker(app).catch(() => null);
+        const docker = inventory?.source === 'real' ? inventory : null;
+        const { data: transformedData, degraded } = await transformMetrics(emptyLabData(), app.log, docker);
 
         return {
           ...transformedData,
@@ -107,14 +110,7 @@ export async function registerRoutes(app: FastifyInstance) {
   // GET /api/docker (30s cadence, 20s cache)
   app.get('/api/docker', async (request, reply) => {
     try {
-      const data = await getCachedData('docker', 20, async () => {
-        const { data: dockerData, degraded, source } = await transformDockerData(app.log);
-        return {
-          ...dockerData,
-          degraded,
-          source,
-        };
-      }, (msg) => app.log.error(msg));
+      const data = await loadDocker(app);
 
       if (data.degraded && data.degraded.length > 0) {
         reply.status(206);
@@ -150,12 +146,6 @@ export async function registerRoutes(app: FastifyInstance) {
       app.log.error(`Failed to fetch topology data: ${message}`);
       reply.status(500).send({ error: 'Failed to fetch topology data' });
     }
-  });
-
-  // GET /api/alerts — no alert source is wired up since SigNoz Alertmanager
-  // was retired, so this always reports an empty list with source 'none'.
-  app.get('/api/alerts', async (request, reply) => {
-    reply.send({ alerts: [], source: 'none' } satisfies ALERTS_DATA);
   });
 
   // GET /api/network (30s cadence, 20s cache) — UDM subsystem health, clients, IPS events
@@ -271,9 +261,6 @@ if (isProduction) {
 }
 
 function validateCredentials(logger: FastifyInstance['log']) {
-  if (!config.ntopngToken) {
-    logger.warn('NTOPNG_TOKEN environment variable is not set. ntopng requests may fail.');
-  }
   if (!config.homelabDataMcpToken) {
     logger.warn('HOMELAB_DATA_MCP_TOKEN environment variable is not set. homelab-data MCP requests will be rejected.');
   }

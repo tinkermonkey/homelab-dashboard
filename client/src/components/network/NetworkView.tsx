@@ -1,10 +1,11 @@
 import React, { useMemo } from 'react';
 import {
-  PageHeader, StatGrid, StatTile, Panel, LineChart, KVGrid, Table, Chip, Button, AlertStrip,
+  PageHeader, StatGrid, StatTile, Panel, LineChart, KVGrid, Table, Chip, AlertStrip,
 } from '@tinkermonkey/heimdall-ui';
 import type { Column } from '@tinkermonkey/heimdall-ui';
 import { useCluster, useDocker } from '../../hooks/useAPI';
-import { Icon } from '@tinkermonkey/heimdall-ui';
+import { timeAgo } from '../../utils/time';
+import { parsePortMapping } from '../../utils/ports';
 import { ErrorView } from '../shared/ErrorView';
 import { asEyebrow } from '../../utils/pageHeader';
 
@@ -50,26 +51,9 @@ export const NetworkView: React.FC = () => {
     docker.hosts.forEach(h =>
       h.containers.forEach(c =>
         (c.ports ?? []).forEach(p => {
-          let pub: string;
-          let target: string;
-          let proto: string;
-
-          const arrow = p.match(/^(\d+)->(\d+)\/(\w+)$/);
-          if (arrow) {
-            [, pub, target, proto] = arrow;
-          } else {
-            const [portPart, protoPart = 'tcp'] = p.split('/');
-            proto = protoPart;
-            const segments = portPart.split(':');
-            if (segments.length >= 3) {
-              pub = segments[segments.length - 2];
-              target = segments[segments.length - 1];
-            } else if (segments.length === 2) {
-              [pub, target] = segments;
-            } else {
-              return;
-            }
-          }
+          const mapping = parsePortMapping(p);
+          if (!mapping) return;
+          const { pub, target, proto } = mapping;
 
           rows.push({
             _key: `${c.id}-${p}`,
@@ -119,26 +103,22 @@ export const NetworkView: React.FC = () => {
     { key: 'ASN', value: gw.asn || '—' },
     { key: 'Public IP', value: gw.publicIp || '—' },
     { key: 'Ping', value: gw.pingMs != null ? `${gw.pingMs} ms` : '—' },
+    { key: 'UDM remote VPN', value: `${gw.vpnPeersActive} active · ${gw.vpnPeers} users` },
   ];
+  const statusTone = gw.status === 'online' ? 'emerald' : gw.status === 'degraded' ? 'amber' : 'rose';
 
   return (
     <>
       <PageHeader
         eyebrow={asEyebrow(
           <span className="eyebrow-row">
-            <Chip variant="emerald">network · online</Chip>
-            <span className="mono-meta">{gw.hostname} · uptime {gw.statusFor}</span>
+            <Chip variant={statusTone}>network · {gw.status}</Chip>
+            <span className="mono-meta">{gw.hostname} · uptime {gw.statusFor || '—'}</span>
           </span>
         )}
         idChip={`/cluster/${clusterSlug}/network`}
         title="Network"
-        subtitle="WAN link, VPN and the services published across the cluster."
-        actions={
-          <Button variant="primary" size="sm">
-            <Icon name="arrowRight" size={13} />
-            Run speedtest
-          </Button>
-        }
+        subtitle="The WAN link as the UDM Pro sees it, and the services published across the cluster."
       />
 
       {degraded && degraded.length > 0 && (
@@ -167,17 +147,17 @@ export const NetworkView: React.FC = () => {
         />
         <StatTile
           color="emerald"
-          label="VPN peers"
-          value={`${gw.vpnPeersActive}/${gw.vpnPeers}`}
-          meta="wireguard"
-          metaIcon="lock"
+          label="Last speedtest"
+          value={gw.speedtestDownMbps != null ? `${gw.speedtestDownMbps} Mbps` : '—'}
+          meta={gw.speedtestDownMbps != null ? `↑ ${gw.speedtestUpMbps ?? '—'} Mbps · ${timeAgo(gw.speedtestAt)}` : 'no speedtest on the UDM'}
+          metaIcon="clock"
         />
       </StatGrid>
 
       <Panel
         className="panel-flush"
-        title="WAN throughput · 24h"
-        subtitle="ingress / egress, Mbps"
+        title="WAN throughput"
+        subtitle="download / upload, Mbps, sampled from the UDM every 10 s (up to 30 min)"
       >
         <div style={{ padding: 14 }}>
           <LineChart
@@ -193,16 +173,6 @@ export const NetworkView: React.FC = () => {
 
       <Panel title="WAN link" subtitle={gw.asn || '—'}>
         <KVGrid rows={wanKv} />
-      </Panel>
-
-      <Panel
-        className="panel-flush"
-        title="WireGuard peers"
-        subtitle={`${gw.vpnPeersActive} active · ${gw.vpnPeers} configured`}
-      >
-        <div className="empty-state" style={{ padding: 24, textAlign: 'center', color: 'rgb(var(--canvas-fg-3))' }}>
-          Per-peer detail is not available from the current data source.
-        </div>
       </Panel>
 
       <Panel

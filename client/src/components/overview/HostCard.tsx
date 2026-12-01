@@ -2,13 +2,15 @@ import React from 'react';
 import type { Server } from '@homelab/shared';
 import { Panel, MetricRow, Avatar } from '@tinkermonkey/heimdall-ui';
 import { ROLE_COLOR, cpuTone, memTone, diskTone } from '../../utils/hostUtils';
+import { timeAgo } from '../../utils/time';
 
 interface HostCardProps {
   server: Server;
 }
 
 export const HostCard: React.FC<HostCardProps> = ({ server }) => {
-  const statusTone = server.status === 'warn' ? 'amber' : server.status === 'err' ? 'rose' : 'emerald';
+  const offline = server.status === 'offline';
+  const statusTone = server.status === 'warn' ? 'amber' : server.status === 'err' || offline ? 'rose' : 'emerald';
 
   return (
     <Panel className="panel-flush">
@@ -22,11 +24,16 @@ export const HostCard: React.FC<HostCardProps> = ({ server }) => {
           <span className="srv-head__sub">{server.hostname} · {server.ip}</span>
         </div>
         <div className="srv-head__right">
-          <span className="k">uptime</span>
-          <span className="v">{server.uptime}</span>
+          <span className="k">{offline ? 'last seen' : 'uptime'}</span>
+          <span className="v">{offline ? timeAgo(server.lastSeen) : server.uptime || '—'}</span>
         </div>
       </div>
 
+      {offline ? (
+        <div className="srv-body srv-body--offline">
+          No metrics from this host since {server.lastSeen ? new Date(server.lastSeen).toLocaleString() : 'it was added'}.
+        </div>
+      ) : (
       <div className="srv-body">
         <MetricRow
           label="CPU"
@@ -60,30 +67,17 @@ export const HostCard: React.FC<HostCardProps> = ({ server }) => {
           color={ROLE_COLOR[server.role]}
           sparklineData={server.net.hist}
         />
-        {server.gpu && (
-          <MetricRow
-            label="GPU"
-            value={server.gpu.v}
-            unit={`% · ${server.gpu.vram}`}
-            percent={server.gpu.v}
-            color={server.gpu.v >= 90 ? 'rose' : 'amber'}
-            sparklineData={server.gpu.hist}
-          />
-        )}
       </div>
+      )}
 
       <div className="srv-foot">
         <div>
-          <span className="k">model</span>
-          <span className="v">{server.model.split(' · ')[0]}</span>
-        </div>
-        <div>
-          <span className="k">temp</span>
-          <span className={`v${parseInt(server.temp) >= 72 ? ' warn' : ''}`}>{server.temp}</span>
+          <span className="k">os</span>
+          <span className="v">{server.os || '—'}</span>
         </div>
         <div>
           <span className="k">load</span>
-          <span className="v">{server.load}</span>
+          <span className="v">{server.load || '—'}</span>
         </div>
         <div>
           <span className="k">containers</span>

@@ -1,45 +1,18 @@
-import type { LAB_DATA } from '@homelab/shared';
+import type { App, Container, DOCKER_DATA, LAB_DATA, Server } from '@homelab/shared';
 import type { FastifyBaseLogger } from 'fastify';
-import { ntopngClient } from '../clients/ntopng-client.js';
 import { elastiflowClient } from '../clients/elastiflow-client.js';
-import { metricbeatClient } from '../clients/metricbeat-client.js';
+import { metricbeatClient, type HostSnapshot, type InterfaceRate } from '../clients/metricbeat-client.js';
 import { mcpClient } from '../clients/mcp-client.js';
 import { SERVER_REGISTRY } from '../cluster-config.js';
+import { recordWanSample, wanHistory, wanRates, type UdmWanSubsystem } from './wan.js';
 
 const HOSTS_WITH_METRICS = SERVER_REGISTRY.filter(s => s.metricsHostname !== null);
 
-function formatLastSync(): string {
-  return 'just now';
-}
+// A host whose newest Metricbeat sample is older than this is shown offline.
+export const OFFLINE_AFTER_MS = 5 * 60 * 1000;
 
-interface UdmSubsystem {
-  subsystem: string;
-  status?: string;
-  // WAN fields
-  wan_ip?: string;
-  isp_name?: string;
-  asn?: number;
-  gw_name?: string;
-  uptime_stats?: { WAN?: { latency_average?: number } };
-  // WLAN/LAN fields
-  num_user?: number;
-  num_disconnected?: number;
-  num_ap?: number;
-  num_sw?: number;
-  // VPN fields
-  remote_user_num_active?: number;
-  remote_user_num_inactive?: number;
-  // WWW fields
-  latency?: number;
-  // gw_system-stats fields (uptime in seconds as string)
-  uptime?: string;
-  cpu?: string;
-  mem?: string;
-}
-
-interface UdmHealthResult {
-  result?: UdmSubsystem[];
-}
+// Physical NICs: the host's NET figure sums these (not docker bridges or tunnels).
+export const PHYSICAL_INTERFACE = /^(en\d+|enp\w+|eno\d+|eth\d+|wlan\d+|wlp\w+)$/;
 
 interface UdmClient {
   hostname?: string;
@@ -48,244 +21,243 @@ interface UdmClient {
   uptime_s?: number;
 }
 
-interface UdmClientsResult {
-  result?: UdmClient[];
-}
-
 function secondsToUptimeString(seconds: number): string {
   const days = Math.floor(seconds / 86400);
   const hours = Math.floor((seconds % 86400) / 3600);
   return `${days}d ${hours}h`;
 }
 
+// GB with one decimal below 100 GB and none above, so "250/456" fits a card
+function gb(bytes: number): string {
+  const v = bytes / 1024 ** 3;
+  return v >= 100 ? v.toFixed(0) : v.toFixed(1);
+}
+
+// The newest bucket that has data. A half-hour bucket that has just started
+// may be empty, which used to show every host at 0%.
+export function latest(hist: Array<number | null>): number {
+  for (let i = hist.length - 1; i >= 0; i--) {
+    const v = hist[i];
+    if (v != null) return v;
+  }
+  return 0;
+}
+
+// Sparklines draw a gap as 0, so carry the last value across empty buckets
+// (and drop the empty ones before the first sample).
+export function fillGaps(hist: Array<number | null>): number[] {
+  const out: number[] = [];
+  let prev: number | null = null;
+  for (const v of hist) {
+    if (v != null) prev = v;
+    if (prev != null) out.push(prev);
+  }
+  return out;
+}
+
+export function containerState(c: Container): App['state'] {
+  if (c.state === 'updating' || c.health === 'pulling') return 'updating';
+  if (c.state === 'exited') return c.health === 'failed' ? 'failed' : 'stopped';
+  if (c.health === 'unhealthy' || c.health === 'failed') return 'failed';
+  if (c.health === 'degraded') return 'degraded';
+  return 'running';
+}
+
+// Every container in the Docker inventory is an application.
+export function appsFromDocker(docker: DOCKER_DATA | null): App[] {
+  return (docker?.hosts ?? []).flatMap(h =>
+    h.containers.map(c => ({
+      id: c.name,
+      host: h.id,
+      image: c.image,
+      version: c.tag,
+      state: containerState(c),
+      meta: c.uptime,
+    })),
+  );
+}
+
+interface HostMetrics {
+  serverId: string;
+  cpu: Array<number | null>;
+  mem: Array<number | null>;
+  disk: Array<number | null>;
+  load: string | null;
+  snapshot: HostSnapshot | null;
+  diskCap: Awaited<ReturnType<typeof metricbeatClient.getFilesystemCapacity>>;
+  ifaces: InterfaceRate[];
+}
+
 export async function transformMetrics(
   labData: LAB_DATA,
-  logger: FastifyBaseLogger
+  logger: FastifyBaseLogger,
+  docker: DOCKER_DATA | null = null,
+  now = Date.now(),
 ): Promise<{ data: LAB_DATA; degraded: string[] }> {
   const degraded: string[] = [];
-  const result = { ...labData };
+  const result: LAB_DATA = { ...labData, servers: labData.servers.map(s => ({ ...s })) };
 
-  // Fetch server metrics from Metricbeat (Elasticsearch)
-  try {
-    const promises = HOSTS_WITH_METRICS.map(async (spec) => {
-      try {
-        const [cpu, mem, disk, load] = await Promise.all([
-          metricbeatClient.getCpuHistory(spec.metricsHostname!),
-          metricbeatClient.getMemoryHistory(spec.metricsHostname!),
-          metricbeatClient.getDiskHistory(spec.metricsHostname!),
-          metricbeatClient.getLoadAverage(spec.metricsHostname!),
-        ]);
-        return { serverId: spec.id, cpu, mem, disk, load };
-      } catch (error) {
-        logger.error({ err: error }, `Failed to fetch metrics for ${spec.id} (${spec.metricsHostname})`);
-        throw error;
-      }
-    });
+  // Host metrics from Metricbeat (Elasticsearch)
+  const settled = await Promise.allSettled(
+    HOSTS_WITH_METRICS.map(async (spec): Promise<HostMetrics> => {
+      const h = spec.metricsHostname!;
+      const [cpu, mem, disk, load, snapshot, diskCap, ifaces] = await Promise.all([
+        metricbeatClient.getCpuHistory(h),
+        metricbeatClient.getMemoryHistory(h),
+        metricbeatClient.getDiskHistory(h),
+        metricbeatClient.getLoadAverage(h).catch(() => null),
+        metricbeatClient.getHostSnapshot(h),
+        metricbeatClient.getFilesystemCapacity(h),
+        metricbeatClient.getInterfaceRates(h),
+      ]);
+      return { serverId: spec.id, cpu, mem, disk, load, snapshot, diskCap, ifaces };
+    }),
+  );
 
-    const results = await Promise.allSettled(promises);
-    let hasFailure = false;
+  let metricbeatFailed = false;
+  for (const s of settled) {
+    if (s.status === 'rejected') {
+      metricbeatFailed = true;
+      logger.error({ err: s.reason }, 'Failed to fetch host metrics');
+      continue;
+    }
+    const m = s.value;
+    const server = result.servers.find(x => x.id === m.serverId);
+    if (!server) continue;
 
-    results.forEach((settled) => {
-      if (settled.status === 'fulfilled' && settled.value) {
-        const { serverId, cpu, mem, disk, load } = settled.value;
-        const server = result.servers.find((s) => s.id === serverId);
-        if (server) {
-          if (cpu.length > 0) server.cpu = { ...server.cpu, hist: cpu };
-          if (mem.length > 0) server.mem = { ...server.mem, hist: mem };
-          if (disk.length > 0) server.disk = { ...server.disk, hist: disk };
-          server.load = load;
-        }
-      } else if (settled.status === 'rejected') {
-        hasFailure = true;
-      }
-    });
+    const seenAt = m.snapshot ? Date.parse(m.snapshot.timestamp) : NaN;
+    const online = Number.isFinite(seenAt) && now - seenAt < OFFLINE_AFTER_MS;
+    server.lastSeen = m.snapshot?.timestamp ?? null;
+    server.os = m.snapshot?.os ?? '';
+    if (m.snapshot?.lanIp) server.ip = m.snapshot.lanIp;
+    if (!online) {
+      // Old samples would read as current; show the host as offline instead.
+      server.status = 'offline';
+      continue;
+    }
 
-    if (hasFailure) degraded.push('metricbeat');
-  } catch (error) {
-    logger.error({ err: error }, 'Error fetching server metrics');
-    degraded.push('metricbeat');
-  }
-
-  // Fetch gateway throughput from ntopng
-  let gatewayStats: { downMbps: number; upMbps: number; downHist: number[]; upHist: number[]; egressTodayGB: number } | null = null;
-  try {
-    gatewayStats = await ntopngClient.getWanInterfaceStats();
-    result.gateway = {
-      ...result.gateway,
-      downMbps: gatewayStats.downMbps,
-      upMbps: gatewayStats.upMbps,
-      downHist: gatewayStats.downHist,
-      upHist: gatewayStats.upHist,
-      egressTodayGB: gatewayStats.egressTodayGB,
+    server.cpu = { v: latest(m.cpu), hist: fillGaps(m.cpu) };
+    server.mem = {
+      ...server.mem,
+      v: latest(m.mem),
+      hist: fillGaps(m.mem),
+      used: m.snapshot?.memUsedBytes != null ? gb(m.snapshot.memUsedBytes) : '',
+      total: m.snapshot?.memTotalBytes != null ? gb(m.snapshot.memTotalBytes) : '',
     };
-  } catch (error) {
-    logger.error({ err: error }, 'Error fetching ntopng gateway stats');
-    degraded.push('ntopng');
+    server.disk = {
+      ...server.disk,
+      v: m.diskCap?.usedPct ?? latest(m.disk),
+      hist: fillGaps(m.disk),
+      used: m.diskCap ? gb(m.diskCap.usedBytes) : '',
+      total: m.diskCap ? gb(m.diskCap.totalBytes) : '',
+    };
+    const nics = m.ifaces.filter(i => PHYSICAL_INTERFACE.test(i.name));
+    const down = nics.reduce((sum, i) => sum + i.inMbps, 0);
+    const up = nics.reduce((sum, i) => sum + i.outMbps, 0);
+    server.net = { ...server.net, v: Math.round((down + up) * 100) / 100, down: down.toFixed(1), up: up.toFixed(1) };
+    server.load = m.load ?? '';
+    server.status = server.mem.v >= 80 || server.cpu.v >= 90 ? 'warn' : 'ok';
   }
+  if (metricbeatFailed) degraded.push('metricbeat');
 
-  // Fetch gateway identity, ping, and server uptime from UniFi UDM
+  // Gateway identity, WAN throughput and ping, and host uptime from the UDM
   try {
     const [healthRaw, clientsRaw] = await Promise.all([
       mcpClient.callTool('udm_get_network_health'),
       mcpClient.callTool('udm_get_connected_clients'),
     ]);
 
-    const subsystems: UdmSubsystem[] = (healthRaw as UdmHealthResult)?.result ?? [];
+    const subsystems: UdmWanSubsystem[] = (healthRaw as { result?: UdmWanSubsystem[] })?.result ?? [];
     const wan = subsystems.find(s => s.subsystem === 'wan');
-    const gwStats = subsystems.find(s => s.subsystem === 'gw_system-stats');
-    const vpn = subsystems.find(s => s.subsystem === 'vpn');
-
-    if (wan) {
-      result.gateway = {
-        ...result.gateway,
-        isp: wan.isp_name ?? result.gateway.isp,
-        publicIp: wan.wan_ip ?? result.gateway.publicIp,
-        asn: wan.asn != null ? String(wan.asn) : result.gateway.asn,
-        hostname: wan.gw_name ?? result.gateway.hostname,
-        pingMs: wan.uptime_stats?.WAN?.latency_average ?? result.gateway.pingMs,
-        status: wan.status === 'ok' ? 'online' : 'degraded',
-      };
-    }
-
-    if (gwStats?.uptime) {
-      result.gateway = {
-        ...result.gateway,
-        statusFor: secondsToUptimeString(parseInt(gwStats.uptime, 10)),
-        cpuPct: Math.round(parseFloat(gwStats.cpu ?? '0') * 10) / 10,
-        memPct: Math.round(parseFloat(gwStats.mem ?? '0') * 10) / 10,
-      };
-    }
-
+    const www = subsystems.find(s => s.subsystem === 'www');
+    const vpn = subsystems.find(s => s.subsystem === 'vpn') as
+      | { remote_user_num_active?: number; remote_user_num_inactive?: number }
+      | undefined;
     const wlan = subsystems.find(s => s.subsystem === 'wlan');
     const lan = subsystems.find(s => s.subsystem === 'lan');
-    const www = subsystems.find(s => s.subsystem === 'www');
+
+    const rates = wanRates(subsystems);
+    if (rates) recordWanSample(rates, now);
+    const hist = wanHistory();
+    const gwStats = wan?.['gw_system-stats'];
 
     result.gateway = {
       ...result.gateway,
+      isp: wan?.isp_name ?? '',
+      publicIp: wan?.wan_ip ?? '',
+      asn: wan?.asn != null ? String(wan.asn) : '',
+      hostname: wan?.gw_name ?? '',
+      pingMs: wan?.uptime_stats?.WAN?.latency_average ?? 0,
+      status: !wan ? 'offline' : wan.status === 'ok' ? 'online' : 'degraded',
+      statusFor: gwStats?.uptime ? secondsToUptimeString(parseInt(gwStats.uptime, 10)) : '',
+      cpuPct: gwStats?.cpu != null ? Math.round(parseFloat(gwStats.cpu) * 10) / 10 : undefined,
+      memPct: gwStats?.mem != null ? Math.round(parseFloat(gwStats.mem) * 10) / 10 : undefined,
+      downMbps: rates?.downMbps ?? 0,
+      upMbps: rates?.upMbps ?? 0,
+      downHist: hist.down,
+      upHist: hist.up,
+      wwwLatencyMs: www?.latency,
+      speedtestDownMbps: www?.xput_down,
+      speedtestUpMbps: www?.xput_up,
+      speedtestAt: www?.speedtest_lastrun ? new Date(www.speedtest_lastrun * 1000).toISOString() : undefined,
       wlanStatus: wlan ? (wlan.status === 'ok' ? 'ok' : 'error') : undefined,
       lanStatus: lan ? (lan.status === 'ok' ? 'ok' : 'error') : undefined,
-      wwwLatencyMs: www?.latency,
+      vpnPeers: (vpn?.remote_user_num_active ?? 0) + (vpn?.remote_user_num_inactive ?? 0),
+      vpnPeersActive: vpn?.remote_user_num_active ?? 0,
     };
 
-    if (vpn) {
-      const active = vpn.remote_user_num_active ?? 0;
-      const inactive = vpn.remote_user_num_inactive ?? 0;
-      result.gateway = {
-        ...result.gateway,
-        vpnPeers: active + inactive,
-        vpnPeersActive: active,
-      };
-    }
-
-    const clients: UdmClient[] = (clientsRaw as UdmClientsResult)?.result ?? [];
-    const clusterUptimes: number[] = [];
+    const clients: UdmClient[] = (clientsRaw as { result?: UdmClient[] })?.result ?? [];
+    result.gateway.clientsTotal = clients.length;
     for (const spec of SERVER_REGISTRY) {
       const client = clients.find(c => c.hostname === spec.hostname && c.is_wired);
-      if (client?.uptime_s) {
-        const server = result.servers.find(s => s.id === spec.id);
-        if (server) {
-          server.uptime = secondsToUptimeString(client.uptime_s);
-          clusterUptimes.push(client.uptime_s);
-        }
+      const server = result.servers.find(s => s.id === spec.id);
+      if (client?.uptime_s && server && server.status !== 'offline') {
+        server.uptime = secondsToUptimeString(client.uptime_s);
       }
     }
-
-    if (clusterUptimes.length > 0) {
-      const minUptime = Math.min(...clusterUptimes);
-      result.cluster = {
-        ...result.cluster,
-        uptimeDays: Math.floor(minUptime / 86400),
-        uptimeHours: Math.floor((minUptime % 86400) / 3600),
-      };
-    }
-
-    result.gateway = { ...result.gateway, clientsTotal: clients.length };
   } catch (error) {
     logger.error({ err: error }, 'Error fetching UDM network health');
     degraded.push('udm');
   }
 
-  // Fetch per-host network throughput from ElastiFlow
-  try {
-    const flowResults = await Promise.allSettled(
-      SERVER_REGISTRY.map((spec) => elastiflowClient.getHostThroughput(spec.id))
-    );
-
-    let hasFailure = false;
-    SERVER_REGISTRY.forEach((spec, idx) => {
-      const flowResult = flowResults[idx];
-      if (flowResult.status === 'fulfilled' && flowResult.value.length > 0) {
-        const server = result.servers.find((s) => s.id === spec.id);
-        if (server) server.net = { ...server.net, hist: flowResult.value };
-      } else if (flowResult.status === 'rejected') {
-        hasFailure = true;
-      }
-    });
-
-    if (hasFailure) degraded.push('elastiflow');
-  } catch (error) {
-    logger.error({ err: error }, 'Error fetching ElastiFlow data');
-    degraded.push('elastiflow');
-  }
-
-  // No alert source is wired up (SigNoz Alertmanager was retired)
-  result.cluster = { ...result.cluster, activeAlerts: 0 };
-
-  // Per-host container counts from the Metricbeat docker module (same ES source)
-  let containerCounts: Record<string, number> = {};
-  try {
-    containerCounts = (await metricbeatClient.getContainerCountsByHost()) ?? {};
-  } catch (error) {
-    logger.error({ err: error }, 'Error fetching container counts');
-    degraded.push('docker-counts');
-  }
-
-  // Derive current values from histograms and compute status/containers
-  result.servers = result.servers.map(server => {
-    const cpuV = server.cpu.hist.length > 0 ? server.cpu.hist[server.cpu.hist.length - 1] : 0;
-    const memV = server.mem.hist.length > 0 ? server.mem.hist[server.mem.hist.length - 1] : 0;
-    const diskV = server.disk.hist.length > 0 ? server.disk.hist[server.disk.hist.length - 1] : 0;
-    const netV = server.net.hist.length > 0 ? server.net.hist[server.net.hist.length - 1] : 0;
-    const status: 'ok' | 'warn' | 'err' = memV >= 80 || cpuV >= 90 ? 'warn' : 'ok';
-
-    return {
-      ...server,
-      cpu: { ...server.cpu, v: cpuV },
-      mem: { ...server.mem, v: memV },
-      disk: { ...server.disk, v: diskV },
-      net: { ...server.net, v: netV },
-      status,
-      containers: containerCounts[server.id] ?? 0,
-    };
+  // Per-host traffic history from ElastiFlow (flows seen at the UDM)
+  const flows = await Promise.allSettled(
+    SERVER_REGISTRY.map(spec => elastiflowClient.getHostThroughput(spec.id)),
+  );
+  flows.forEach((f, idx) => {
+    const server = result.servers.find(s => s.id === SERVER_REGISTRY[idx].id);
+    if (f.status === 'fulfilled' && server && f.value.length > 0) {
+      server.net = { ...server.net, hist: f.value };
+    }
   });
+  if (flows.some(f => f.status === 'rejected')) degraded.push('elastiflow');
 
-  // Sync egressTodayGB and set lastSync
-  if (gatewayStats) {
-    result.cluster = {
-      ...result.cluster,
-      egressTodayGB: gatewayStats.egressTodayGB,
-    };
+  // Containers and applications from the Docker inventory
+  if (docker) {
+    for (const server of result.servers) {
+      const host = docker.hosts.find(h => h.id === server.id);
+      server.containers = host ? host.containers.filter(c => c.state === 'running').length : 0;
+    }
+    result.apps = appsFromDocker(docker);
+  } else {
+    degraded.push('docker');
   }
-  result.cluster = { ...result.cluster, lastSync: formatLastSync() };
+
+  // Cluster summary: hosts reporting, and the shortest uptime among them
+  const online = result.servers.filter((s: Server) => s.status !== 'offline');
+  const uptimes = online
+    .map(s => s.uptime.match(/^(\d+)d (\d+)h$/))
+    .filter((m): m is RegExpMatchArray => m !== null)
+    .map(m => parseInt(m[1], 10) * 24 + parseInt(m[2], 10));
+  const minHours = uptimes.length > 0 ? Math.min(...uptimes) : 0;
+  result.cluster = {
+    ...result.cluster,
+    hostsOnline: online.length,
+    hostsTotal: result.servers.length,
+    uptimeDays: Math.floor(minHours / 24),
+    uptimeHours: minHours % 24,
+    lastSync: new Date(now).toISOString(),
+  };
 
   return { data: result, degraded };
-}
-
-// Utility: convert 0-1 fraction to 0-100 percentage histogram (kept for tests)
-export function prometheusRatioToPercent(value: string): number {
-  const num = parseFloat(value);
-  return Math.round(num * 10000) / 100;
-}
-
-export function prometheusBytesPerSecToMbps(value: string): number {
-  const num = parseFloat(value);
-  return Math.round((num / 125000) * 1000) / 1000;
-}
-
-export function histogramFromPrometheus(values: Array<[number, string]>): number[] {
-  return values.slice(-48).map(([, value]) => prometheusRatioToPercent(value));
-}
-
-export function histogramFromPrometheusMbps(values: Array<[number, string]>): number[] {
-  return values.slice(-48).map(([, value]) => prometheusBytesPerSecToMbps(value));
 }

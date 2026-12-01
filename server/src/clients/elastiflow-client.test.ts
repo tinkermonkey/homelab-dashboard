@@ -33,10 +33,10 @@ describe('ElastiFlowClient', () => {
     });
 
     it.each([
-      ['t5610', '192.168.0.117'],
-      ['petit-cochon', '192.168.0.245'],
-      ['hp7052', '192.168.0.72'],
-    ])('matches flows by LAN IP for real registry id %s', async (id, ip) => {
+      ['t5610', ['192.168.4.74', '192.168.0.216']],
+      ['petit-cochon', ['192.168.0.245']],
+      ['hp7052', ['192.168.0.72']],
+    ])('matches flows by every address of registry id %s', async (id, ips) => {
       const fetchMock = vi.fn().mockResolvedValue({
         ok: true,
         json: async () => successAgg([]),
@@ -49,9 +49,9 @@ describe('ElastiFlowClient', () => {
       const [url, opts] = fetchMock.mock.calls[0];
       expect(url).toContain('elastiflow-flow-ecs-*');
       const body = JSON.parse(opts.body);
-      // Should query both source and destination IP for the host's real LAN IP.
-      expect(body.query.bool.should).toContainEqual({ term: { 'source.ip': ip } });
-      expect(body.query.bool.should).toContainEqual({ term: { 'destination.ip': ip } });
+      // Both directions, under the host's LAN IP and any NAT address the UDM sees.
+      expect(body.query.bool.should).toContainEqual({ terms: { 'source.ip': ips } });
+      expect(body.query.bool.should).toContainEqual({ terms: { 'destination.ip': ips } });
     });
 
     it('derives its IP map from SERVER_REGISTRY (no legacy demo ids)', async () => {

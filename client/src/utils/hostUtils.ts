@@ -3,9 +3,8 @@ import type { StatusColor } from '@tinkermonkey/heimdall-ui';
 
 export const ROLE_COLOR: Record<Server['role'], StatusColor> = {
   compute: 'cyan',
-  storage: 'emerald',
-  k8s: 'violet',
-  gpu: 'amber',
+  network: 'violet',
+  workstation: 'amber',
 };
 
 export function cpuTone(v: number): StatusColor { return v >= 85 ? 'rose' : v >= 75 ? 'amber' : 'cyan'; }

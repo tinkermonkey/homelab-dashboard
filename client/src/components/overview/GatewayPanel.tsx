@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Gateway } from '@homelab/shared';
-import { Panel, KVGrid, LineChart, Chip, Button } from '@tinkermonkey/heimdall-ui';
-import { Icon } from '@tinkermonkey/heimdall-ui';
+import { Panel, KVGrid, LineChart, Chip } from '@tinkermonkey/heimdall-ui';
+import { timeAgo } from '../../utils/time';
 
 interface GatewayPanelProps {
   gateway: Gateway;
@@ -17,6 +17,12 @@ export const GatewayPanel: React.FC<GatewayPanelProps> = ({ gateway }) => {
     { key: 'Ping', value: gateway.pingMs != null ? `${gateway.pingMs} ms` : '—' },
     { key: 'WWW latency', value: gateway.wwwLatencyMs != null ? `${gateway.wwwLatencyMs} ms` : '—' },
     { key: 'Clients', value: gateway.clientsTotal != null ? `${gateway.clientsTotal}` : '—' },
+    {
+      key: 'Last speedtest',
+      value: gateway.speedtestDownMbps != null
+        ? `↓ ${gateway.speedtestDownMbps} · ↑ ${gateway.speedtestUpMbps ?? '—'} Mbps · ${timeAgo(gateway.speedtestAt)}`
+        : '—',
+    },
   ];
 
   return (
@@ -25,13 +31,7 @@ export const GatewayPanel: React.FC<GatewayPanelProps> = ({ gateway }) => {
       title="Internet connection"
       subtitle={gateway.hostname}
       headerAction={
-        <div className="row" style={{ gap: 8 }}>
-          <Chip variant={statusTone}>{gateway.status}</Chip>
-          <Button variant="ghost" size="sm">
-            <Icon name="arrowRight" size={13} />
-            Run speedtest
-          </Button>
-        </div>
+        <Chip variant={statusTone}>{gateway.status}</Chip>
       }
     >
       <div className="gw-split">
@@ -41,26 +41,14 @@ export const GatewayPanel: React.FC<GatewayPanelProps> = ({ gateway }) => {
         <div className="gw-right">
           <div>
             <div className="gw-charthead">
-              <span className="t">Throughput · 24h</span>
+              <span className="t">WAN throughput · last {Math.max(1, Math.round(gateway.downHist.length / 6))} min</span>
               <span className="v">↓ {gateway.downMbps} · ↑ {gateway.upMbps} Mbps</span>
             </div>
             <LineChart
               series={[gateway.downHist, gateway.upHist]}
               colors={['#22d3ee', '#8b5cf6']}
               area
-              style={{ width: '100%', height: 92 }}
-            />
-          </div>
-          <div>
-            <div className="gw-charthead">
-              <span className="t">Latency · 24h</span>
-              <span className="v">{gateway.pingMs} ms</span>
-            </div>
-            <LineChart
-              series={[gateway.pingHist]}
-              colors={['#f59e0b']}
-              area
-              style={{ width: '100%', height: 72 }}
+              style={{ width: '100%', height: 164 }}
             />
           </div>
         </div>
@@ -83,9 +71,9 @@ export const GatewayPanel: React.FC<GatewayPanelProps> = ({ gateway }) => {
           <span className="m">{gateway.memPct != null ? `mem ${gateway.memPct}%` : 'cpu'}</span>
         </div>
         <div>
-          <span className="k">VPN peers</span>
-          <span className="v">{gateway.vpnPeersActive}/{gateway.vpnPeers}</span>
-          <span className="m">wireguard</span>
+          <span className="k">Uptime</span>
+          <span className="v">{gateway.statusFor || '—'}</span>
+          <span className="m">gateway</span>
         </div>
       </div>
     </Panel>

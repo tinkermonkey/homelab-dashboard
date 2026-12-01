@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  PageHeader, Panel, Chip, Field, Select, SegmentedControl, TriState, Button,
+  PageHeader, Panel, Chip, Field, Select, SegmentedControl, Button,
 } from '@tinkermonkey/heimdall-ui';
 import { usePersistedState } from '../../utils/localStorage';
 import { useCluster } from '../../hooks/useAPI';
@@ -14,7 +14,6 @@ export const SettingsView: React.FC = () => {
 
   const [darkCanvas, setDarkCanvas] = usePersistedState('darkCanvas', false);
   const [density, setDensity] = usePersistedState<string>('density', 'regular');
-  const [showAlerts, setShowAlerts] = usePersistedState('showAlerts', true);
 
   return (
     <>
@@ -69,17 +68,8 @@ export const SettingsView: React.FC = () => {
           </Field>
         </div>
       </Panel>
-      <Panel title="Interface" subtitle="panels & widgets">
+      <Panel title="Defaults" subtitle="appearance settings">
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14, maxWidth: 460 }}>
-          <Field label="Alerts">
-            <label className="row" style={{ gap: 8, fontSize: 13, color: 'rgb(var(--canvas-fg-2))' }}>
-              <TriState
-                checked={showAlerts}
-                onChange={e => setShowAlerts((e.target as HTMLInputElement).checked)}
-              />
-              Show the alerts strip on the overview
-            </label>
-          </Field>
           <div className="row" style={{ gap: 8 }}>
             <Button
               variant="ghost"
@@ -87,7 +77,6 @@ export const SettingsView: React.FC = () => {
               onClick={() => {
                 setDarkCanvas(false);
                 setDensity('regular');
-                setShowAlerts(true);
               }}
             >
               Reset to defaults

@@ -1,61 +1,41 @@
-import React, { useState } from 'react';
-import type { LAB_DATA, AlertSeverity } from '@homelab/shared';
+import React from 'react';
+import type { LAB_DATA } from '@homelab/shared';
 import { AlertStrip, PageHeader, StatGrid, StatTile, Chip, Button } from '@tinkermonkey/heimdall-ui';
 import { Icon } from '@tinkermonkey/heimdall-ui';
-import { useAlerts } from '../../hooks/useAPI';
 import { HostCard } from './HostCard';
 import { GatewayPanel } from './GatewayPanel';
 import { AppsPanel } from './AppsPanel';
 import { asEyebrow } from '../../utils/pageHeader';
-
+import { timeAgo } from '../../utils/time';
 
 interface OverviewViewProps {
   data: LAB_DATA & { degraded?: string[] };
-  showAlerts?: boolean;
+  onRefresh?: () => void;
 }
 
-function mapSeverity(severity: AlertSeverity): 'error' | 'warn' | 'info' | 'success' {
-  const severityMap: Record<AlertSeverity, 'error' | 'warn' | 'info'> = {
-    critical: 'error',
-    warning: 'warn',
-    info: 'info',
-  };
-  return severityMap[severity];
-}
-
-export const OverviewView: React.FC<OverviewViewProps> = ({ data, showAlerts = true }) => {
-  const { data: alertsData, error: alertsError } = useAlerts();
-  const alerts = alertsData?.alerts ?? [];
-  const alertsSource = alertsData?.source;
-  const [dismissedIds, setDismissedIds] = useState<Set<string>>(new Set());
-
-  const handleDismissAlert = (alertId: string) => {
-    setDismissedIds(prev => new Set([...prev, alertId]));
-  };
-
-  const visibleAlerts = alerts.filter(alert => !dismissedIds.has(`${alert.name}-${alert.severity}`));
-
-  const powerDelta = data.cluster.powerDraw - data.cluster.powerAvg;
+export const OverviewView: React.FC<OverviewViewProps> = ({ data, onRefresh }) => {
+  const { cluster, gateway } = data;
+  const offline = data.servers.filter(s => s.status === 'offline').map(s => s.id);
+  const running = data.apps.filter(a => a.state === 'running').length;
+  const failing = data.apps.filter(a => a.state === 'failed' || a.state === 'degraded').length;
 
   return (
     <div className="overview-view">
       <PageHeader
         eyebrow={asEyebrow(
           <span className="eyebrow-row">
-            <Chip variant="amber">cluster · {data.cluster.name}</Chip>
-            <span className="mono-meta">{data.cluster.location} · last sync {data.cluster.lastSync}</span>
+            <Chip variant="amber">cluster · {cluster.name}</Chip>
+            <span className="mono-meta">{cluster.location} · last sync {timeAgo(cluster.lastSync)}</span>
           </span>
         )}
-        idChip={`/cluster/${data.cluster.name.toLowerCase()}`}
+        idChip={`/cluster/${cluster.name.toLowerCase()}`}
         title="Overview"
         subtitle="Resource state across hosts, gateway health, and deployed services. All systems polled every 15 s."
         actions={
-          <div style={{ display: 'flex', gap: 8 }}>
-            <Button variant="secondary" size="sm">
-              <Icon name="reload" size={13} />
-              Refresh
-            </Button>
-          </div>
+          <Button variant="secondary" size="sm" onClick={onRefresh}>
+            <Icon name="reload" size={13} />
+            Refresh
+          </Button>
         }
       />
 
@@ -66,54 +46,33 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ data, showAlerts = t
         />
       )}
 
-      {showAlerts && (
-        <>
-          {(alertsError || alertsSource === 'mock' || alertsSource === 'unavailable') && (
-            <AlertStrip
-              alerts={[{ id: 'alerts-unavailable', severity: 'warn', message: 'Alert service unavailable.' }]}
-              style={{ marginBottom: '12px' }}
-            />
-          )}
-          <AlertStrip
-            alerts={visibleAlerts.map(alert => ({
-              id: `${alert.name}-${alert.severity}`,
-              severity: mapSeverity(alert.severity),
-              message: alert.state ? `${alert.name} — ${alert.state}` : alert.name,
-            }))}
-            onDismiss={handleDismissAlert}
-          />
-        </>
-      )}
-
       <StatGrid columns={4}>
         <StatTile
-          color="cyan"
-          label="Power draw"
-          value={`${data.cluster.powerDraw} W`}
-          delta={{ value: Math.abs(powerDelta), direction: powerDelta >= 0 ? 'up' : 'down', label: 'vs 7d avg' }}
-          sparkData={data.servers[0]?.cpu.hist}
+          color={offline.length > 0 ? 'amber' : 'emerald'}
+          label="Hosts online"
+          value={`${cluster.hostsOnline}/${cluster.hostsTotal}`}
+          meta={offline.length > 0 ? `${offline.join(', ')} offline` : 'all reporting'}
+          metaIcon={offline.length > 0 ? 'alert' : 'check'}
         />
         <StatTile
-          color="amber"
-          label="Active alerts"
-          value={data.cluster.activeAlerts}
-          meta="check alertmanager"
-          metaIcon="alert"
+          color={failing > 0 ? 'rose' : 'cyan'}
+          label="Containers running"
+          value={`${running}/${data.apps.length}`}
+          meta={failing > 0 ? `${failing} unhealthy` : 'all healthy'}
+          metaIcon={failing > 0 ? 'alert' : 'check'}
         />
         <StatTile
           color="violet"
-          label="Egress today"
-          value={`${data.cluster.egressTodayGB.toFixed(1)} GB`}
-          delta={{ value: Math.abs(data.cluster.egressDelta), direction: 'down', label: 'vs 7d' }}
-          sparkData={data.gateway.upHist}
+          label="WAN now"
+          value={`↓ ${gateway.downMbps} Mbps`}
+          meta={`↑ ${gateway.upMbps} Mbps`}
+          sparkData={gateway.downHist}
         />
         <StatTile
           color="emerald"
           label="Cluster uptime"
-          value={`${data.cluster.uptimeDays}d ${data.cluster.uptimeHours}h`}
-          meta="all hosts up"
-          metaIcon="check"
-          sparkData={data.servers[1]?.cpu.hist}
+          value={`${cluster.uptimeDays}d ${cluster.uptimeHours}h`}
+          meta="shortest among online hosts"
         />
       </StatGrid>
 
@@ -123,7 +82,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ data, showAlerts = t
         ))}
       </div>
 
-      <GatewayPanel gateway={data.gateway} />
+      <GatewayPanel gateway={gateway} />
       <AppsPanel apps={data.apps} />
     </div>
   );
