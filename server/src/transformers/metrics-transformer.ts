@@ -151,6 +151,7 @@ export async function transformMetrics(
       used: m.diskCap ? gb(m.diskCap.usedBytes) : '',
       total: m.diskCap ? gb(m.diskCap.totalBytes) : '',
     };
+    server.interfaces = m.ifaces;
     const nics = m.ifaces.filter(i => PHYSICAL_INTERFACE.test(i.name));
     const down = nics.reduce((sum, i) => sum + i.inMbps, 0);
     const up = nics.reduce((sum, i) => sum + i.outMbps, 0);

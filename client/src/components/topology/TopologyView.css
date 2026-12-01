@@ -4,76 +4,9 @@
   height: 100%;
 }
 
-.topology-view .page-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 24px;
-  padding: 0 0 20px 0;
-  margin-bottom: 16px;
-}
-
-.topology-view .page-header__main {
-  flex: 1;
-}
-
-.topology-view .page-header__breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 8px;
-}
-
-.topology-view .breadcrumb-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  background: color-mix(in oklab, rgb(var(--status-violet)) 12%, transparent);
-  color: rgb(var(--status-violet));
-  border: 1px solid color-mix(in oklab, rgb(var(--status-violet)) 30%, transparent);
-}
-
-.topology-view .breadcrumb-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.topology-view .breadcrumb-meta {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: rgb(var(--canvas-fg-3));
-  letter-spacing: 0.04em;
-}
-
-.topology-view .page-header__title {
-  font-size: 28px;
-  font-weight: 700;
-  color: rgb(var(--canvas-fg-1));
-  margin: 0 0 8px 0;
-  font-family: Inter, sans-serif;
-}
-
-.topology-view .page-header__subtitle {
-  font-size: 13px;
-  color: rgb(var(--canvas-fg-2));
-  line-height: 1.6;
-  margin: 0;
-}
-
-.topology-view .page-header__actions {
-  display: flex;
-  gap: 8px;
-}
-
 .topology-container {
   flex: 1;
+  min-height: max(640px, calc(100vh - 260px));
   display: grid;
   grid-template-columns: 1fr 320px;
   overflow: hidden;
@@ -91,5 +24,5 @@
   background: rgb(var(--canvas-bg-2));
   border-left: 1px solid rgb(var(--canvas-border));
   border-radius: 0;
+  overflow: auto;
 }
-

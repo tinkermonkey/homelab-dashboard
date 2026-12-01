@@ -10,6 +10,12 @@ export interface MetricWithUnits extends Metric {
   unit: 'GB' | 'TB';
 }
 
+export interface InterfaceStat {
+  name: string;
+  inMbps: number;
+  outMbps: number;
+}
+
 export interface Server {
   id: string;
   // What the host is for: the primary server, the network-services host, a workstation
@@ -26,6 +32,8 @@ export interface Server {
   mem: MetricWithUnits;
   disk: MetricWithUnits;
   net: Metric & { down: string; up: string; unit: 'Mbps' };
+  // Network interfaces with their current throughput (Metricbeat system/network)
+  interfaces: InterfaceStat[];
   load: string;
   containers: number;
 }
@@ -145,9 +153,46 @@ export interface DOCKER_DATA {
   source?: 'real' | 'unavailable';
 }
 
-// Topology data
+// Topology data: how traffic reaches the homelab and where it goes. Built by
+// the server from the edge manifest (Ansible: Caddy, the Cloudflare tunnel,
+// the tailnet) joined with live data (UDM, Metricbeat, Docker, ElastiFlow).
+
+// The layers traffic crosses, outside in. Every node sits on one.
+export type TopologyLayer = 'internet' | 'edge' | 'gateway' | 'interface' | 'host' | 'app' | 'external';
+
+export const TOPOLOGY_LAYERS: TopologyLayer[] = ['internet', 'edge', 'gateway', 'interface', 'host', 'app', 'external'];
+
+export type TopologyStatus = 'ok' | 'warn' | 'err' | 'offline' | 'unknown';
+
+export interface TopologyNode {
+  id: string;
+  label: string;
+  kind: 'internet' | 'cloudflare' | 'tailscale' | 'gateway' | 'interface' | 'host' | 'app' | 'destination';
+  layer: TopologyLayer;
+  status: TopologyStatus;
+  host?: string; // the host it belongs to (interfaces, apps)
+  description?: string;
+  metadata: Record<string, string>;
+}
+
+export interface TopologyEdge {
+  id: string;
+  source: string;
+  target: string;
+  // wan: internet ↔ gateway; tunnel: Cloudflare → its connector; tailnet:
+  // Tailscale → a host; route: a public hostname or vhost → the app it reaches;
+  // link: gateway → a host NIC; attach: interface → host; runs: host → app;
+  // traffic: a host → an external network it talks to
+  kind: 'wan' | 'tunnel' | 'tailnet' | 'route' | 'link' | 'attach' | 'runs' | 'traffic';
+  label?: string;
+  mbps?: number; // current throughput, both directions
+  bytes?: number; // volume over the last 24 h (traffic edges)
+}
+
 export interface TOPOLOGY_DATA {
-  hosts: string[];
+  nodes: TopologyNode[];
+  edges: TopologyEdge[];
+  generatedAt: string;
   degraded?: string[];
   source?: 'real' | 'unavailable';
 }

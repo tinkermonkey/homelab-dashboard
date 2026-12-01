@@ -8,7 +8,10 @@ import { emptyLabData } from './lab-data.js';
 import { config } from './config.js';
 import { getCachedData, peekCache } from './cache.js';
 import { transformMetrics } from './transformers/metrics-transformer.js';
-import { transformDockerData, transformTopologyData } from './transformers/mcp-transformer.js';
+import { transformDockerData } from './transformers/mcp-transformer.js';
+import { buildTopology, type EdgeManifest } from './transformers/topology.js';
+import { elastiflowClient } from './clients/elastiflow-client.js';
+import { readFile } from 'node:fs/promises';
 import { transformNetworkData } from './transformers/network-transformer.js';
 import { transformLogRecords, type ApmLogRecord } from './transformers/logs-transformer.js';
 import { mcpClient } from './clients/mcp-client.js';
@@ -26,6 +29,30 @@ function loadDocker(app: FastifyInstance): Promise<DOCKER_DATA> {
     const { data: dockerData, degraded, source } = await transformDockerData(app.log);
     return { ...dockerData, degraded, source };
   }, (msg) => app.log.error(msg));
+}
+
+// The cluster payload, shared by /api/cluster and /api/topology.
+function loadCluster(app: FastifyInstance): Promise<LAB_DATA & { degraded?: string[] }> {
+  return getCachedData('cluster', 10, async () => {
+    // An unavailable inventory comes back as an empty list; treat it as missing
+    // so the cluster is marked degraded rather than showing zero containers.
+    const inventory = await loadDocker(app).catch(() => null);
+    const docker = inventory?.source === 'real' ? inventory : null;
+    const { data, degraded } = await transformMetrics(emptyLabData(), app.log, docker);
+    return { ...data, degraded };
+  }, (msg) => app.log.error(msg));
+}
+
+// Read on every topology rebuild (once a minute), so a redeploy that rewrites
+// the manifest shows up without a restart.
+async function loadManifest(app: FastifyInstance): Promise<EdgeManifest | null> {
+  if (!config.topologyManifest) return null;
+  try {
+    return JSON.parse(await readFile(config.topologyManifest, 'utf8')) as EdgeManifest;
+  } catch (err) {
+    app.log.error(`Topology manifest unreadable at ${config.topologyManifest}: ${err instanceof Error ? err.message : String(err)}`);
+    return null;
+  }
 }
 
 export async function registerRoutes(app: FastifyInstance) {
@@ -82,18 +109,7 @@ export async function registerRoutes(app: FastifyInstance) {
   // GET /api/cluster (15s cadence, 10s cache) - with Promise.allSettled fan-out
   app.get('/api/cluster', async (request, reply) => {
     try {
-      const data = await getCachedData('cluster', 10, async () => {
-        // An unavailable inventory comes back as an empty list; treat it as missing
-        // so the cluster is marked degraded rather than showing zero containers.
-        const inventory = await loadDocker(app).catch(() => null);
-        const docker = inventory?.source === 'real' ? inventory : null;
-        const { data: transformedData, degraded } = await transformMetrics(emptyLabData(), app.log, docker);
-
-        return {
-          ...transformedData,
-          degraded,
-        };
-      }, (msg) => app.log.error(msg));
+      const data = await loadCluster(app);
 
       if (data.degraded && data.degraded.length > 0) {
         reply.status(206);
@@ -127,12 +143,30 @@ export async function registerRoutes(app: FastifyInstance) {
   // GET /api/topology (on-demand, 60s cache)
   app.get('/api/topology', async (request, reply) => {
     try {
-      const data = await getCachedData('topology', 60, async () => {
-        const { data: topoData, degraded, source } = await transformTopologyData();
+      const data = await getCachedData('topology', 30, async () => {
+        const [cluster, inventory, manifest] = await Promise.all([
+          loadCluster(app).catch(() => null),
+          loadDocker(app).catch(() => null),
+          loadManifest(app),
+        ]);
+        const docker = inventory?.source === 'real' ? inventory : null;
+        const peerResults = await Promise.allSettled(
+          SERVER_REGISTRY.map(async s => [s.id, await elastiflowClient.getExternalPeers(s.id)] as const),
+        );
+        const peers = Object.fromEntries(
+          peerResults.flatMap(r => (r.status === 'fulfilled' ? [r.value] : [])),
+        );
+
+        const degraded = [
+          ...(cluster ? (cluster.degraded ?? []) : ['cluster']),
+          ...(docker ? [] : ['docker']),
+          ...(manifest ? [] : ['manifest']),
+          ...(peerResults.some(r => r.status === 'rejected') ? ['elastiflow'] : []),
+        ];
         return {
-          ...topoData,
-          degraded,
-          source,
+          ...buildTopology({ manifest, cluster, docker, peers }),
+          degraded: [...new Set(degraded)],
+          source: cluster ? ('real' as const) : ('unavailable' as const),
         };
       }, (msg) => app.log.error(msg));
 

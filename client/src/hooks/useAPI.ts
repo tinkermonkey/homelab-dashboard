@@ -117,7 +117,8 @@ export function useTopology(enabled = true) {
       };
     },
     enabled,
-    staleTime: 60000,
+    refetchInterval: 30000,
+    staleTime: 20000,
     gcTime: 10 * 60 * 1000,
   });
 }

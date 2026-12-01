@@ -23,6 +23,11 @@ export const config = {
   homelabDataMcpUrl: process.env.HOMELAB_DATA_MCP_URL || 'http://localhost:3220/mcp/',
   homelabDataMcpToken: process.env.HOMELAB_DATA_MCP_TOKEN || '',
 
+  // Edge manifest for the topology view, written by the homelab repo's
+  // homelab-dashboard role (Caddy vhosts, Cloudflare tunnel routes, tailnet).
+  // Unset or missing: the topology shows live data only.
+  topologyManifest: process.env.TOPOLOGY_MANIFEST || '',
+
   // Cluster identity (shown in dashboard chrome)
   clusterName: process.env.CLUSTER_NAME || 'Homelab',
   clusterLocation: process.env.CLUSTER_LOCATION || 'rack-01 · basement',
