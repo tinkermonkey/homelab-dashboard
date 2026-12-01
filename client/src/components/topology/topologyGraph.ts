@@ -1,8 +1,8 @@
 import type { TopologyEdge, TopologyNode, TOPOLOGY_DATA } from '@homelab/shared';
-
-type Graph = Pick<TOPOLOGY_DATA, 'nodes' | 'edges'>;
 import { TOPOLOGY_LAYERS } from '@homelab/shared';
 import type { BuildLayeredIndexOptions, GraphEdgeData, GraphNodeData, RelationshipLink } from '@tinkermonkey/heimdall-ui';
+
+type Graph = Pick<TOPOLOGY_DATA, 'nodes' | 'edges'>;
 
 // Lane titles, outside in: how traffic reaches the homelab and where it goes.
 export const LAYER_LABELS: Record<string, string> = {

@@ -41,8 +41,6 @@ export class ElastiFlowClient {
     return h;
   }
 
-  // Returns 48 half-hour buckets of bytes/sec for a server (by LAN IP)
-  // hostname here is the dashboard server ID (t5610/petit-cochon/hp7052)
   // The external networks (by AS organization) a host sent traffic to in the
   // last 24 h, heaviest first. ElastiFlow sees flows at the UDM, so this is
   // what crossed the WAN; it is sampled, so volumes are lower bounds.
@@ -79,6 +77,8 @@ export class ElastiFlowClient {
     return (data.aggregations?.orgs.buckets ?? []).map(b => ({ org: b.key, bytes: b.bytes.value ?? 0 }));
   }
 
+  // Returns 48 half-hour buckets of bytes/sec for a server (by LAN IP)
+  // hostname here is the dashboard server ID (t5610/petit-cochon/hp7052)
   async getHostThroughput(hostname: string): Promise<number[]> {
     const ips = SERVER_IP_MAP[hostname];
     if (!ips) return [];
