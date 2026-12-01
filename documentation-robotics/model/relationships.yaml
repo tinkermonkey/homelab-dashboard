@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-01T18:48:48.983Z
+# Last updated: 2026-12-01T21:25:56.881Z
 
 - source: motivation.requirement.show-only-fields-with-a-real-source
   target: motivation.goal.see-homelab-health-from-real-data
@@ -1280,31 +1280,7 @@
   layer: testing
   targetLayer: application
   category: structural
-- source: testing.testcasesketch.transform-network-data-degrades-udm-ips-gracefully-when-ips-returns-404-site-slug-bug
-  target: application.applicationfunction.transform-network-data
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.transform-network-data-extracts-gateway-cpu-and-mem-from-gw-system-stats
-  target: application.applicationfunction.transform-network-data
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.transform-network-data-maps-ips-event-severity-from-priority
-  target: application.applicationfunction.transform-network-data
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
 - source: testing.testcasesketch.transform-network-data-maps-lan-subsystem-with-error-status-and-disconnected-switches
-  target: application.applicationfunction.transform-network-data
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.transform-network-data-maps-network-event-type-from-key-pattern
   target: application.applicationfunction.transform-network-data
   predicate: tests
   layer: testing
@@ -2123,4 +2099,132 @@
   predicate: serves
   layer: application
   targetLayer: ux
+  category: structural
+- source: ux.view.network-view
+  target: ux.subview.lan-map
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.network-view
+  target: ux.subview.security-panel
+  predicate: composes
+  layer: ux
+  category: structural
+- source: application.applicationservice.network-service
+  target: ux.view.network-view
+  predicate: serves
+  layer: application
+  targetLayer: ux
+  category: structural
+- source: application.applicationcomponent.dashboard-client
+  target: application.applicationfunction.to-lan-graph
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationfunction.to-lan-graph
+  target: data-model.objectschema.network-data
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: testing.testcasesketch.to-lan-graph-groups-clients-by-network-under-the-udm-and-weights-them-by-traffic
+  target: application.applicationfunction.to-lan-graph
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.to-lan-graph-draws-an-ips-detection-to-the-client-it-hit
+  target: application.applicationfunction.to-lan-graph
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: application.applicationservice.network-service
+  target: application.applicationfunction.to-lan-graph
+  predicate: serves
+  layer: application
+  category: structural
+- source: testing.testcasesketch.to-lan-graph-gives-every-node-and-edge-a-unique-id
+  target: application.applicationfunction.to-lan-graph
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.transform-network-data-degrades-udm-ips-gracefully-when-the-ips-call-fails
+  target: application.applicationfunction.transform-network-data
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.transform-network-data-extracts-gateway-cpu-and-mem-from-the-wan-subsystems-gw-system-stats
+  target: application.applicationfunction.transform-network-data
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.transform-network-data-lists-every-client-busiest-first-with-its-network-and-ap
+  target: application.applicationfunction.transform-network-data
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.transform-network-data-reads-ips-detections-as-the-tool-returns-them
+  target: application.applicationfunction.transform-network-data
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.transform-network-data-reads-network-events-as-the-tool-returns-them
+  target: application.applicationfunction.transform-network-data
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.to-lan-graph-draws-a-detection-a-client-sent-from-the-client-to-the-outside-address
+  target: application.applicationfunction.to-lan-graph
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.to-lan-graph-keeps-the-layout-key-when-only-byte-counters-move-a-little
+  target: application.applicationfunction.to-lan-graph
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.other-events-leaves-out-the-security-alerts-which-are-the-ips-detections
+  target: ux.subview.security-panel
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.security-panel-does-not-name-a-client-with-no-ip-as-the-target-of-a-detection-with-no-destination
+  target: ux.subview.security-panel
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.security-panel-names-each-end-of-a-detection-when-it-is-a-known-client
+  target: ux.subview.security-panel
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.to-iso-gives-an-empty-string-for-a-missing-or-unreadable-time
+  target: application.applicationfunction.transform-network-data
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.to-iso-reads-epoch-milliseconds-epoch-seconds-and-iso-strings
+  target: application.applicationfunction.transform-network-data
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.transform-network-data-reads-null-fields-the-tools-return-for-wired-and-ip-less-clients-and-events
+  target: application.applicationfunction.transform-network-data
+  predicate: tests
+  layer: testing
+  targetLayer: application
   category: structural

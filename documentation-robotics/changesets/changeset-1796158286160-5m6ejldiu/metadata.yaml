@@ -1,0 +1,219 @@
+id: changeset-1796158286160-5m6ejldiu
+name: network-lan-graph
+description: |-
+  Show the LAN's clients and security events on the Network view (#100), using the Network service that no view reads today, drawn on Heimdall's graph layouts.
+
+  **In scope:**
+  - `application.applicationfunction.transform-network-data`: read the UDM tools' real output (event `timestamp`, `message`, `severity`, `category`, `key`; IPS `src_ip`/`dst_ip`; gateway CPU and memory from the WAN subsystem's `gw_system-stats`; each client's network and AP).
+  - A LAN map subview: a `galaxy` graph with the UDM at the centre, a body per wired or Wi-Fi network, and each client sized by its traffic; IPS detections drawn from their source to the client they hit. An inspector for the selected node.
+  - A security panel: IPS detections and recent network events.
+  - A client-side function that turns `NETWORK_DATA` into the graph.
+  - `ux.view.network-view` reads the Network service through `useNetwork`.
+
+  **Done when:** the Network view shows the LAN map, the inspector and the security panel from live data, the transformer has tests against the tools' real shapes, and the plan is verified against the build.
+created: 2026-12-01T20:51:26.164Z
+modified: 2026-12-01T21:25:56.891Z
+status: committed
+baseSnapshot: v2:sha256:d325a951b71207fa22568784bbf3ecbcb829b4e44c950d482fa0a1c40d255448
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 41
+  modifications: 3
+  deletions: 8
+lastSequence: 62
+unstaged:
+  - sequence: 10
+    removedAt: 18
+    change:
+      type: add
+      elementId: testing.testcasesketch.transform-network-data-reads-the-udm-tools-real-output
+      layerName: testing
+      after:
+        id: 5bfb8cf8-a599-4b9d-9eab-7a87a5998da3
+        path: testing.testcasesketch.transform-network-data-reads-the-udm-tools-real-output
+        spec_node_id: testing.testcasesketch
+        type: testcasesketch
+        layer_id: testing
+        name: transformNetworkData reads the UDM tools' real output
+        description: Events keep their timestamp, message, severity and category; IPS events their source and destination; gateway CPU and memory come from the WAN subsystem's gw_system-stats; clients carry their network and AP.
+        attributes:
+          status: draft
+        metadata:
+          created_at: 2026-12-01T20:51:44.524Z
+          updated_at: 2026-12-01T20:51:44.524Z
+          version: 1
+      timestamp: 2026-12-01T20:51:44.546Z
+  - sequence: 13
+    removedAt: 19
+    change:
+      type: relationship-add
+      elementId: testing.testcasesketch.transform-network-data-reads-the-udm-tools-real-output::tests::application.applicationfunction.transform-network-data
+      layerName: testing
+      after:
+        source: testing.testcasesketch.transform-network-data-reads-the-udm-tools-real-output
+        target: application.applicationfunction.transform-network-data
+        predicate: tests
+        layer: testing
+        targetLayer: application
+        category: structural
+      timestamp: 2026-12-01T20:51:44.546Z
+  - sequence: 2
+    removedAt: 40
+    change:
+      type: add
+      elementId: application.applicationfunction.to-lan-graph
+      layerName: application
+      after:
+        id: bc5748cb-d1c4-43c7-b4be-c3283b3d3b38
+        path: application.applicationfunction.to-lan-graph
+        spec_node_id: application.applicationfunction
+        type: applicationfunction
+        layer_id: application
+        name: toLanGraph
+        description: "Client function that turns NETWORK_DATA into the LAN map's nodes and edges: structural edges UDM → network → client, client weight from traffic, and IPS edges from source to target."
+        metadata:
+          created_at: 2026-12-01T20:51:35.877Z
+          updated_at: 2026-12-01T20:51:35.877Z
+          version: 1
+      timestamp: 2026-12-01T20:51:35.893Z
+    rewritten: true
+  - sequence: 9
+    removedAt: 41
+    change:
+      type: add
+      elementId: testing.testcasesketch.to-lan-graph-draws-an-ips-detection-to-the-client-it-hit
+      layerName: testing
+      after:
+        id: 3b786200-8a9d-4a89-8e38-abbe16c26199
+        path: testing.testcasesketch.to-lan-graph-draws-an-ips-detection-to-the-client-it-hit
+        spec_node_id: testing.testcasesketch
+        type: testcasesketch
+        layer_id: testing
+        name: toLanGraph draws an IPS detection to the client it hit
+        description: An IPS event whose destination IP is a known client adds a source node and an edge to that client; one with an unknown target attaches to the UDM.
+        attributes:
+          status: draft
+        metadata:
+          created_at: 2026-12-01T20:51:44.524Z
+          updated_at: 2026-12-01T20:51:44.524Z
+          version: 1
+      timestamp: 2026-12-01T20:51:44.546Z
+    rewritten: true
+  - sequence: 8
+    removedAt: 42
+    change:
+      type: add
+      elementId: testing.testcasesketch.to-lan-graph-groups-clients-by-network-under-the-udm-and-weights-them-by-traffic
+      layerName: testing
+      after:
+        id: 64258e78-840d-449b-9d04-d9df37dd3e8e
+        path: testing.testcasesketch.to-lan-graph-groups-clients-by-network-under-the-udm-and-weights-them-by-traffic
+        spec_node_id: testing.testcasesketch
+        type: testcasesketch
+        layer_id: testing
+        name: toLanGraph groups clients by network under the UDM and weights them by traffic
+        description: Given clients on two networks, one wired and one Wi-Fi, the graph has the UDM, one node per network and each client under its network with weight from bytes.
+        attributes:
+          status: draft
+        metadata:
+          created_at: 2026-12-01T20:51:44.523Z
+          updated_at: 2026-12-01T20:51:44.523Z
+          version: 1
+      timestamp: 2026-12-01T20:51:44.546Z
+    rewritten: true
+  - sequence: 0
+    removedAt: 43
+    change:
+      type: add
+      elementId: ux.subview.lan-map
+      layerName: ux
+      after:
+        id: fd51f855-d5ac-48ab-a337-a5f33f94538b
+        path: ux.subview.lan-map
+        spec_node_id: ux.subview
+        type: subview
+        layer_id: ux
+        name: LAN map
+        description: "Network view panel: a galaxy graph of the LAN from the UDM Pro. The UDM at the centre, a body per wired or Wi-Fi network, each client sized by its traffic and coloured by signal; IPS detections drawn from their source to the client they hit. A GraphInspector shows the selected node (#100)."
+        metadata:
+          created_at: 2026-12-01T20:51:35.876Z
+          updated_at: 2026-12-01T20:51:35.876Z
+          version: 1
+      timestamp: 2026-12-01T20:51:35.893Z
+    rewritten: true
+  - sequence: 1
+    removedAt: 44
+    change:
+      type: add
+      elementId: ux.subview.security-panel
+      layerName: ux
+      after:
+        id: d3074b7b-9087-4550-8af5-837dfe2af49d
+        path: ux.subview.security-panel
+        spec_node_id: ux.subview
+        type: subview
+        layer_id: ux
+        name: Security panel
+        description: "Network view panel: the UDM's IPS detections and its recent network events (clients joining and leaving, device and VPN events), newest first (#100)."
+        metadata:
+          created_at: 2026-12-01T20:51:35.877Z
+          updated_at: 2026-12-01T20:51:35.877Z
+          version: 1
+      timestamp: 2026-12-01T20:51:35.893Z
+    rewritten: true
+  - sequence: 9
+    removedAt: 45
+    change:
+      type: add
+      elementId: testing.testcasesketch.to-lan-graph-draws-an-ips-detection-to-the-client-it-hit
+      layerName: testing
+      after:
+        id: 3b786200-8a9d-4a89-8e38-abbe16c26199
+        path: testing.testcasesketch.to-lan-graph-draws-an-ips-detection-to-the-client-it-hit
+        spec_node_id: testing.testcasesketch
+        type: testcasesketch
+        layer_id: testing
+        name: toLanGraph draws an IPS detection to the client it hit
+        description: An IPS event whose destination IP is a known client adds a source node and an edge to that client; one with an unknown target attaches to the UDM.
+        attributes:
+          status: draft
+        metadata:
+          created_at: 2026-12-01T20:51:44.524Z
+          updated_at: 2026-12-01T20:51:44.524Z
+          version: 1
+        source_reference:
+          provenance: extracted
+          locations:
+            - file: client/src/components/network/lanGraph.test.ts
+              symbol: toLanGraph > draws an IPS detection to the client it hit
+      timestamp: 2026-12-01T20:58:07.133Z
+    rewritten: true
+  - sequence: 8
+    removedAt: 46
+    change:
+      type: add
+      elementId: testing.testcasesketch.to-lan-graph-groups-clients-by-network-under-the-udm-and-weights-them-by-traffic
+      layerName: testing
+      after:
+        id: 64258e78-840d-449b-9d04-d9df37dd3e8e
+        path: testing.testcasesketch.to-lan-graph-groups-clients-by-network-under-the-udm-and-weights-them-by-traffic
+        spec_node_id: testing.testcasesketch
+        type: testcasesketch
+        layer_id: testing
+        name: toLanGraph groups clients by network under the UDM and weights them by traffic
+        description: Given clients on two networks, one wired and one Wi-Fi, the graph has the UDM, one node per network and each client under its network with weight from bytes.
+        attributes:
+          status: draft
+        metadata:
+          created_at: 2026-12-01T20:51:44.523Z
+          updated_at: 2026-12-01T20:51:44.523Z
+          version: 1
+        source_reference:
+          provenance: extracted
+          locations:
+            - file: client/src/components/network/lanGraph.test.ts
+              symbol: toLanGraph > groups clients by network under the UDM and weights them by traffic
+      timestamp: 2026-12-01T20:58:07.133Z
+    rewritten: true

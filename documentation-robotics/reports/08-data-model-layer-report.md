@@ -18,8 +18,8 @@ Data entities, relationships, and data structure definitions.
 | ------------------------- | ----- |
 | Elements                  | 14    |
 | Intra-Layer Relationships | 6     |
-| Inter-Layer Relationships | 20    |
-| Inbound Relationships     | 20    |
+| Inter-Layer Relationships | 21    |
+| Inbound Relationships     | 21    |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -91,6 +91,7 @@ flowchart TB
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-topology`         | `data-model.objectschema.topology-edge` | `data-model` | `accesses` | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-topology`         | `data-model.objectschema.topology-node` | `data-model` | `accesses` | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.load-manifest`          | `data-model.objectschema.edge-manifest` | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.to-lan-graph`           | `data-model.objectschema.network-data`  | `data-model` | `accesses` | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-docker-data`  | `data-model.objectschema.docker-data`   | `data-model` | `accesses` | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-log-records`  | `data-model.objectschema.logs-data`     | `data-model` | `accesses` | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-metrics`      | `data-model.objectschema.app`           | `data-model` | `accesses` | many-to-many | medium   |
@@ -274,6 +275,7 @@ UDM subsystems, clients, events.
 
 | Type        | Related Element                                          | Predicate  | Direction |
 | ----------- | -------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationfunction.to-lan-graph`           | `accesses` | inbound   |
 | inter-layer | `application.applicationfunction.transform-network-data` | `accesses` | inbound   |
 
 ### Server {#server}
@@ -403,4 +405,4 @@ A node on one of the seven layers.
 
 ---
 
-Generated: 2026-12-01T18:48:49.078Z | Model Version: 0.1.0
+Generated: 2026-12-01T21:25:56.899Z | Model Version: 0.1.0

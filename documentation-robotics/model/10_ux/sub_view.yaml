@@ -117,3 +117,37 @@ ux.subview.volumes-tab:
     created_at: 2026-12-01T18:44:15.864Z
     updated_at: 2026-12-01T18:44:15.864Z
     version: 1
+ux.subview.lan-map:
+  id: fd51f855-d5ac-48ab-a337-a5f33f94538b
+  path: ux.subview.lan-map
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: LAN map
+  description: "Network view panel: a galaxy graph of the LAN from the UDM Pro. The UDM at the centre, a body per wired or Wi-Fi network, each client sized by its traffic and coloured by signal; IPS detections drawn from their source to the client they hit. A GraphInspector shows the selected node (#100)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: client/src/components/network/LanMapPanel.tsx
+        symbol: LanMapPanel
+  metadata:
+    created_at: 2026-12-01T20:51:35.876Z
+    updated_at: 2026-12-01T20:51:35.876Z
+    version: 1
+ux.subview.security-panel:
+  id: d3074b7b-9087-4550-8af5-837dfe2af49d
+  path: ux.subview.security-panel
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Security panel
+  description: "Network view panel: the UDM's IPS detections and its recent network events (clients joining and leaving, device and VPN events), newest first (#100)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: client/src/components/network/SecurityPanel.tsx
+        symbol: SecurityPanel
+  metadata:
+    created_at: 2026-12-01T20:51:35.877Z
+    updated_at: 2026-12-01T20:51:35.877Z
+    version: 1

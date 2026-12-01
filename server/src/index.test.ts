@@ -84,7 +84,7 @@ const mockStorageData = {
 
 const mockNetworkData: NETWORK_DATA = {
   subsystems: [],
-  clients: { total: 0, wired: 0, wireless: 0, topTalkers: [] },
+  clients: { total: 0, wired: 0, wireless: 0, topTalkers: [], list: [] },
   gateway: { cpuPct: 0, memPct: 0 },
   ipsEvents: [],
   events: [],

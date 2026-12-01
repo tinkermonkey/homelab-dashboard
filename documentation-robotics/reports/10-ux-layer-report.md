@@ -16,15 +16,15 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 22    |
-| Intra-Layer Relationships | 21    |
-| Inter-Layer Relationships | 33    |
-| Inbound Relationships     | 24    |
+| Elements                  | 24    |
+| Intra-Layer Relationships | 23    |
+| Inter-Layer Relationships | 37    |
+| Inbound Relationships     | 28    |
 | Outbound Relationships    | 9     |
 
 **Cross-Layer References**:
 
-- **Upstream layers**: [Application](./05-application-layer-report.md), [Navigation](./11-navigation-layer-report.md)
+- **Upstream layers**: [Application](./05-application-layer-report.md), [Navigation](./11-navigation-layer-report.md), [Testing](./13-testing-layer-report.md)
 - **Downstream layers**: [Product](./03-product-layer-report.md)
 
 ## Intra-Layer Relationships
@@ -40,7 +40,9 @@ flowchart LR
     ux_subview_gateway_panel["GatewayPanel"]
     ux_subview_host_card["HostCard"]
     ux_subview_host_containers_panel["HostContainersPanel"]
+    ux_subview_lan_map["LAN map"]
     ux_subview_networks_tab["NetworksTab"]
+    ux_subview_security_panel["Security panel"]
     ux_subview_volumes_tab["VolumesTab"]
     ux_uxapplication_homelab_dashboard["Homelab Dashboard"]
     ux_uxlibrary_dashboard_shared_components["Dashboard shared components"]
@@ -72,6 +74,8 @@ flowchart LR
     ux_view_containers_view -->|composes| ux_subview_host_containers_panel
     ux_view_containers_view -->|composes| ux_subview_networks_tab
     ux_view_containers_view -->|composes| ux_subview_volumes_tab
+    ux_view_network_view -->|composes| ux_subview_lan_map
+    ux_view_network_view -->|composes| ux_subview_security_panel
     ux_view_overview_view -->|composes| ux_subview_apps_panel
     ux_view_overview_view -->|composes| ux_subview_gateway_panel
     ux_view_overview_view -->|composes| ux_subview_host_card
@@ -98,47 +102,52 @@ flowchart TB
   testing["Testing"]
   application --> ux
   navigation --> ux
+  testing --> ux
   ux --> product
   class ux current
 ```
 
 ## Inter-Layer Relationships Table
 
-| Relationship ID                                 | Source Node                                               | Dest Node                            | Dest Layer | Predicate  | Cardinality  | Strength |
-| ----------------------------------------------- | --------------------------------------------------------- | ------------------------------------ | ---------- | ---------- | ------------ | -------- |
-| `application.applicationservice.serves.ux.view` | `application.applicationservice.cluster-service`          | `ux.view.applications-view`          | `ux`       | `serves`   | many-to-many | medium   |
-| `application.applicationservice.serves.ux.view` | `application.applicationservice.cluster-service`          | `ux.view.configuration-view`         | `ux`       | `serves`   | many-to-many | medium   |
-| `application.applicationservice.serves.ux.view` | `application.applicationservice.cluster-service`          | `ux.view.containers-view`            | `ux`       | `serves`   | many-to-many | medium   |
-| `application.applicationservice.serves.ux.view` | `application.applicationservice.cluster-service`          | `ux.view.logs-view`                  | `ux`       | `serves`   | many-to-many | medium   |
-| `application.applicationservice.serves.ux.view` | `application.applicationservice.cluster-service`          | `ux.view.network-view`               | `ux`       | `serves`   | many-to-many | medium   |
-| `application.applicationservice.serves.ux.view` | `application.applicationservice.cluster-service`          | `ux.view.overview-view`              | `ux`       | `serves`   | many-to-many | medium   |
-| `application.applicationservice.serves.ux.view` | `application.applicationservice.cluster-service`          | `ux.view.servers-view`               | `ux`       | `serves`   | many-to-many | medium   |
-| `application.applicationservice.serves.ux.view` | `application.applicationservice.cluster-service`          | `ux.view.storage-view`               | `ux`       | `serves`   | many-to-many | medium   |
-| `application.applicationservice.serves.ux.view` | `application.applicationservice.cluster-service`          | `ux.view.topology-view`              | `ux`       | `serves`   | many-to-many | medium   |
-| `application.applicationservice.serves.ux.view` | `application.applicationservice.docker-inventory-service` | `ux.view.containers-view`            | `ux`       | `serves`   | many-to-many | medium   |
-| `application.applicationservice.serves.ux.view` | `application.applicationservice.docker-inventory-service` | `ux.view.network-view`               | `ux`       | `serves`   | many-to-many | medium   |
-| `application.applicationservice.serves.ux.view` | `application.applicationservice.docker-inventory-service` | `ux.view.storage-view`               | `ux`       | `serves`   | many-to-many | medium   |
-| `application.applicationservice.serves.ux.view` | `application.applicationservice.logs-service`             | `ux.view.logs-view`                  | `ux`       | `serves`   | many-to-many | medium   |
-| `application.applicationservice.serves.ux.view` | `application.applicationservice.storage-service`          | `ux.view.storage-view`               | `ux`       | `serves`   | many-to-many | medium   |
-| `application.applicationservice.serves.ux.view` | `application.applicationservice.topology-service`         | `ux.view.topology-view`              | `ux`       | `serves`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-applications`                   | `ux.view.applications-view`          | `ux`       | `maps-to`  | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-configuration`                  | `ux.view.configuration-view`         | `ux`       | `maps-to`  | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-containers`                     | `ux.view.containers-view`            | `ux`       | `maps-to`  | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-logs`                           | `ux.view.logs-view`                  | `ux`       | `maps-to`  | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-network`                        | `ux.view.network-view`               | `ux`       | `maps-to`  | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-overview`                       | `ux.view.overview-view`              | `ux`       | `maps-to`  | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-servers`                        | `ux.view.servers-view`               | `ux`       | `maps-to`  | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-storage`                        | `ux.view.storage-view`               | `ux`       | `maps-to`  | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-topology`                       | `ux.view.topology-view`              | `ux`       | `maps-to`  | many-to-many | medium   |
-| `ux.view.realizes.product.feature`              | `ux.view.applications-view`                               | `product.feature.applications-page`  | `product`  | `realizes` | many-to-many | medium   |
-| `ux.view.realizes.product.feature`              | `ux.view.configuration-view`                              | `product.feature.configuration-page` | `product`  | `realizes` | many-to-many | medium   |
-| `ux.view.realizes.product.feature`              | `ux.view.containers-view`                                 | `product.feature.containers-page`    | `product`  | `realizes` | many-to-many | medium   |
-| `ux.view.realizes.product.feature`              | `ux.view.logs-view`                                       | `product.feature.logs-page`          | `product`  | `realizes` | many-to-many | medium   |
-| `ux.view.realizes.product.feature`              | `ux.view.network-view`                                    | `product.feature.network-page`       | `product`  | `realizes` | many-to-many | medium   |
-| `ux.view.realizes.product.feature`              | `ux.view.overview-view`                                   | `product.feature.overview-page`      | `product`  | `realizes` | many-to-many | medium   |
-| `ux.view.realizes.product.feature`              | `ux.view.servers-view`                                    | `product.feature.servers-page`       | `product`  | `realizes` | many-to-many | medium   |
-| `ux.view.realizes.product.feature`              | `ux.view.storage-view`                                    | `product.feature.storage-page`       | `product`  | `realizes` | many-to-many | medium   |
-| `ux.view.realizes.product.feature`              | `ux.view.topology-view`                                   | `product.feature.topology-page`      | `product`  | `realizes` | many-to-many | medium   |
+| Relationship ID                                 | Source Node                                                                                                                | Dest Node                            | Dest Layer | Predicate  | Cardinality  | Strength |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ | ---------- | ---------- | ------------ | -------- |
+| `application.applicationservice.serves.ux.view` | `application.applicationservice.cluster-service`                                                                           | `ux.view.applications-view`          | `ux`       | `serves`   | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view` | `application.applicationservice.cluster-service`                                                                           | `ux.view.configuration-view`         | `ux`       | `serves`   | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view` | `application.applicationservice.cluster-service`                                                                           | `ux.view.containers-view`            | `ux`       | `serves`   | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view` | `application.applicationservice.cluster-service`                                                                           | `ux.view.logs-view`                  | `ux`       | `serves`   | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view` | `application.applicationservice.cluster-service`                                                                           | `ux.view.network-view`               | `ux`       | `serves`   | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view` | `application.applicationservice.cluster-service`                                                                           | `ux.view.overview-view`              | `ux`       | `serves`   | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view` | `application.applicationservice.cluster-service`                                                                           | `ux.view.servers-view`               | `ux`       | `serves`   | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view` | `application.applicationservice.cluster-service`                                                                           | `ux.view.storage-view`               | `ux`       | `serves`   | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view` | `application.applicationservice.cluster-service`                                                                           | `ux.view.topology-view`              | `ux`       | `serves`   | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view` | `application.applicationservice.docker-inventory-service`                                                                  | `ux.view.containers-view`            | `ux`       | `serves`   | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view` | `application.applicationservice.docker-inventory-service`                                                                  | `ux.view.network-view`               | `ux`       | `serves`   | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view` | `application.applicationservice.docker-inventory-service`                                                                  | `ux.view.storage-view`               | `ux`       | `serves`   | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view` | `application.applicationservice.logs-service`                                                                              | `ux.view.logs-view`                  | `ux`       | `serves`   | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view` | `application.applicationservice.network-service`                                                                           | `ux.view.network-view`               | `ux`       | `serves`   | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view` | `application.applicationservice.storage-service`                                                                           | `ux.view.storage-view`               | `ux`       | `serves`   | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view` | `application.applicationservice.topology-service`                                                                          | `ux.view.topology-view`              | `ux`       | `serves`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-applications`                                                                                    | `ux.view.applications-view`          | `ux`       | `maps-to`  | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-configuration`                                                                                   | `ux.view.configuration-view`         | `ux`       | `maps-to`  | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-containers`                                                                                      | `ux.view.containers-view`            | `ux`       | `maps-to`  | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-logs`                                                                                            | `ux.view.logs-view`                  | `ux`       | `maps-to`  | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-network`                                                                                         | `ux.view.network-view`               | `ux`       | `maps-to`  | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-overview`                                                                                        | `ux.view.overview-view`              | `ux`       | `maps-to`  | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-servers`                                                                                         | `ux.view.servers-view`               | `ux`       | `maps-to`  | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-storage`                                                                                         | `ux.view.storage-view`               | `ux`       | `maps-to`  | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-topology`                                                                                        | `ux.view.topology-view`              | `ux`       | `maps-to`  | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`       | `testing.testcasesketch.other-events-leaves-out-the-security-alerts-which-are-the-ips-detections`                          | `ux.subview.security-panel`          | `ux`       | `tests`    | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`       | `testing.testcasesketch.security-panel-does-not-name-a-client-with-no-ip-as-the-target-of-a-detection-with-no-destination` | `ux.subview.security-panel`          | `ux`       | `tests`    | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`       | `testing.testcasesketch.security-panel-names-each-end-of-a-detection-when-it-is-a-known-client`                            | `ux.subview.security-panel`          | `ux`       | `tests`    | many-to-many | medium   |
+| `ux.view.realizes.product.feature`              | `ux.view.applications-view`                                                                                                | `product.feature.applications-page`  | `product`  | `realizes` | many-to-many | medium   |
+| `ux.view.realizes.product.feature`              | `ux.view.configuration-view`                                                                                               | `product.feature.configuration-page` | `product`  | `realizes` | many-to-many | medium   |
+| `ux.view.realizes.product.feature`              | `ux.view.containers-view`                                                                                                  | `product.feature.containers-page`    | `product`  | `realizes` | many-to-many | medium   |
+| `ux.view.realizes.product.feature`              | `ux.view.logs-view`                                                                                                        | `product.feature.logs-page`          | `product`  | `realizes` | many-to-many | medium   |
+| `ux.view.realizes.product.feature`              | `ux.view.network-view`                                                                                                     | `product.feature.network-page`       | `product`  | `realizes` | many-to-many | medium   |
+| `ux.view.realizes.product.feature`              | `ux.view.overview-view`                                                                                                    | `product.feature.overview-page`      | `product`  | `realizes` | many-to-many | medium   |
+| `ux.view.realizes.product.feature`              | `ux.view.servers-view`                                                                                                     | `product.feature.servers-page`       | `product`  | `realizes` | many-to-many | medium   |
+| `ux.view.realizes.product.feature`              | `ux.view.storage-view`                                                                                                     | `product.feature.storage-page`       | `product`  | `realizes` | many-to-many | medium   |
+| `ux.view.realizes.product.feature`              | `ux.view.topology-view`                                                                                                    | `product.feature.topology-page`      | `product`  | `realizes` | many-to-many | medium   |
 
 ## Element Reference
 
@@ -255,6 +264,20 @@ One host's containers table.
 | ----------- | ------------------------- | ---------- | --------- |
 | intra-layer | `ux.view.containers-view` | `composes` | inbound   |
 
+### LAN map {#lan-map}
+
+**ID**: `ux.subview.lan-map`
+
+**Type**: `subview`
+
+Network view panel: a galaxy graph of the LAN from the UDM Pro. The UDM at the centre, a body per wired or Wi-Fi network, each client sized by its traffic and coloured by signal; IPS detections drawn from their source to the client they hit. A GraphInspector shows the selected node (#100).
+
+#### Relationships
+
+| Type        | Related Element        | Predicate  | Direction |
+| ----------- | ---------------------- | ---------- | --------- |
+| intra-layer | `ux.view.network-view` | `composes` | inbound   |
+
 ### NetworksTab {#networkstab}
 
 **ID**: `ux.subview.networks-tab`
@@ -268,6 +291,23 @@ Docker networks per host.
 | Type        | Related Element           | Predicate  | Direction |
 | ----------- | ------------------------- | ---------- | --------- |
 | intra-layer | `ux.view.containers-view` | `composes` | inbound   |
+
+### Security panel {#security-panel}
+
+**ID**: `ux.subview.security-panel`
+
+**Type**: `subview`
+
+Network view panel: the UDM's IPS detections and its recent network events (clients joining and leaving, device and VPN events), newest first (#100).
+
+#### Relationships
+
+| Type        | Related Element                                                                                                            | Predicate  | Direction |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `testing.testcasesketch.other-events-leaves-out-the-security-alerts-which-are-the-ips-detections`                          | `tests`    | inbound   |
+| inter-layer | `testing.testcasesketch.security-panel-does-not-name-a-client-with-no-ip-as-the-target-of-a-detection-with-no-destination` | `tests`    | inbound   |
+| inter-layer | `testing.testcasesketch.security-panel-names-each-end-of-a-detection-when-it-is-a-known-client`                            | `tests`    | inbound   |
+| intra-layer | `ux.view.network-view`                                                                                                     | `composes` | inbound   |
 
 ### VolumesTab {#volumestab}
 
@@ -453,7 +493,7 @@ OpenTelemetry log stream from Elasticsearch.
 
 **Type**: `view`
 
-WAN link and speedtest from the UDM, published services.
+WAN link and speedtest from the UDM, the LAN map of clients and IPS detections, the security panel, and published services.
 
 #### Attributes
 
@@ -467,9 +507,12 @@ WAN link and speedtest from the UDM, published services.
 | ----------- | --------------------------------------------------------- | ------------ | --------- |
 | inter-layer | `application.applicationservice.cluster-service`          | `serves`     | inbound   |
 | inter-layer | `application.applicationservice.docker-inventory-service` | `serves`     | inbound   |
+| inter-layer | `application.applicationservice.network-service`          | `serves`     | inbound   |
 | inter-layer | `navigation.route.cluster-network`                        | `maps-to`    | inbound   |
 | inter-layer | `product.feature.network-page`                            | `realizes`   | outbound  |
 | intra-layer | `ux.uxspec.homelab-monitoring`                            | `aggregates` | inbound   |
+| intra-layer | `ux.subview.lan-map`                                      | `composes`   | outbound  |
+| intra-layer | `ux.subview.security-panel`                               | `composes`   | outbound  |
 
 ### Overview view {#overview-view}
 
@@ -571,4 +614,4 @@ Layer-lanes graph from the internet through the edge, gateway, interfaces and ho
 
 ---
 
-Generated: 2026-12-01T18:48:49.078Z | Model Version: 0.1.0
+Generated: 2026-12-01T21:25:56.899Z | Model Version: 0.1.0
