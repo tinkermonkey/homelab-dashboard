@@ -190,7 +190,8 @@ export interface STATUS_DATA {
 // Alerts data
 export interface ALERTS_DATA {
   alerts: Alert[];
-  source?: 'alertmanager' | 'mock' | 'unavailable';
+  // 'none': no alert source is configured (SigNoz Alertmanager was retired)
+  source?: 'alertmanager' | 'none' | 'mock' | 'unavailable';
 }
 
 // Logs data — entries map onto the package LogStream/LogEntry shape on the client
@@ -205,7 +206,7 @@ export interface LogEntryDTO {
 
 export interface LOGS_DATA {
   entries: LogEntryDTO[];
-  source?: 'signoz' | 'unavailable';
+  source?: 'elasticsearch' | 'unavailable';
 }
 
 // Storage data — root filesystem capacity per host (from Metricbeat)

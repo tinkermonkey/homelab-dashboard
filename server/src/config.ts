@@ -12,10 +12,6 @@ export const config = {
   port: parseInt(process.env.PORT || '3001', 10),
   host: process.env.HOST || 'localhost',
 
-  // SigNoz
-  signozUrl: process.env.SIGNOZ_URL || 'http://localhost:4317',
-  signozApiToken: process.env.SIGNOZ_API_TOKEN || '',
-
   // ntopng — token auth via Authorization header
   ntopngUrl: process.env.NTOPNG_URL || 'http://localhost:3000',
   ntopngToken: process.env.NTOPNG_TOKEN || '',
@@ -26,7 +22,8 @@ export const config = {
   elastiflowPassword: process.env.ELASTIFLOW_PASSWORD || '',
 
   // homelab-data-mcp (phone-home repo) — MCP Streamable HTTP with a static
-  // bearer token. Source of UDM, container inventory and SigNoz log data.
+  // bearer token. Source of UDM, container inventory and
+  // OpenTelemetry log data (apm_query_logs, backed by Elasticsearch).
   homelabDataMcpUrl: process.env.HOMELAB_DATA_MCP_URL || 'http://localhost:3220/mcp/',
   homelabDataMcpToken: process.env.HOMELAB_DATA_MCP_TOKEN || '',
 

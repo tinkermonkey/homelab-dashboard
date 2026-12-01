@@ -1,6 +1,5 @@
 import type { LAB_DATA } from '@homelab/shared';
 import type { FastifyBaseLogger } from 'fastify';
-import { signozClient } from '../clients/signoz-client.js';
 import { ntopngClient } from '../clients/ntopng-client.js';
 import { elastiflowClient } from '../clients/elastiflow-client.js';
 import { metricbeatClient } from '../clients/metricbeat-client.js';
@@ -229,14 +228,8 @@ export async function transformMetrics(
     degraded.push('elastiflow');
   }
 
-  // Fetch active alerts from SigNoz for cluster.activeAlerts
-  try {
-    const alerts = await signozClient.getActiveAlerts();
-    result.cluster = { ...result.cluster, activeAlerts: alerts.length };
-  } catch (error) {
-    logger.error({ err: error }, 'Error fetching alerts for cluster stats');
-    degraded.push('signoz-alerts');
-  }
+  // No alert source is wired up (SigNoz Alertmanager was retired)
+  result.cluster = { ...result.cluster, activeAlerts: 0 };
 
   // Per-host container counts from the Metricbeat docker module (same ES source)
   let containerCounts: Record<string, number> = {};

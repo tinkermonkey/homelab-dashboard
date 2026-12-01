@@ -27,7 +27,7 @@ describe('useAPI - fetchJSON', () => {
         status: 206,
         json: async () => ({
           servers: [],
-          degraded: ['signoz', 'ntopng'],
+          degraded: ['udm', 'ntopng'],
         }),
       });
 
@@ -35,9 +35,9 @@ describe('useAPI - fetchJSON', () => {
 
       expect(result.data).toEqual({
         servers: [],
-        degraded: ['signoz', 'ntopng'],
+        degraded: ['udm', 'ntopng'],
       });
-      expect(result.degraded).toEqual(['signoz', 'ntopng']);
+      expect(result.degraded).toEqual(['udm', 'ntopng']);
     });
 
     it('parses JSON response correctly', async () => {
@@ -203,14 +203,14 @@ describe('useAPI - fetchJSON', () => {
         status: 206,
         json: async () => ({
           servers: [{ id: 'nyx', cpu: 50 }],
-          degraded: ['signoz'],
+          degraded: ['udm'],
         }),
       });
 
       const result = await fetchJSON<{ servers: unknown[]; degraded: string[] }>('/api/cluster');
 
       expect(result.data.servers).toBeDefined();
-      expect(result.degraded).toEqual(['signoz']);
+      expect(result.degraded).toEqual(['udm']);
     });
 
     it('sets degraded to undefined for 200 response', async () => {
@@ -231,13 +231,13 @@ describe('useAPI - fetchJSON', () => {
         status: 206,
         json: async () => ({
           data: {},
-          degraded: ['signoz', 'ntopng', 'elastiflow'],
+          degraded: ['udm', 'ntopng', 'elastiflow'],
         }),
       });
 
       const result = await fetchJSON<{ data: Record<string, never>; degraded: string[] }>('/api/cluster');
 
-      expect(result.degraded).toEqual(['signoz', 'ntopng', 'elastiflow']);
+      expect(result.degraded).toEqual(['udm', 'ntopng', 'elastiflow']);
     });
 
     it('handles empty degraded array', async () => {

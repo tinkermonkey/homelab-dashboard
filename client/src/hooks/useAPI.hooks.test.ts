@@ -266,6 +266,28 @@ describe('useAPI - React Query Hooks', () => {
       expect(console.warn).not.toHaveBeenCalled();
     });
 
+    it('returns no alerts with source none when no alert source is configured', async () => {
+      global.fetch = vi.fn().mockResolvedValue({
+        ok: true,
+        status: 200,
+        json: async () => ({
+          alerts: [],
+          source: 'none',
+        }),
+      });
+
+      const { result } = renderHook(() => useAPIModule.useAlerts(), {
+        wrapper: createQueryWrapper(),
+      });
+
+      await waitFor(() => {
+        expect(result.current.isSuccess).toBe(true);
+      });
+
+      expect(result.current.data).toEqual({ alerts: [], source: 'none' });
+      expect(console.warn).not.toHaveBeenCalled();
+    });
+
     it('handles alerts response where alerts field is not an array', async () => {
       global.fetch = vi.fn().mockResolvedValue({
         ok: true,
@@ -534,6 +556,37 @@ describe('useAPI - React Query Hooks', () => {
       expect(console.warn).toHaveBeenCalledWith(
         expect.stringContaining('Filtered 5 invalid alerts')
       );
+    });
+  });
+
+  describe('useLogs hook', () => {
+    it('returns entries and the elasticsearch source', async () => {
+      const entries = [
+        {
+          id: 't:s:2026-11-30T23:27:31.095Z',
+          timestamp: Date.parse('2026-11-30T23:27:31.095Z'),
+          level: 'INFO',
+          op: 'phone-home-homelab-data',
+          target: 'phone-home-homelab-data',
+          message: 'Processing request of type ListToolsRequest',
+        },
+      ];
+      global.fetch = vi.fn().mockResolvedValue({
+        ok: true,
+        status: 200,
+        json: async () => ({ entries, source: 'elasticsearch' }),
+      });
+
+      const { result } = renderHook(() => useAPIModule.useLogs(), {
+        wrapper: createQueryWrapper(),
+      });
+
+      await waitFor(() => {
+        expect(result.current.isSuccess).toBe(true);
+      });
+
+      expect(result.current.data?.source).toBe('elasticsearch');
+      expect(result.current.data?.entries).toEqual(entries);
     });
   });
 });
