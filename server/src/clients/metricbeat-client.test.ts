@@ -35,7 +35,7 @@ describe('MetricbeatClient', () => {
       expect(result).toEqual([25, 50]);
     });
 
-    it('treats null bucket values as 0', async () => {
+    it('keeps empty buckets as null so callers can tell no data from 0', async () => {
       global.fetch = vi.fn().mockResolvedValue({
         ok: true,
         json: async () => successAgg([{ key: 1000, value: null }]),
@@ -43,7 +43,7 @@ describe('MetricbeatClient', () => {
 
       const client = new MetricbeatClient('http://es:9200', 'elastic', 'pass');
       const result = await client.getCpuHistory('t5610');
-      expect(result).toEqual([0]);
+      expect(result).toEqual([null]);
     });
 
     it('queries metricbeat-* index with cpu metricset', async () => {
@@ -149,6 +149,64 @@ describe('MetricbeatClient', () => {
 
       const client = new MetricbeatClient('http://es:9200', 'elastic', 'pass');
       await expect(client.getLoadAverage('t5610')).rejects.toThrow(/No load data/);
+    });
+  });
+
+  describe('getHostSnapshot', () => {
+    it('returns the newest sample with memory, LAN IP and a short OS name', async () => {
+      global.fetch = vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          hits: { hits: [{ _source: {
+            '@timestamp': '2026-12-01T17:32:48.554Z',
+            host: { ip: ['fe80::1', '100.104.222.123', '192.168.4.74'], os: { name: 'Ubuntu', version: '24.04.5 LTS (Noble Numbat)' } },
+            system: { memory: { total: 100, actual: { used: { bytes: 40, pct: 0.4 } } } },
+          } }] },
+        }),
+      });
+      const client = new MetricbeatClient('http://es:9200', 'elastic', 'pass');
+      expect(await client.getHostSnapshot('t5610')).toEqual({
+        timestamp: '2026-12-01T17:32:48.554Z',
+        memTotalBytes: 100,
+        memUsedBytes: 40,
+        lanIp: '192.168.4.74',
+        os: 'Ubuntu 24.04',
+      });
+    });
+
+    it('returns null for a host that has never reported', async () => {
+      global.fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ hits: { hits: [] } }) });
+      const client = new MetricbeatClient('http://es:9200', 'elastic', 'pass');
+      expect(await client.getHostSnapshot('nope')).toBeNull();
+    });
+  });
+
+  describe('getInterfaceRates', () => {
+    const bucket = (key: string, seconds: number, inBytes: number, outBytes: number) => ({
+      key,
+      first: { value: 0 },
+      last: { value: seconds * 1000 },
+      inMin: { value: 0 }, inMax: { value: inBytes },
+      outMin: { value: 0 }, outMax: { value: outBytes },
+    });
+
+    it('turns counter deltas into Mbps and leaves out loopback, veth and macOS virtual interfaces', async () => {
+      global.fetch = vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ aggregations: { ifaces: { buckets: [
+          bucket('enp0s25', 100, 125_000_000, 12_500_000),
+          bucket('tailscale0', 100, 0, 0),
+          bucket('lo', 100, 999, 999),
+          bucket('veth0d5a516', 100, 999, 999),
+          bucket('utun3', 100, 999, 999),
+          bucket('awdl0', 100, 999, 999),
+        ] } } }),
+      });
+      const client = new MetricbeatClient('http://es:9200', 'elastic', 'pass');
+      expect(await client.getInterfaceRates('t5610')).toEqual([
+        { name: 'enp0s25', inMbps: 10, outMbps: 1 },
+        { name: 'tailscale0', inMbps: 0, outMbps: 0 },
+      ]);
     });
   });
 });

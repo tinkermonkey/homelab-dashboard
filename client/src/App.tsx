@@ -5,6 +5,7 @@ import '@tinkermonkey/heimdall-ui/css';
 import './styles/lab.css';
 import './styles/globals.css';
 import { Icon, Sidebar, Topbar, Statusbar } from '@tinkermonkey/heimdall-ui';
+import { timeAgo } from './utils/time';
 import { usePersistedState } from './utils/localStorage';
 import { useCluster, useStatus } from './hooks/useAPI';
 import { CommandPalette } from './components/shell/CommandPalette';
@@ -72,7 +73,6 @@ const AppContent: React.FC = () => {
   const [darkCanvas] = usePersistedState('darkCanvas', false);
   const [activeRoute, setActiveRoute] = usePersistedState('activeRoute', '/cluster/overview');
   const [density] = usePersistedState('density', 'regular');
-  const [showAlerts] = usePersistedState('showAlerts', true);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
 
   const { data: clusterData, isLoading, error, refetch } = useCluster();
@@ -123,7 +123,7 @@ const AppContent: React.FC = () => {
       isDegraded={false}
     />
   ) : clusterData ? (
-    <OverviewView data={clusterData} showAlerts={showAlerts} />
+    <OverviewView data={clusterData} onRefresh={() => refetch()} />
   ) : (
     <ErrorView
       title="No Data Available"
@@ -136,12 +136,9 @@ const AppContent: React.FC = () => {
   const hostCount = clusterData?.servers?.length ?? 0;
   const appCount = clusterData?.apps?.length ?? 0;
   const containerCount = clusterData?.servers?.reduce((sum, s) => sum + s.containers, 0) ?? 0;
-  const alertCount = clusterData?.cluster?.activeAlerts ?? 0;
-  const primaryAlert = (() => {
-    if (!clusterData?.servers?.length) return null;
-    const warnServer = clusterData.servers.find(s => s.status === 'warn');
-    return warnServer ? `${warnServer.id.toUpperCase()} MEM ${Math.round(warnServer.mem.v)}%` : null;
-  })();
+  // Hosts needing attention: offline, or over the CPU/memory warning thresholds
+  const attention = (clusterData?.servers ?? []).filter(s => s.status !== 'ok');
+  const esDegraded = (clusterData?.degraded ?? []).includes('metricbeat');
   const downMbps = statusData?.downMbps ?? 0;
   const upMbps = statusData?.upMbps ?? 0;
   const cpu = statusData?.cpu ?? 0;
@@ -220,14 +217,6 @@ const AppContent: React.FC = () => {
             </button>
             <button
               className="topbar-ico"
-              title="Alerts"
-              aria-label={alertCount > 0 ? `${alertCount} alerts` : 'No alerts'}
-            >
-              <Icon name="bell" size={15} />
-              {alertCount > 0 && <span className="ind" />}
-            </button>
-            <button
-              className="topbar-ico"
               title="Refresh"
               aria-label="Refresh"
               onClick={() => refetch()}
@@ -271,8 +260,8 @@ const AppContent: React.FC = () => {
         left={
           <div className="statusbar-group">
             <div className="sb-item">
-              <span className="pulse emerald xs" />
-              elasticsearch<strong className="strong">:9200</strong>
+              <span className={`pulse ${esDegraded ? 'amber' : 'emerald'} xs`} />
+              elasticsearch<strong className="strong">{esDegraded ? ' unavailable' : ''}</strong>
             </div>
             {hostCount > 0 && (
               <>
@@ -284,13 +273,12 @@ const AppContent: React.FC = () => {
                 </div>
               </>
             )}
-            {alertCount > 0 && (
+            {attention.length > 0 && (
               <>
                 <span className="sb-divider" />
                 <div className="sb-item">
                   <span className="pulse amber xs" />
-                  <strong className="strong">{alertCount}</strong> alert{alertCount !== 1 ? 's' : ''} open
-                  {primaryAlert && <>&ensp;·&ensp;<strong className="strong">{primaryAlert}</strong></>}
+                  {attention.map(s => `${s.id} ${s.status === 'offline' ? 'offline' : `cpu ${Math.round(s.cpu.v)}% mem ${Math.round(s.mem.v)}%`}`).join(' · ')}
                 </div>
               </>
             )}
@@ -320,7 +308,7 @@ const AppContent: React.FC = () => {
             )}
             <div className="sb-item">
               <Icon name="check" size={10} />
-              &ensp;synced&ensp;<strong className="strong">{clusterData?.cluster?.lastSync ?? '—'}</strong>
+              &ensp;synced&ensp;<strong className="strong">{timeAgo(clusterData?.cluster?.lastSync)}</strong>
             </div>
           </div>
         }

@@ -15,8 +15,9 @@ interface EsAggResponse {
 
 // Maps dashboard server ID → LAN IP for flow matching. Derived from the
 // authoritative SERVER_REGISTRY so it never drifts from the real host IPs.
-const SERVER_IP_MAP: Record<string, string> = Object.fromEntries(
-  SERVER_REGISTRY.map((s) => [s.id, s.ip]),
+// Every address a host's traffic shows up under at the UDM.
+const SERVER_IP_MAP: Record<string, string[]> = Object.fromEntries(
+  SERVER_REGISTRY.map((s) => [s.id, [s.ip, ...(s.flowIps ?? [])]]),
 );
 
 export class ElastiFlowClient {
@@ -43,8 +44,8 @@ export class ElastiFlowClient {
   // Returns 48 half-hour buckets of bytes/sec for a server (by LAN IP)
   // hostname here is the dashboard server ID (t5610/petit-cochon/hp7052)
   async getHostThroughput(hostname: string): Promise<number[]> {
-    const ip = SERVER_IP_MAP[hostname];
-    if (!ip) return [];
+    const ips = SERVER_IP_MAP[hostname];
+    if (!ips) return [];
 
     const now = Date.now();
     const start = now - 24 * 60 * 60 * 1000;
@@ -55,8 +56,8 @@ export class ElastiFlowClient {
       query: {
         bool: {
           should: [
-            { term: { 'source.ip': ip } },
-            { term: { 'destination.ip': ip } },
+            { terms: { 'source.ip': ips } },
+            { terms: { 'destination.ip': ips } },
           ],
           minimum_should_match: 1,
           filter: [{ range: { '@timestamp': { gte: start, lte: now } } }],

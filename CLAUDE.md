@@ -29,13 +29,19 @@ Browser SPA
   ├── App shell: titlebar / sidebar (256px) / topbar / statusbar
   └── Canvas area: routed views (Overview, Containers, Topology, + 7 more)
 
-Server (thin, to be built)
-  ├── Direct clients: ntopng, Elasticsearch (Metricbeat/ElastiFlow)
+Server (Fastify, server/src)
+  ├── Elasticsearch directly: Metricbeat (host CPU, memory, disk, interfaces,
+  │   OS, last seen) and ElastiFlow (per-host flow history)
   └── homelab-data-mcp (../phone-home) via MCP Streamable HTTP:
-      HOMELAB_DATA_MCP_URL + HOMELAB_DATA_MCP_TOKEN (server/src/clients/mcp-client.ts)
+      HOMELAB_DATA_MCP_URL + HOMELAB_DATA_MCP_TOKEN (server/src/clients/mcp-client.ts):
+      UDM Pro (WAN link, gateway, clients), Docker inventory, logs
 ```
 
-The Logs view reads OpenTelemetry logs from Elasticsearch through homelab-data-mcp's `apm_query_logs` tool (`/api/logs`, `source: 'elasticsearch'`). SigNoz was retired in 2026-12 and with it the only alert source (its Alertmanager): `/api/alerts` returns `{ alerts: [], source: 'none' }`, and `/api/status` and the cluster stats report zero alerts. The alert UI stays in place and shows nothing until a new alert source is wired up.
+The Logs view reads OpenTelemetry logs from Elasticsearch through homelab-data-mcp's `apm_query_logs` tool (`/api/logs`, `source: 'elasticsearch'`).
+
+### Data sources
+
+Every field the dashboard shows has a real source; a field without one is removed, not left at zero. The WAN figures come from the UDM Pro, the only place that sees all internet traffic (ntopng on t5610 only sees that host's own NIC, so the dashboard no longer reads it). The UDM keeps no history, so the server samples it every 10 s and keeps the last 30 minutes in memory. A host whose newest Metricbeat sample is more than 5 minutes old shows as offline. Applications are the containers in the Docker inventory. There is no alert source since SigNoz was retired in 2026-12 (`/api/alerts` is gone), and no power, temperature or GPU data.
 
 ## CSS Architecture (three-layer stack)
 
@@ -109,7 +115,6 @@ These must survive page reloads (localStorage or equivalent):
 - `sidebarCollapsed: boolean`
 - `darkCanvas: boolean` (default `false`)
 - `density: "compact" | "regular"`
-- `showAlerts: boolean`
 - Active route
 - Selected host in topology
 

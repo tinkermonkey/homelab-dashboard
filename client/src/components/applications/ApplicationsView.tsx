@@ -1,7 +1,6 @@
 import React from 'react';
-import { PageHeader, Chip, Button, AlertStrip } from '@tinkermonkey/heimdall-ui';
+import { PageHeader, Chip, AlertStrip } from '@tinkermonkey/heimdall-ui';
 import { useCluster } from '../../hooks/useAPI';
-import { Icon } from '@tinkermonkey/heimdall-ui';
 import { ErrorView } from '../shared/ErrorView';
 import { AppsPanel } from '../overview/AppsPanel';
 import { asEyebrow } from '../../utils/pageHeader';
@@ -25,18 +24,12 @@ export const ApplicationsView: React.FC = () => {
         eyebrow={asEyebrow(
           <span className="eyebrow-row">
             <Chip variant="cyan">services · {apps.length}</Chip>
-            <span className="mono-meta">scraped every 15 s</span>
+            <span className="mono-meta">polled every 15 s</span>
           </span>
         )}
         idChip={`/cluster/${(data?.cluster?.name ?? 'cluster').toLowerCase()}/apps`}
         title="Applications"
-        subtitle="Every service deployed across the cluster, by category."
-        actions={
-          <Button variant="primary" size="sm">
-            <Icon name="plus" size={13} />
-            New service
-          </Button>
-        }
+        subtitle="Every container running across the cluster, by host, from the Docker inventory."
       />
       {data?.degraded && data.degraded.length > 0 && (
         <AlertStrip

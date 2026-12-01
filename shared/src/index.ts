@@ -10,55 +10,45 @@ export interface MetricWithUnits extends Metric {
   unit: 'GB' | 'TB';
 }
 
-export interface GPUMetric extends Metric {
-  vram: string;
-  power: string;
-}
-
 export interface Server {
   id: string;
-  role: 'compute' | 'storage' | 'k8s' | 'gpu';
+  // What the host is for: the primary server, the network-services host, a workstation
+  role: 'compute' | 'network' | 'workstation';
   mark: string;
   hostname: string;
   ip: string;
-  model: string;
+  os: string; // operating system from Metricbeat host.os, e.g. "Ubuntu 24.04"
   uptime: string;
-  status: 'ok' | 'warn' | 'err';
+  // offline: no Metricbeat sample in the last few minutes
+  status: 'ok' | 'warn' | 'err' | 'offline';
+  lastSeen: string | null; // ISO time of the newest Metricbeat sample
   cpu: Metric;
   mem: MetricWithUnits;
   disk: MetricWithUnits;
   net: Metric & { down: string; up: string; unit: 'Mbps' };
-  gpu?: GPUMetric;
-  temp: string;
   load: string;
   containers: number;
 }
 
 export interface Gateway {
   isp: string;
-  plan: string;
   publicIp: string;
   hostname: string;
-  geo: string;
   status: 'online' | 'degraded' | 'offline';
   statusFor: string;
   asn: string;
-  wanIf: string;
   pingMs: number;
-  pingHist: number[];
-  jitterMs: number;
-  lossPct: number;
-  lossHist: number[];
   downMbps: number;
   upMbps: number;
+  // WAN throughput samples (Mbps) the server has taken from the UDM since it
+  // started, up to the last 30 minutes. The UDM API keeps no history.
   downHist: number[];
   upHist: number[];
-  egressTodayGB: number;
-  ingressTodayGB: number;
-  egressMonthTB: number;
-  blockedPct: number;
-  dnsResolved: number;
-  dnsBlocked: number;
+  // The UDM's own last speedtest
+  speedtestDownMbps?: number;
+  speedtestUpMbps?: number;
+  speedtestAt?: string; // ISO time
+  // Remote-user VPN on the UDM itself (the homelab's VPN is Tailscale, not this)
   vpnPeers: number;
   vpnPeersActive: number;
   // Optional fields populated when UDM is reachable (no extra API call)
@@ -70,23 +60,14 @@ export interface Gateway {
   clientsTotal?: number;
 }
 
+// An application is a container from the Docker inventory (list_containers).
 export interface App {
-  id: string;
-  host: 't5610' | 'petit-cochon' | 'hp7052' | 'austins-mac-mini';
-  cat: 'media' | 'iot' | 'ai' | 'storage' | 'dev' | 'obs' | 'net';
-  version: string;
+  id: string; // container name
+  host: string;
+  image: string;
+  version: string; // image tag
   state: 'running' | 'degraded' | 'failed' | 'stopped' | 'updating';
-  meta: string;
-}
-
-export type AlertSeverity = 'critical' | 'warning' | 'info';
-export type AlertState = 'active' | 'resolved';
-
-export interface Alert {
-  name: string;
-  severity: AlertSeverity;
-  state: AlertState;
-  labels: Record<string, string>;
+  meta: string; // Docker status, e.g. "Up 2 weeks"
 }
 
 export interface LAB_DATA {
@@ -94,13 +75,10 @@ export interface LAB_DATA {
     name: string;
     location: string;
     domain: string;
-    powerDraw: number;
-    powerAvg: number;
+    hostsOnline: number;
+    hostsTotal: number;
     uptimeDays: number;
     uptimeHours: number;
-    egressTodayGB: number;
-    egressDelta: number;
-    activeAlerts: number;
     lastSync: string;
   };
   servers: Server[];
@@ -133,7 +111,6 @@ export interface Container {
   size: string;
   cpu: number;
   mem: number;
-  gpu?: number;
 }
 
 export interface Network {
@@ -181,17 +158,8 @@ export interface STATUS_DATA {
   ping: number;
   downMbps: number;
   upMbps: number;
-  alertCount: number;
-  alertPrimary: string;
   degraded?: string[];
   source?: 'real' | 'mock';
-}
-
-// Alerts data
-export interface ALERTS_DATA {
-  alerts: Alert[];
-  // 'none': no alert source is configured (SigNoz Alertmanager was retired)
-  source?: 'alertmanager' | 'none' | 'mock' | 'unavailable';
 }
 
 // Logs data — entries map onto the package LogStream/LogEntry shape on the client

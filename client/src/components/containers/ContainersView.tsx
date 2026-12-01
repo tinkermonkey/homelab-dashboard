@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from "react";
-import { PageHeader, TabBar, FilterBar, Chip, Button, AlertStrip } from "@tinkermonkey/heimdall-ui";
+import { PageHeader, TabBar, FilterBar, Chip, AlertStrip } from "@tinkermonkey/heimdall-ui";
 import { useDocker, useCluster } from "../../hooks/useAPI";
-import { Icon } from "@tinkermonkey/heimdall-ui";
 import { ErrorView } from "../shared/ErrorView";
 import { ContainersTab } from "./ContainersTab";
 import { NetworksTab } from "./NetworksTab";
@@ -77,18 +76,6 @@ export const ContainersView: React.FC = () => {
         idChip={`/cluster/${(clusterData?.cluster?.name ?? 'cluster').toLowerCase()}/docker`}
         title="Containers"
         subtitle="Docker inventory aggregated across every host engine — state, health, ports, and mounts."
-        actions={
-          <div style={{ display: "flex", gap: 8 }}>
-            <Button variant="secondary" size="sm">
-              <Icon name="reload" size={13} />
-              Prune
-            </Button>
-            <Button variant="primary" size="sm">
-              <Icon name="plus" size={13} />
-              Deploy
-            </Button>
-          </div>
-        }
       />
 
       {degraded && degraded.length > 0 && (

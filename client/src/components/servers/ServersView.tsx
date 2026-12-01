@@ -1,48 +1,13 @@
-import React, { useMemo, useState, useCallback } from 'react';
+import React from 'react';
 import type { Server } from '@homelab/shared';
 import {
-  PageHeader, Panel, Table, ProgressBar, Chip, RowMenu, Button, ConfirmDialog, Toast, AlertStrip, Avatar,
+  PageHeader, Panel, Table, ProgressBar, Chip, AlertStrip, Avatar,
 } from '@tinkermonkey/heimdall-ui';
-import type { Column, RowMenuAction, StatusColor, ToastVariant } from '@tinkermonkey/heimdall-ui';
+import type { Column, StatusColor } from '@tinkermonkey/heimdall-ui';
 import { useCluster } from '../../hooks/useAPI';
-import { Icon } from '@tinkermonkey/heimdall-ui';
 import { ErrorView } from '../shared/ErrorView';
 import { asEyebrow } from '../../utils/pageHeader';
 import { ROLE_COLOR, cpuTone, memTone, diskTone } from '../../utils/hostUtils';
-
-const SRV_ACTIONS: RowMenuAction[] = [
-  { id: 'ssh', label: 'Open SSH' },
-  { id: 'metrics', label: 'Grafana metrics', icon: 'bar-chart' },
-  { id: 'reboot', label: 'Reboot' },
-  { type: 'separator' },
-  { id: 'drain', label: 'Drain & cordon', icon: 'slash', danger: true },
-];
-
-interface PendingAction {
-  actionId: 'reboot' | 'drain';
-  serverId: string;
-}
-
-interface ToastState {
-  title: string;
-  subtitle?: string;
-  variant: ToastVariant;
-}
-
-const CONFIRM_CONFIG: Record<PendingAction['actionId'], { title: string; message: (id: string) => string; confirmLabel: string; variant: 'primary' | 'danger' }> = {
-  reboot: {
-    title: 'Reboot server',
-    message: (id) => `Reboot "${id}"? All running containers on this host will be interrupted.`,
-    confirmLabel: 'Reboot',
-    variant: 'primary',
-  },
-  drain: {
-    title: 'Drain & cordon',
-    message: (id) => `Drain and cordon "${id}"? The host will be made unavailable for scheduling.`,
-    confirmLabel: 'Drain',
-    variant: 'danger',
-  },
-};
 
 function MetricBar({ percent, color }: { percent: number; color: StatusColor }) {
   return (
@@ -55,7 +20,7 @@ function MetricBar({ percent, color }: { percent: number; color: StatusColor }) 
   );
 }
 
-const STATIC_COLUMNS: Column<Server>[] = [
+const COLUMNS: Column<Server>[] = [
   {
     key: 'id',
     label: 'Host',
@@ -65,7 +30,7 @@ const STATIC_COLUMNS: Column<Server>[] = [
         <Avatar name={row.id.replace(/-/g, ' ')} color={ROLE_COLOR[row.role]} size="sm" shape="rounded" decorative />
         <div>
           <div className="cell-name">{row.id}</div>
-          <div className="cell-sub">{row.ip}</div>
+          <div className="cell-sub">{row.ip}{row.os ? ` · ${row.os}` : ''}</div>
         </div>
       </div>
     ),
@@ -80,58 +45,44 @@ const STATIC_COLUMNS: Column<Server>[] = [
     key: 'cpu',
     label: 'CPU',
     width: '16%',
-    render: (_v, row) => <MetricBar percent={row.cpu.v} color={cpuTone(row.cpu.v)} />,
+    render: (_v, row) => row.status === 'offline' ? <Offline row={row} /> : <MetricBar percent={row.cpu.v} color={cpuTone(row.cpu.v)} />,
   },
   {
     key: 'mem',
     label: 'Memory',
     width: '16%',
-    render: (_v, row) => <MetricBar percent={row.mem.v} color={memTone(row.mem.v)} />,
+    render: (_v, row) => row.status === 'offline' ? null : <MetricBar percent={row.mem.v} color={memTone(row.mem.v)} />,
   },
   {
     key: 'disk',
     label: 'Disk',
     width: '16%',
-    render: (_v, row) => <MetricBar percent={row.disk.v} color={diskTone(row.disk.v)} />,
+    render: (_v, row) => row.status === 'offline' ? null : <MetricBar percent={row.disk.v} color={diskTone(row.disk.v)} />,
   },
   {
     key: 'uptime',
     label: 'Uptime',
     width: '12%',
-    render: (v) => <span className="cell-mono">{String(v)}</span>,
+    render: (v) => <span className="cell-mono">{String(v) || '—'}</span>,
+  },
+  {
+    key: 'containers',
+    label: '',
+    width: '8%',
+    render: (v) => <span className="tag-pill" style={{ whiteSpace: 'nowrap' }}>{String(v)} ctr</span>,
   },
 ];
 
+function Offline({ row }: { row: Server }) {
+  return (
+    <span className="cell-sub">
+      offline{row.lastSeen ? ` · last seen ${new Date(row.lastSeen).toLocaleDateString()}` : ''}
+    </span>
+  );
+}
+
 export const ServersView: React.FC = () => {
   const { data, isLoading, error } = useCluster();
-  const [pendingAction, setPendingAction] = useState<PendingAction | null>(null);
-  const [toast, setToast] = useState<ToastState | null>(null);
-
-  const handleAction = useCallback((actionId: string, serverId: string) => {
-    if (actionId === 'reboot' || actionId === 'drain') {
-      setPendingAction({ actionId, serverId });
-    } else if (actionId === 'ssh') {
-      setToast({ title: 'SSH access not yet available', subtitle: 'Terminal access will be available once the backend is connected.', variant: 'info' });
-    } else if (actionId === 'metrics') {
-      setToast({ title: 'Grafana metrics not yet available', subtitle: 'Metrics dashboard integration not yet configured.', variant: 'info' });
-    }
-  }, []);
-
-  const columns = useMemo((): Column<Server>[] => [
-    ...STATIC_COLUMNS,
-    {
-      key: 'containers',
-      label: '',
-      width: '6%',
-      render: (v, row) => (
-        <div className="row" style={{ justifyContent: 'flex-end', gap: 8 }}>
-          <span className="tag-pill">{String(v)} ctr</span>
-          <RowMenu actions={SRV_ACTIONS} onAction={(actionId) => handleAction(actionId, row.id)} />
-        </div>
-      ),
-    },
-  ], [handleAction]);
-
   if (isLoading) return <div style={{ padding: 24 }}>Loading…</div>;
   if (error || !data) return (
     <ErrorView
@@ -141,8 +92,7 @@ export const ServersView: React.FC = () => {
   );
 
   const servers = data.servers ?? [];
-  const reachable = servers.filter(s => s.status !== 'err').length;
-  const confirm = pendingAction ? CONFIRM_CONFIG[pendingAction.actionId] : null;
+  const reachable = servers.filter(s => s.status !== 'offline').length;
 
   return (
     <>
@@ -150,18 +100,12 @@ export const ServersView: React.FC = () => {
         eyebrow={asEyebrow(
           <span className="eyebrow-row">
             <Chip variant="cyan">hosts · {servers.length}</Chip>
-            <span className="mono-meta">{reachable} reachable · polled 15 s</span>
+            <span className="mono-meta">{reachable} online · polled 15 s</span>
           </span>
         )}
         idChip={`/cluster/${(data?.cluster?.name ?? 'cluster').toLowerCase()}/servers`}
         title="Servers"
         subtitle={`Physical and virtual hosts in the ${data?.cluster?.name ?? 'homelab'} cluster.`}
-        actions={
-          <Button variant="secondary" size="sm">
-            <Icon name="plus" size={13} />
-            Add host
-          </Button>
-        }
       />
       {data?.degraded && data.degraded.length > 0 && (
         <AlertStrip
@@ -170,32 +114,8 @@ export const ServersView: React.FC = () => {
         />
       )}
       <Panel className="panel-flush">
-        <Table columns={columns} data={servers} rowKey="id" />
+        <Table columns={COLUMNS} data={servers} rowKey="id" />
       </Panel>
-      {confirm && pendingAction && (
-        <ConfirmDialog
-          isOpen
-          onClose={() => setPendingAction(null)}
-          onConfirm={() => {
-            setPendingAction(null);
-            setToast({ title: 'Backend not connected', subtitle: 'Server actions require the backend API to be running.', variant: 'warning' });
-          }}
-          title={confirm.title}
-          message={confirm.message(pendingAction.serverId)}
-          confirmLabel={confirm.confirmLabel}
-          variant={confirm.variant}
-        />
-      )}
-      {toast && (
-        <Toast
-          isOpen
-          onClose={() => setToast(null)}
-          title={toast.title}
-          subtitle={toast.subtitle}
-          variant={toast.variant}
-          duration={4000}
-        />
-      )}
     </>
   );
 };

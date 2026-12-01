@@ -1,33 +1,25 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
-import type { LAB_DATA, DOCKER_DATA, TOPOLOGY_DATA, STATUS_DATA, Alert, NETWORK_DATA } from '@homelab/shared';
+import type { LAB_DATA, DOCKER_DATA, TOPOLOGY_DATA, STATUS_DATA, NETWORK_DATA } from '@homelab/shared';
 import { registerRoutes } from './index.js';
 import { getCachedData, clearCache } from './cache.js';
 import { mcpClient } from './clients/mcp-client.js';
-import { ntopngClient } from './clients/ntopng-client.js';
 
 // Mock modules
-vi.mock('./mock-data.js', () => ({
-  getLabData: vi.fn(() => mockLabData),
-  getDockerData: vi.fn(() => mockDockerData),
-  getTopologyData: vi.fn(() => mockTopologyData),
-  getStatusData: vi.fn(() => mockStatusData),
-  getActiveAlerts: vi.fn(() => mockAlerts),
+vi.mock('./lab-data.js', () => ({
+  emptyLabData: vi.fn(() => mockLabData),
 }));
 
 vi.mock('./cache.js');
 vi.mock('./transformers/metrics-transformer.js');
 vi.mock('./transformers/mcp-transformer.js');
 vi.mock('./clients/mcp-client.js');
-vi.mock('./clients/ntopng-client.js');
 
 vi.mock('./config.js', () => ({
   config: {
     port: 3001,
     host: 'localhost',
-    ntopngUrl: 'http://ntopng:3000',
-    ntopngToken: '',
     elastiflowUrl: 'http://elastiflow:9200',
     elastiflowUser: 'elastic',
     elastiflowPassword: 'secret',
@@ -42,41 +34,25 @@ const mockLabData: LAB_DATA = {
     name: 'test-cluster',
     location: 'rack-01',
     domain: 'lab.local',
-    powerDraw: 412,
-    powerAvg: 404,
+    hostsOnline: 3,
+    hostsTotal: 4,
     uptimeDays: 127,
     uptimeHours: 4,
-    egressTodayGB: 48.3,
-    egressDelta: -12,
-    activeAlerts: 2,
-    lastSync: '2 min ago',
+    lastSync: '2026-12-01T12:00:00.000Z',
   },
   servers: [],
   gateway: {
     isp: 'ISP',
-    plan: 'Plan',
     publicIp: '1.1.1.1',
     hostname: 'gw.lab.local',
-    geo: 'US',
     status: 'online',
     statusFor: '127d',
     asn: '12345',
-    wanIf: 'eth0',
     pingMs: 0,
-    pingHist: [],
-    jitterMs: 0,
-    lossPct: 0,
-    lossHist: [],
     downMbps: 0,
     upMbps: 0,
     downHist: [],
     upHist: [],
-    egressTodayGB: 0,
-    ingressTodayGB: 0,
-    egressMonthTB: 0,
-    blockedPct: 0,
-    dnsResolved: 0,
-    dnsBlocked: 0,
     vpnPeers: 0,
     vpnPeersActive: 0,
   },
@@ -123,18 +99,7 @@ const mockStatusData: STATUS_DATA = {
   ping: 25,
   downMbps: 500,
   upMbps: 100,
-  alertCount: 2,
-  alertPrimary: 'HighCPU',
 };
-
-const mockAlerts: Alert[] = [
-  {
-    name: 'HighCPU',
-    severity: 'critical',
-    state: 'active',
-    labels: { alertname: 'HighCPU' },
-  },
-];
 
 describe('Server Routes', () => {
   let fastify: ReturnType<typeof Fastify>;
@@ -171,24 +136,37 @@ describe('Server Routes', () => {
       expect(JSON.parse(response.body)).toEqual(mockStatusData);
     });
 
-    it('reports zero alerts and does not mark alerts degraded', async () => {
+    it('reads WAN throughput and ping from the UDM', async () => {
       vi.mocked(getCachedData).mockImplementation(async (_key, _ttl, fetcher) => fetcher());
-      vi.mocked(ntopngClient.getWanInterfaceStats).mockResolvedValue({
-        downMbps: 500, upMbps: 100, downHist: [], upHist: [], egressTodayGB: 0,
-      });
       vi.mocked(mcpClient.callTool).mockResolvedValue({
-        result: [{ subsystem: 'wan', uptime_stats: { WAN: { latency_average: 12 } } }],
+        result: [{
+          subsystem: 'wan',
+          'rx_bytes-r': 62_500_000,
+          'tx_bytes-r': 12_500_000,
+          uptime_stats: { WAN: { latency_average: 12 } },
+        }],
       });
 
       const response = await fastify.inject({ method: 'GET', url: '/api/status' });
 
       expect(response.statusCode).toBe(200);
       const body = JSON.parse(response.body);
-      expect(body.alertCount).toBe(0);
-      expect(body.alertPrimary).toBe('');
       expect(body.degraded).toEqual([]);
       expect(body.downMbps).toBe(500);
+      expect(body.upMbps).toBe(100);
       expect(body.ping).toBe(12);
+      expect(body).not.toHaveProperty('alertCount');
+    });
+
+    it('marks the UDM degraded when its health call fails', async () => {
+      vi.mocked(getCachedData).mockImplementation(async (_key, _ttl, fetcher) => fetcher());
+      vi.mocked(mcpClient.callTool).mockRejectedValue(new Error('unreachable'));
+
+      const response = await fastify.inject({ method: 'GET', url: '/api/status' });
+
+      const body = JSON.parse(response.body);
+      expect(body.degraded).toEqual(['udm']);
+      expect(body.downMbps).toBe(0);
     });
 
     it('returns 500 when cache fails', async () => {
@@ -219,7 +197,7 @@ describe('Server Routes', () => {
     });
 
     it('returns cluster data with status 206 when degraded', async () => {
-      const clusterData = { ...mockLabData, degraded: ['ntopng'] };
+      const clusterData = { ...mockLabData, degraded: ['udm'] };
       vi.mocked(getCachedData).mockResolvedValue(clusterData);
 
       const response = await fastify.inject({
@@ -228,7 +206,7 @@ describe('Server Routes', () => {
       });
 
       expect(response.statusCode).toBe(206);
-      expect(JSON.parse(response.body).degraded).toEqual(['ntopng']);
+      expect(JSON.parse(response.body).degraded).toEqual(['udm']);
     });
 
     it('returns 500 when cache fails', async () => {
@@ -346,15 +324,9 @@ describe('Server Routes', () => {
   });
 
   describe('GET /api/alerts', () => {
-    it('returns no alerts with source none (no alert source configured)', async () => {
-      const response = await fastify.inject({
-        method: 'GET',
-        url: '/api/alerts',
-      });
-
-      expect(response.statusCode).toBe(200);
-      expect(JSON.parse(response.body)).toEqual({ alerts: [], source: 'none' });
-      expect(getCachedData).not.toHaveBeenCalled();
+    it('is gone: the homelab has no alert source since SigNoz was retired', async () => {
+      const response = await fastify.inject({ method: 'GET', url: '/api/alerts' });
+      expect(response.statusCode).toBe(404);
     });
   });
 
@@ -562,7 +534,7 @@ describe('Server Routes', () => {
     it('returns 206 when multiple services are degraded', async () => {
       const clusterData = {
         ...mockLabData,
-        degraded: ['udm', 'ntopng', 'elastiflow']
+        degraded: ['udm', 'metricbeat', 'elastiflow']
       };
       vi.mocked(getCachedData).mockResolvedValue(clusterData);
 

@@ -12,10 +12,6 @@ export const config = {
   port: parseInt(process.env.PORT || '3001', 10),
   host: process.env.HOST || 'localhost',
 
-  // ntopng — token auth via Authorization header
-  ntopngUrl: process.env.NTOPNG_URL || 'http://localhost:3000',
-  ntopngToken: process.env.NTOPNG_TOKEN || '',
-
   // ElastiFlow (Elasticsearch) — Basic auth
   elastiflowUrl: process.env.ELASTIFLOW_URL || 'http://localhost:9200',
   elastiflowUser: process.env.ELASTIFLOW_USER || '',

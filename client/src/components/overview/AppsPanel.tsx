@@ -7,17 +7,6 @@ interface AppsPanelProps {
   apps: App[];
 }
 
-const APP_CATS = [
-  { id: 'all', label: 'all' },
-  { id: 'media', label: 'media' },
-  { id: 'iot', label: 'iot' },
-  { id: 'ai', label: 'ai' },
-  { id: 'storage', label: 'storage' },
-  { id: 'dev', label: 'dev' },
-  { id: 'obs', label: 'observability' },
-  { id: 'net', label: 'network' },
-];
-
 const STATE_COLOR: Record<App['state'], 'emerald' | 'amber' | 'rose' | 'cyan' | 'neutral'> = {
   running: 'emerald',
   degraded: 'amber',
@@ -32,7 +21,7 @@ const COLUMNS: Column<AppRow>[] = [
   {
     key: 'id',
     label: 'Service',
-    width: '32%',
+    width: '24%',
     render: (_v, row) => (
       <div>
         <div className="cell-name">{row.id}</div>
@@ -47,21 +36,25 @@ const COLUMNS: Column<AppRow>[] = [
     render: (v) => <span className="cell-mono">{String(v)}</span>,
   },
   {
-    key: 'cat',
-    label: 'Category',
-    width: '16%',
-    render: (v) => <span className="tag-pill">{String(v)}</span>,
+    key: 'image',
+    label: 'Image',
+    width: '30%',
+    render: (v) => (
+      <span className="cell-mono" title={String(v)} style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        {String(v)}
+      </span>
+    ),
   },
   {
     key: 'version',
     label: 'Version',
-    width: '18%',
+    width: '14%',
     render: (v) => <VersionPill>{String(v)}</VersionPill>,
   },
   {
     key: 'state',
     label: 'State',
-    width: '20%',
+    width: '14%',
     render: (v) => {
       const state = v as App['state'];
       return <Chip variant={STATE_COLOR[state] ?? 'neutral'}>{state}</Chip>;
@@ -70,21 +63,21 @@ const COLUMNS: Column<AppRow>[] = [
 ];
 
 export const AppsPanel: React.FC<AppsPanelProps> = ({ apps }) => {
-  const [cat, setCat] = useState<string>('all');
+  const [hostId, setHostId] = useState<string>('all');
 
-  const tabs = useMemo(() =>
-    APP_CATS.map(c => ({
-      id: c.id,
-      label: c.label,
-      count: c.id === 'all' ? apps.length : apps.filter(a => a.cat === c.id).length,
-    })),
-    [apps],
-  );
+  // One tab per host that runs containers
+  const tabs = useMemo(() => {
+    const hosts = [...new Set(apps.map(a => a.host))].sort();
+    return [
+      { id: 'all', label: 'all', count: apps.length },
+      ...hosts.map(h => ({ id: h, label: h, count: apps.filter(a => a.host === h).length })),
+    ];
+  }, [apps]);
 
   const filtered = useMemo((): AppRow[] => {
-    const list = cat === 'all' ? apps : apps.filter(a => a.cat === cat);
-    return list.map(a => ({ ...a, _key: a.id }));
-  }, [apps, cat]);
+    const list = hostId === 'all' ? apps : apps.filter(a => a.host === hostId);
+    return list.map(a => ({ ...a, _key: `${a.host}/${a.id}` }));
+  }, [apps, hostId]);
 
   const running = apps.filter(a => a.state === 'running').length;
 
@@ -95,7 +88,7 @@ export const AppsPanel: React.FC<AppsPanelProps> = ({ apps }) => {
       subtitle={`${apps.length} services · ${running} running`}
     >
       <div style={{ padding: '8px 14px 0' }}>
-        <TabBar tabs={tabs} activeTabId={cat} onSelectTab={setCat} />
+        <TabBar tabs={tabs} activeTabId={hostId} onSelectTab={setHostId} />
       </div>
       <Table columns={COLUMNS} data={filtered} rowKey="_key" />
     </Panel>

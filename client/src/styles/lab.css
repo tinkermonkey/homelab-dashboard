@@ -520,7 +520,8 @@ body.dark-canvas .sev-badge.info { color: rgb(var(--semantic-cyan-fg)); }
 .srv-head__right .k { display: block; font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(var(--canvas-fg-3)); }
 .srv-head__right .v { font-size: 11.5px; font-weight: 500; color: rgb(var(--canvas-fg-1)); }
 .srv-body { padding: 6px 14px; }
-.srv-foot { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: rgb(var(--canvas-border)); border-top: 1px solid rgb(var(--canvas-border)); }
+.srv-body--offline { padding: 18px 14px; color: rgb(var(--canvas-fg-3)); font-size: 13px; }
+.srv-foot { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgb(var(--canvas-border)); border-top: 1px solid rgb(var(--canvas-border)); }
 .srv-foot > div { background: rgb(var(--canvas-bg-2)); padding: 9px 12px; display: flex; flex-direction: column; gap: 2px; }
 .srv-foot .k { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(var(--canvas-fg-3)); }
 .srv-foot .v { font-family: var(--font-mono); font-size: 11.5px; color: rgb(var(--canvas-fg-1)); }

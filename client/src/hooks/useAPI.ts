@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import type {
-  LAB_DATA, DOCKER_DATA, TOPOLOGY_DATA, STATUS_DATA, ALERTS_DATA, NETWORK_DATA, Alert,
+  LAB_DATA, DOCKER_DATA, TOPOLOGY_DATA, STATUS_DATA, NETWORK_DATA,
   LOGS_DATA, STORAGE_DATA,
 } from '@homelab/shared';
 
@@ -137,52 +137,6 @@ export function useNetwork() {
     refetchInterval: 30000,
     staleTime: 10000,
     gcTime: 15 * 60 * 1000,
-  });
-}
-
-// Alerts hook (5s polling)
-export function useAlerts() {
-  return useQuery({
-    queryKey: ['alerts'],
-    queryFn: async () => {
-      const response = await fetchJSON<ALERTS_DATA>(`${API_BASE}/alerts`);
-
-      // Runtime validation: ensure alerts is an array
-      if (!Array.isArray(response.data.alerts)) {
-        console.warn('Invalid alerts response: alerts field is not an array');
-        return {
-          alerts: [],
-          source: response.source as ALERTS_DATA['source'],
-        };
-      }
-
-      // Validate each alert has required fields
-      const validAlerts = response.data.alerts.filter(
-        (alert): alert is Alert =>
-          typeof alert === 'object' &&
-          alert !== null &&
-          typeof alert.name === 'string' &&
-          typeof alert.severity === 'string' &&
-          typeof alert.state === 'string' &&
-          typeof alert.labels === 'object' &&
-          alert.labels !== null &&
-          !Array.isArray(alert.labels)
-      );
-
-      if (validAlerts.length !== response.data.alerts.length) {
-        console.warn(
-          `Filtered ${response.data.alerts.length - validAlerts.length} invalid alerts`
-        );
-      }
-
-      return {
-        alerts: validAlerts,
-        source: response.source as ALERTS_DATA['source'],
-      };
-    },
-    refetchInterval: 5000,
-    staleTime: 2000,
-    gcTime: 5 * 60 * 1000,
   });
 }
 

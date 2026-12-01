@@ -45,18 +45,11 @@ describe('config', () => {
     expect(config).not.toHaveProperty('signozApiToken');
   });
 
-  it('reads ntopng token from environment', async () => {
-    process.env.NTOPNG_TOKEN = 'my-ntopng-token';
+  it('has no ntopng settings (the WAN comes from the UDM)', async () => {
     vi.resetModules();
     const { config } = await import('./config.js');
-    expect(config.ntopngToken).toBe('my-ntopng-token');
-  });
-
-  it('defaults ntopng token to empty string', async () => {
-    process.env.NTOPNG_TOKEN = '';
-    vi.resetModules();
-    const { config } = await import('./config.js');
-    expect(config.ntopngToken).toBe('');
+    expect(config).not.toHaveProperty('ntopngUrl');
+    expect(config).not.toHaveProperty('ntopngToken');
   });
 
   it('reads ElastiFlow credentials from environment', async () => {
@@ -101,8 +94,6 @@ describe('config', () => {
     const expectedKeys = [
       'port',
       'host',
-      'ntopngUrl',
-      'ntopngToken',
       'elastiflowUrl',
       'elastiflowUser',
       'elastiflowPassword',
