@@ -132,6 +132,8 @@ The phone-home control plane (chat endpoint, agent roster, `/v1/servers/.../tool
 
 When using browser automation (Playwright MCP or similar), save all screenshots to `.playwright-mcp/` or `screenshots/` — both are gitignored. Never save screenshots to the repo root.
 
+To see real data without local credentials, point the dev client's API proxy at the deployed dashboard: `API_PROXY_TARGET=http://192.168.0.72:8080 npm run dev --workspace=client`. Without it the proxy targets the local server on `localhost:3001`.
+
 ## Routes
 
 ```
