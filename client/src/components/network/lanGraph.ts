@@ -1,5 +1,6 @@
-import type { NETWORK_DATA, NetworkClient, IpsEvent } from '@homelab/shared';
+import type { NETWORK_DATA, NetworkClient } from '@homelab/shared';
 import type { GraphEdgeData, GraphNodeData, RelationshipLink } from '@tinkermonkey/heimdall-ui';
+import { timeAgo } from '../../utils/time';
 
 // The LAN as the UDM Pro sees it, for the galaxy layout: the UDM at the
 // centre, a body per wired or Wi-Fi network, each client orbiting its network
@@ -48,7 +49,18 @@ function fmtUptime(s: number): string {
 // Body area for a client. Traffic spans five orders of magnitude (a sensor's
 // kilobytes to a laptop's tens of gigabytes), so it is log-scaled: 1 below a
 // megabyte, +1 for each doubling above it.
-export const trafficWeight = (bytes: number) => 1 + Math.log2(1 + bytes / 1e6);
+// Rounded to half steps, so a client's size (and the layout) only changes
+// when its traffic grows by a good margin, not on every poll.
+export const trafficWeight = (bytes: number) => Math.round((1 + Math.log2(1 + bytes / 1e6)) * 2) / 2;
+
+// What the layout depends on: which nodes and edges there are, their weights,
+// colours and labels. Byte counters move on every poll; this mostly doesn't.
+export function layoutKey(graph: Pick<LanGraph, 'nodes' | 'edges'>): string {
+  return [
+    ...graph.nodes.map(n => `${n.id}|${n.weight ?? ''}|${n.domainColor ?? ''}|${n.label}`),
+    ...graph.edges.map(e => `${e.id}|${e.label ?? ''}`),
+  ].join('\n');
+}
 
 const networkId = (c: NetworkClient) => `net:${c.isWired ? 'wired' : 'wifi'}:${c.network || 'unknown'}`;
 const clientId = (c: NetworkClient) => `client:${c.mac || c.ip || c.hostname}`;
@@ -67,11 +79,18 @@ export function toLanGraph(data: Pick<NETWORK_DATA, 'clients' | 'ipsEvents' | 'g
 
   const clients = data.clients.list;
   const byIp = new Map(clients.filter(c => c.ip).map(c => [c.ip, c]));
-  const hits = new Map<string, IpsEvent[]>();
-  for (const e of data.ipsEvents) {
-    const target = byIp.get(e.dstIp);
-    const id = target ? clientId(target) : 'udm';
-    hits.set(id, [...(hits.get(id) ?? []), e]);
+  // Each end of a detection is a known client, or an outside address hung off
+  // the internet. A detection with no destination lands on the UDM. Inbound
+  // attacks run outside → client; a client calling a bad host runs client → outside.
+  const endpoint = (ip: string, missing: string) => {
+    if (!ip) return missing;
+    const c = byIp.get(ip);
+    return c ? clientId(c) : `ext:${ip}`;
+  };
+  const ends = data.ipsEvents.map(e => ({ e, from: endpoint(e.srcIp, 'ext:unknown'), to: endpoint(e.dstIp, 'udm') }));
+  const hits = new Map<string, number>();
+  for (const { from, to } of ends) {
+    for (const id of [from, to]) if (!id.startsWith('ext:')) hits.set(id, (hits.get(id) ?? 0) + 1);
   }
 
   add({
@@ -108,13 +127,13 @@ export function toLanGraph(data: Pick<NETWORK_DATA, 'clients' | 'ipsEvents' | 'g
 
     const id = clientId(c);
     const bytes = c.bytesTx + c.bytesRx;
-    const clientHits = hits.get(id) ?? [];
+    const clientHits = hits.get(id) ?? 0;
     add({
       id,
       kind: 'client',
       label: c.hostname,
-      description: clientHits.length > 0
-        ? `${clientHits.length} IPS detection${clientHits.length > 1 ? 's' : ''} against this client.`
+      description: clientHits > 0
+        ? `In ${clientHits} IPS detection${clientHits > 1 ? 's' : ''}.`
         : `${c.isWired ? 'Wired' : 'Wi-Fi'} client on ${c.network || 'an unknown network'}.`,
       metadata: {
         ip: c.ip || '—',
@@ -127,43 +146,41 @@ export function toLanGraph(data: Pick<NETWORK_DATA, 'clients' | 'ipsEvents' | 'g
       },
     }, {
       weight: trafficWeight(bytes),
-      domainColor: clientHits.length > 0 ? 'climate' : 'life',
+      domainColor: clientHits > 0 ? 'climate' : 'life',
     });
     contains(netId, id);
   }
 
-  if (data.ipsEvents.length > 0) {
+  if (ends.length > 0) {
     add({
       id: 'internet',
       kind: 'internet',
       label: 'Internet',
-      description: 'Where the IPS detections came from.',
-      metadata: { detections: String(data.ipsEvents.length) },
+      description: 'The outside addresses in the IPS detections.',
+      metadata: { detections: String(ends.length) },
     }, { domainColor: 'default' });
-    for (const e of data.ipsEvents) {
-      const srcId = `src:${e.srcIp || 'unknown'}`;
-      if (!details.has(srcId)) {
-        // Events come newest first, so the first one from a source is its latest
-        const fromSource = data.ipsEvents.filter(o => (o.srcIp || 'unknown') === (e.srcIp || 'unknown'));
+    // Events come newest first, so the first one an address is in is its latest
+    for (const { e, from, to } of ends) {
+      for (const id of [from, to]) {
+        if (!id.startsWith('ext:') || details.has(id)) continue;
+        const ip = id.slice(4);
+        const count = ends.filter(o => o.from === id || o.to === id).length;
         add({
-          id: srcId,
+          id,
           kind: 'source',
-          label: e.srcIp || 'unknown source',
+          label: ip === 'unknown' ? 'unknown address' : ip,
           description: e.message,
-          metadata: { detections: String(fromSource.length), last: e.timestamp },
-        }, { domainColor: 'climate', weight: 2 + fromSource.length });
-        contains('internet', srcId);
+          metadata: { detections: String(count), last: timeAgo(e.timestamp) },
+        }, { domainColor: 'climate', weight: 2 + count });
+        contains('internet', id);
       }
-
-      const target = byIp.get(e.dstIp);
-      const targetId = target ? clientId(target) : 'udm';
-      const edgeId = `ips:${srcId}->${targetId}`;
+      const edgeId = `ips:${from}->${to}`;
       if (!edges.some(x => x.id === edgeId)) {
-        const count = data.ipsEvents.filter(o => `src:${o.srcIp || 'unknown'}` === srcId && (byIp.get(o.dstIp) ? clientId(byIp.get(o.dstIp)!) : 'udm') === targetId).length;
+        const count = ends.filter(o => o.from === from && o.to === to).length;
         edges.push({
           id: edgeId,
-          sourceId: srcId,
-          targetId,
+          sourceId: from,
+          targetId: to,
           label: count > 1 ? `IPS ×${count}` : 'IPS',
           variant: 'hot',
           attributes: { rel: 'ips' },
@@ -187,7 +204,7 @@ export function lanRelationships(graph: LanGraph, nodeId: string): RelationshipL
       id: e.id,
       target: otherId,
       targetTitle: other.label,
-      predicate: ips ? (out ? `detected against${e.label ? ` · ${e.label}` : ''}` : `detection from${e.label ? ` · ${e.label}` : ''}`) : (out ? 'contains' : 'part of'),
+      predicate: ips ? `${out ? 'IPS detection to' : 'IPS detection from'}${e.label && e.label !== 'IPS' ? ` · ${e.label.replace('IPS ', '')}` : ''}` : (out ? 'contains' : 'part of'),
       direction: out ? 'out' : 'in',
     }];
   });

@@ -42,10 +42,16 @@ const PUB_COLS: Column<PublishedService>[] = [
 export const NetworkView: React.FC = () => {
   const { data: cluster, isLoading, error: clusterError } = useCluster();
   const { data: docker } = useDocker();
-  const { data: network } = useNetwork();
+  const { data: network, error: networkError } = useNetwork();
 
   const gw = cluster?.gateway;
-  const degraded = [...new Set([...(cluster?.degraded ?? []), ...(network?.degraded ?? [])])];
+  // A failed /api/network (500: homelab-data-mcp unreachable) hides the LAN map
+  // and security panels, so say so rather than leaving them silently missing.
+  const degraded = [...new Set([
+    ...(cluster?.degraded ?? []),
+    ...(network?.degraded ?? []),
+    ...(networkError && !network ? ['udm (LAN map and security events)'] : []),
+  ])];
   const clusterSlug = (cluster?.cluster?.name ?? 'cluster').toLowerCase();
 
   const published = useMemo((): PublishedService[] => {

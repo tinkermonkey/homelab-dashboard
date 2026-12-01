@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { transformNetworkData } from './network-transformer.js';
+import { transformNetworkData, toIso } from './network-transformer.js';
 import { mcpClient } from '../clients/mcp-client.js';
 import type { FastifyBaseLogger } from 'fastify';
 
@@ -259,5 +259,36 @@ describe('transformNetworkData', () => {
     expect(result.data.events).toEqual([]);
     expect(result.degraded).toContain('udm-ips');
     expect(result.degraded).toContain('udm-events');
+  });
+
+  it('reads null fields the tools return for wired and IP-less clients and events', async () => {
+    vi.mocked(mcpClient.callTool).mockImplementation(async (tool) => {
+      if (tool === 'udm_get_connected_clients') return { result: [
+        { hostname: null, ip: null, mac: 'aa:bb:cc:dd:ee:09', network: null, is_wired: true, signal_dbm: null, bytes_tx: null, bytes_rx: null, uptime_s: null, ap_mac: null },
+      ] };
+      if (tool === 'udm_get_ips_events') return { result: [
+        { timestamp: null, message: null, severity: null, src_ip: null, dst_ip: null, device: null, key: null, status: null },
+      ] };
+      if (tool === 'udm_get_events') return { result: [] };
+      return { result: [] };
+    });
+    const result = await transformNetworkData(mockLogger);
+    expect(result.data.clients.list[0]).toMatchObject({ hostname: 'Unknown', ip: '', bytesTx: 0, network: undefined, apMac: undefined });
+    expect(result.data.clients.list[0].signalDbm == null).toBe(true);
+    expect(result.data.ipsEvents[0]).toMatchObject({ timestamp: '', severity: 'info', srcIp: '', dstIp: '', message: '' });
+  });
+});
+
+describe('toIso', () => {
+  it('reads epoch milliseconds, epoch seconds and ISO strings', () => {
+    expect(toIso(1779580800000)).toBe('2026-05-24T00:00:00.000Z');
+    expect(toIso(1779580800)).toBe('2026-05-24T00:00:00.000Z');
+    expect(toIso('2026-05-24T00:00:00Z')).toBe('2026-05-24T00:00:00.000Z');
+  });
+
+  it('gives an empty string for a missing or unreadable time', () => {
+    expect(toIso(undefined)).toBe('');
+    expect(toIso('')).toBe('');
+    expect(toIso('not a date')).toBe('');
   });
 });

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { IpsEvent, NETWORK_DATA, NetworkClient } from '@homelab/shared';
-import { isStructural, lanRelationships, toLanGraph, trafficWeight } from './lanGraph';
+import { isStructural, lanRelationships, layoutKey, toLanGraph, trafficWeight } from './lanGraph';
 
 const client = (hostname: string, over: Partial<NetworkClient> = {}): NetworkClient => ({
   hostname, ip: '', mac: `mac-${hostname}`, isWired: true, bytesTx: 0, bytesRx: 0, uptimeS: 3600, network: 'Default', ...over,
@@ -38,8 +38,8 @@ describe('toLanGraph', () => {
       'udm > net:wifi:IoT',
       'net:wifi:IoT > client:mac-phone',
     ]);
-    // 40 MB of traffic, log-scaled: 1 + log2(41)
-    expect(g.nodes.find(n => n.id === 'client:mac-t5610')?.weight).toBeCloseTo(1 + Math.log2(41));
+    // 40 MB of traffic, log-scaled and rounded to half steps: 1 + log2(41) ≈ 6.36
+    expect(g.nodes.find(n => n.id === 'client:mac-t5610')?.weight).toBe(6.5);
     expect(trafficWeight(0)).toBe(1);
     expect(g.nodes.find(n => n.id === 'net:wifi:IoT')?.label).toBe('Wi-Fi · IoT');
     expect(g.details.get('client:mac-phone')?.metadata.signal).toBe('-60 dBm');
@@ -48,14 +48,32 @@ describe('toLanGraph', () => {
   });
 
   it('draws an IPS detection to the client it hit', () => {
-    const g = toLanGraph(data([t5610, phone], [ips('5.6.7.8', '192.168.4.74'), ips('5.6.7.8', '192.168.4.74'), ips('1.2.3.4', '10.9.9.9')]));
-    expect(g.edges.find(e => e.id === 'ips:src:5.6.7.8->client:mac-t5610')).toMatchObject({ label: 'IPS ×2', variant: 'hot' });
-    // An unknown target lands on the UDM
-    expect(g.edges.find(e => e.id === 'ips:src:1.2.3.4->udm')).toBeDefined();
-    expect(g.edges.find(e => e.id === 'contains:internet->src:5.6.7.8')).toBeDefined();
+    const g = toLanGraph(data([t5610, phone], [ips('5.6.7.8', '192.168.4.74'), ips('5.6.7.8', '192.168.4.74'), ips('1.2.3.4', '')]));
+    expect(g.edges.find(e => e.id === 'ips:ext:5.6.7.8->client:mac-t5610')).toMatchObject({ label: 'IPS ×2', variant: 'hot' });
+    // A detection with no destination lands on the UDM
+    expect(g.edges.find(e => e.id === 'ips:ext:1.2.3.4->udm')).toBeDefined();
+    expect(g.edges.find(e => e.id === 'contains:internet->ext:5.6.7.8')).toBeDefined();
     expect(g.nodes.find(n => n.id === 'client:mac-t5610')?.domainColor).toBe('climate');
     expect(g.nodes.find(n => n.id === 'client:mac-phone')?.domainColor).toBe('life');
-    expect(lanRelationships(g, 'client:mac-t5610').map(r => r.predicate)).toContain('detection from · IPS ×2');
+    expect(g.nodes.find(n => n.id === 'udm')?.domainColor).toBe('climate');
+    expect(lanRelationships(g, 'client:mac-t5610').map(r => r.predicate)).toContain('IPS detection from · ×2');
+  });
+
+  it('draws a detection a client sent from the client to the outside address', () => {
+    const g = toLanGraph(data([t5610, phone], [ips('192.168.0.55', '198.51.100.7')]));
+    expect(g.edges.find(e => e.id === 'ips:client:mac-phone->ext:198.51.100.7')).toBeDefined();
+    expect(g.nodes.find(n => n.id === 'client:mac-phone')?.domainColor).toBe('climate');
+    // The client stays in its network, not under the internet
+    expect(g.edges.some(e => e.targetId === 'client:mac-phone' && e.sourceId === 'internet')).toBe(false);
+    expect(g.nodes.find(n => n.id === 'udm')?.domainColor).toBe('software');
+  });
+
+  it('keeps the layout key when only byte counters move a little', () => {
+    const a = toLanGraph(data([{ ...t5610, bytesTx: 30_000_000 }]));
+    const b = toLanGraph(data([{ ...t5610, bytesTx: 30_100_000 }]));
+    expect(layoutKey(a)).toBe(layoutKey(b));
+    const c = toLanGraph(data([{ ...t5610, bytesTx: 300_000_000 }]));
+    expect(layoutKey(a)).not.toBe(layoutKey(c));
   });
 
   it('gives every node and edge a unique id', () => {

@@ -3,6 +3,7 @@ import { Chip, Panel, Table } from '@tinkermonkey/heimdall-ui';
 import type { Column } from '@tinkermonkey/heimdall-ui';
 import type { IpsEvent, NETWORK_DATA, NetworkEvent } from '@homelab/shared';
 import { timeAgo } from '../../utils/time';
+import { otherEvents } from './events';
 
 const SEVERITY_TONE: Record<IpsEvent['severity'], 'rose' | 'amber' | 'cyan'> = {
   critical: 'rose',
@@ -32,13 +33,18 @@ interface Props {
   data: Pick<NETWORK_DATA, 'clients' | 'ipsEvents' | 'gateway' | 'subsystems' | 'events'>;
 }
 
-// The UDM's IPS detections, with each target named when it is a known client,
+// The UDM's IPS detections, with each end named when it is a known client,
 // and its recent network events.
 export const SecurityPanel: React.FC<Props> = ({ data }) => {
   const ips = useMemo((): IpsRow[] => {
-    const names = new Map(data.clients.list.map(c => [c.ip, c.hostname]));
-    return data.ipsEvents.map(e => ({ ...e, target: names.get(e.dstIp) ?? (e.dstIp || '—') }));
+    const names = new Map(data.clients.list.filter(c => c.ip).map(c => [c.ip, c.hostname]));
+    return data.ipsEvents.map(e => ({
+      ...e,
+      srcIp: names.get(e.srcIp) ?? e.srcIp,
+      target: (e.dstIp && names.get(e.dstIp)) || e.dstIp || '—',
+    }));
   }, [data]);
+  const events = useMemo(() => otherEvents(data.events), [data.events]);
 
   return (
     <>
@@ -52,9 +58,9 @@ export const SecurityPanel: React.FC<Props> = ({ data }) => {
       <Panel
         className="panel-flush"
         title="Network events"
-        subtitle={`latest ${Math.min(EVENTS_SHOWN, data.events.length)} of ${data.events.length}: clients joining and leaving, devices, VPN`}
+        subtitle={`latest ${Math.min(EVENTS_SHOWN, events.length)} of ${events.length}: clients joining and leaving, devices, VPN`}
       >
-        <Table columns={EVENT_COLS} data={data.events.slice(0, EVENTS_SHOWN)} rowKey="id" emptyState="No recent network events." />
+        <Table columns={EVENT_COLS} data={events.slice(0, EVENTS_SHOWN)} rowKey="id" emptyState="No recent network events." />
       </Panel>
     </>
   );
