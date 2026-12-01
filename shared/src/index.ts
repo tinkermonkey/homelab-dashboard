@@ -259,6 +259,8 @@ export interface NetworkClient {
   bytesTx: number;
   bytesRx: number;
   uptimeS: number;
+  network?: string; // the UniFi network (VLAN) it is on, e.g. "Default"
+  apMac?: string; // the access point a wireless client is on
 }
 
 export interface IpsEvent {
@@ -276,6 +278,7 @@ export interface NetworkEvent {
   timestamp: string;
   type: 'create' | 'update' | 'delete' | 'run';
   subject: string;
+  category: string; // the UDM's alert category, e.g. CLIENT_DEVICES, VPN
 }
 
 export interface NETWORK_DATA {
@@ -285,6 +288,8 @@ export interface NETWORK_DATA {
     wired: number;
     wireless: number;
     topTalkers: NetworkClient[];
+    // Every connected client, busiest first
+    list: NetworkClient[];
   };
   gateway: {
     cpuPct: number;

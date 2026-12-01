@@ -27,6 +27,7 @@ describe('transformNetworkData', () => {
         gw_name: 'A Bigger Dream',
         uptime_stats: { WAN: { latency_average: 4 } },
         num_sta: 38,
+        'gw_system-stats': { cpu: '28.8', mem: '75.2', uptime: '148314' },
       },
       {
         subsystem: 'wlan',
@@ -54,34 +55,29 @@ describe('transformNetworkData', () => {
         status: 'ok',
         latency: 12,
       },
-      {
-        subsystem: 'gw_system-stats',
-        cpu: '28.8',
-        mem: '75.2',
-        uptime: '148314',
-      },
     ],
   };
 
   const clientsResponse = {
     result: [
-      { hostname: 't5610', ip: '192.168.0.117', mac: 'aa:bb:cc:dd:ee:01', is_wired: true, bytes_tx: 1000000, bytes_rx: 500000, uptime_s: 148314 },
-      { hostname: 'petit-cochon', ip: '192.168.0.245', mac: 'aa:bb:cc:dd:ee:02', is_wired: true, bytes_tx: 500000, bytes_rx: 250000, uptime_s: 86400 },
-      { hostname: 'iphone', ip: '192.168.0.55', mac: 'aa:bb:cc:dd:ee:03', is_wired: false, signal_dbm: -62, bytes_tx: 2000000, bytes_rx: 1000000, uptime_s: 3600 },
+      { hostname: 't5610', ip: '192.168.0.117', mac: 'aa:bb:cc:dd:ee:01', network: 'Default', is_wired: true, bytes_tx: 1000000, bytes_rx: 500000, uptime_s: 148314, ap_mac: null },
+      { hostname: 'petit-cochon', ip: '192.168.0.245', mac: 'aa:bb:cc:dd:ee:02', network: 'Default', is_wired: true, bytes_tx: 500000, bytes_rx: 250000, uptime_s: 86400, ap_mac: null },
+      { hostname: 'iphone', ip: '192.168.0.55', mac: 'aa:bb:cc:dd:ee:03', network: 'IoT', is_wired: false, signal_dbm: -62, bytes_tx: 2000000, bytes_rx: 1000000, uptime_s: 3600, ap_mac: 'f0:9f:c2:00:00:01' },
     ],
   };
 
   const ipsResponse = {
     result: [
-      { _id: 'ips1', datetime: '2026-05-24T00:00:00Z', category: 'ET SCAN', src_ip: '1.2.3.4', dst_ip: '192.168.0.1', msg: 'Port scan detected', priority: 2 },
-      { _id: 'ips2', datetime: '2026-05-24T00:01:00Z', category: 'Malicious IP', src_ip: '5.6.7.8', dst_ip: '192.168.0.117', msg: 'Known bad actor', priority: 1 },
+      // udm_get_ips_events: the v2 alert stream, epoch-ms timestamps
+      { timestamp: 1779580800000, message: 'Port scan detected', severity: 'medium', src_ip: '1.2.3.4', dst_ip: '192.168.0.1', device: 'A Bigger Dream', key: 'THREAT_DETECTED', status: 'OPEN' },
+      { timestamp: 1779580860000, message: 'Known bad actor', severity: 'high', src_ip: '5.6.7.8', dst_ip: '192.168.0.117', device: 'A Bigger Dream', key: 'THREAT_BLOCKED', status: 'OPEN' },
     ],
   };
 
   const eventsResponse = {
     result: [
-      { _id: 'evt1', datetime: '2026-05-24T01:00:00Z', key: 'EVT_AP_CONNECTED', msg: 'AP reconnected: hallway-ap' },
-      { _id: 'evt2', datetime: '2026-05-24T01:05:00Z', key: 'EVT_LU_Disconnected', msg: 'Client disconnected: ipad' },
+      { timestamp: 1779584400000, category: 'UNIFI_DEVICES', subcategory: 'x', key: 'DEVICE_CONNECTED', severity: 'info', message: 'AP reconnected: hallway-ap', status: 'OPEN' },
+      { timestamp: 1779584700000, category: 'CLIENT_DEVICES', subcategory: 'y', key: 'CLIENT_DISCONNECTED_WIRELESS', severity: 'info', message: 'Client disconnected: ipad', status: 'OPEN' },
     ],
   };
 
@@ -152,7 +148,7 @@ describe('transformNetworkData', () => {
     expect(www.latencyMs).toBe(12);
   });
 
-  it('extracts gateway CPU and mem from gw_system-stats', async () => {
+  it('extracts gateway CPU and mem from the wan subsystem\'s gw_system-stats', async () => {
     setupAllMocks();
     const result = await transformNetworkData(mockLogger);
     expect(result.data.gateway.cpuPct).toBe(28.8);
@@ -175,23 +171,44 @@ describe('transformNetworkData', () => {
     expect(result.data.clients.topTalkers[1].hostname).toBe('t5610');
   });
 
-  it('maps IPS event severity from priority', async () => {
+  it('lists every client busiest first, with its network and AP', async () => {
+    setupAllMocks();
+    const result = await transformNetworkData(mockLogger);
+    expect(result.data.clients.list.map(c => c.hostname)).toEqual(['iphone', 't5610', 'petit-cochon']);
+    expect(result.data.clients.list[0]).toMatchObject({ network: 'IoT', apMac: 'f0:9f:c2:00:00:01', isWired: false });
+    expect(result.data.clients.list[1].apMac).toBeUndefined();
+  });
+
+  it('reads IPS detections as the tool returns them', async () => {
     setupAllMocks();
     const result = await transformNetworkData(mockLogger);
     expect(result.data.ipsEvents).toHaveLength(2);
-    const critical = result.data.ipsEvents.find(e => e.id === 'ips2');
-    const warning = result.data.ipsEvents.find(e => e.id === 'ips1');
-    expect(critical?.severity).toBe('critical');  // priority 1
-    expect(warning?.severity).toBe('warning');     // priority 2
+    const [scan, bad] = result.data.ipsEvents;
+    expect(scan).toMatchObject({
+      timestamp: '2026-05-24T00:00:00.000Z',
+      severity: 'warning', // medium
+      category: 'THREAT_DETECTED',
+      srcIp: '1.2.3.4',
+      dstIp: '192.168.0.1',
+      message: 'Port scan detected',
+    });
+    expect(bad.severity).toBe('critical'); // high
+    // Stable ids, so React keys don't churn between polls
+    const again = await transformNetworkData(mockLogger);
+    expect(again.data.ipsEvents.map(e => e.id)).toEqual(result.data.ipsEvents.map(e => e.id));
   });
 
-  it('maps network event type from key pattern', async () => {
+  it('reads network events as the tool returns them', async () => {
     setupAllMocks();
     const result = await transformNetworkData(mockLogger);
-    const connected = result.data.events.find(e => e.id === 'evt1');
-    const disconnected = result.data.events.find(e => e.id === 'evt2');
-    expect(connected?.type).toBe('create');     // CONNECTED → create
-    expect(disconnected?.type).toBe('delete');  // Disconnected → delete
+    const [connected, disconnected] = result.data.events;
+    expect(connected).toMatchObject({
+      type: 'create',
+      subject: 'AP reconnected: hallway-ap',
+      category: 'UNIFI_DEVICES',
+      timestamp: '2026-05-24T01:00:00.000Z',
+    });
+    expect(disconnected.type).toBe('delete');
   });
 
   it('degrades udm-health independently when health call fails', async () => {
@@ -212,7 +229,7 @@ describe('transformNetworkData', () => {
     expect(result.data.subsystems).toEqual([]);
   });
 
-  it('degrades udm-ips gracefully when IPS returns 404 (site-slug bug)', async () => {
+  it('degrades udm-ips gracefully when the IPS call fails', async () => {
     setupAllMocks();
     vi.mocked(mcpClient.callTool).mockImplementation(async (tool) => {
       if (tool === 'udm_get_ips_events') throw new Error('HTTP 404');

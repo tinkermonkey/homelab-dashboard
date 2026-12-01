@@ -25,10 +25,8 @@ interface RawSubsystem {
   remote_user_num_inactive?: number;
   // WWW
   latency?: number;
-  // gw_system-stats
-  cpu?: string;
-  mem?: string;
-  uptime?: string;
+  // The gateway's own load, a field of the wan subsystem
+  'gw_system-stats'?: { cpu?: string; mem?: string; uptime?: string };
 }
 
 interface RawClient {
@@ -40,26 +38,44 @@ interface RawClient {
   bytes_tx?: number;
   bytes_rx?: number;
   uptime_s?: number;
+  network?: string;
+  ap_mac?: string;
 }
 
+// udm_get_ips_events and udm_get_events (homelab-data-mcp) read the UniFi v2
+// alert stream: timestamps are epoch milliseconds, severity a word.
 interface RawIpsEvent {
-  _id?: string;
-  datetime?: string;
-  timestamp?: string;
-  key?: string;
-  category?: string;
+  timestamp?: number | string;
+  message?: string;
+  severity?: string;
   src_ip?: string;
   dst_ip?: string;
-  msg?: string;
-  priority?: number;
+  device?: string;
+  key?: string;
+  status?: string;
 }
 
 interface RawNetworkEvent {
-  _id?: string;
-  datetime?: string;
-  timestamp?: string;
+  timestamp?: number | string;
+  category?: string;
+  subcategory?: string;
   key?: string;
-  msg?: string;
+  severity?: string;
+  message?: string;
+  status?: string;
+}
+
+// Epoch milliseconds (or seconds, or an ISO string) → ISO string
+export function toIso(ts: number | string | undefined): string {
+  if (ts == null || ts === '') return '';
+  if (typeof ts === 'number') return new Date(ts < 1e12 ? ts * 1000 : ts).toISOString();
+  const d = new Date(ts);
+  return Number.isNaN(d.getTime()) ? '' : d.toISOString();
+}
+
+// A stable id for an event that has none of its own
+function eventId(prefix: string, ...parts: Array<string | number | undefined>): string {
+  return `${prefix}:${parts.map(p => p ?? '').join('|')}`;
 }
 
 function toSubsystemStatus(status?: string): 'ok' | 'warn' | 'error' {
@@ -68,9 +84,10 @@ function toSubsystemStatus(status?: string): 'ok' | 'warn' | 'error' {
   return 'error';
 }
 
-function ipsPriority(priority?: number): IpsEvent['severity'] {
-  if (priority === 1) return 'critical';
-  if (priority === 2) return 'warning';
+export function ipsSeverity(severity?: string): IpsEvent['severity'] {
+  const s = (severity ?? '').toLowerCase();
+  if (s === 'high' || s === 'critical') return 'critical';
+  if (s === 'medium' || s === 'warning') return 'warning';
   return 'info';
 }
 
@@ -165,7 +182,7 @@ function buildClients(raw: RawClient[]): NETWORK_DATA['clients'] {
   const wired = raw.filter(c => c.is_wired).length;
   const wireless = raw.filter(c => !c.is_wired).length;
 
-  const topTalkers: NetworkClient[] = raw
+  const list: NetworkClient[] = raw
     .map(c => ({
       hostname: c.hostname || c.ip || 'Unknown',
       ip: c.ip ?? '',
@@ -175,11 +192,12 @@ function buildClients(raw: RawClient[]): NETWORK_DATA['clients'] {
       bytesTx: c.bytes_tx ?? 0,
       bytesRx: c.bytes_rx ?? 0,
       uptimeS: c.uptime_s ?? 0,
+      network: c.network ?? undefined,
+      apMac: c.ap_mac ?? undefined,
     }))
-    .sort((a, b) => (b.bytesTx + b.bytesRx) - (a.bytesTx + a.bytesRx))
-    .slice(0, 10);
+    .sort((a, b) => (b.bytesTx + b.bytesRx) - (a.bytesTx + a.bytesRx));
 
-  return { total: raw.length, wired, wireless, topTalkers };
+  return { total: raw.length, wired, wireless, topTalkers: list.slice(0, 10), list };
 }
 
 export async function transformNetworkData(
@@ -202,7 +220,7 @@ export async function transformNetworkData(
   if (healthResult.status === 'fulfilled') {
     const raw = (healthResult.value as { result?: RawSubsystem[] })?.result ?? [];
     subsystems = buildSubsystems(raw);
-    const gw = raw.find(s => s.subsystem === 'gw_system-stats');
+    const gw = raw.find(s => s.subsystem === 'wan')?.['gw_system-stats'];
     if (gw) {
       cpuPct = Math.round(parseFloat(gw.cpu ?? '0') * 10) / 10;
       memPct = Math.round(parseFloat(gw.mem ?? '0') * 10) / 10;
@@ -213,7 +231,7 @@ export async function transformNetworkData(
   }
 
   // Clients
-  let clients: NETWORK_DATA['clients'] = { total: 0, wired: 0, wireless: 0, topTalkers: [] };
+  let clients: NETWORK_DATA['clients'] = { total: 0, wired: 0, wireless: 0, topTalkers: [], list: [] };
 
   if (clientsResult.status === 'fulfilled') {
     const raw = (clientsResult.value as { result?: RawClient[] })?.result ?? [];
@@ -223,42 +241,43 @@ export async function transformNetworkData(
     degraded.push('udm-clients');
   }
 
-  // IPS events — expected to fail until homelab-data-mcp site-slug bug is resolved
+  // IPS detections
   const ipsEvents: IpsEvent[] = [];
 
   if (ipsResult.status === 'fulfilled') {
     const raw = (ipsResult.value as { result?: RawIpsEvent[] })?.result ?? [];
     for (const e of raw.slice(0, 50)) {
       ipsEvents.push({
-        id: e._id ?? `ips-${Math.random()}`,
-        timestamp: e.datetime ?? e.timestamp ?? new Date().toISOString(),
-        severity: ipsPriority(e.priority),
-        category: e.category ?? e.key ?? 'Unknown',
+        id: eventId('ips', e.timestamp, e.key, e.src_ip, e.dst_ip),
+        timestamp: toIso(e.timestamp),
+        severity: ipsSeverity(e.severity),
+        category: e.key ?? 'IPS',
         srcIp: e.src_ip ?? '',
         dstIp: e.dst_ip ?? '',
-        message: e.msg ?? '',
+        message: e.message ?? '',
       });
     }
   } else {
-    logger.warn({ err: ipsResult.reason }, 'UDM IPS events unavailable (site-slug bug expected)');
+    logger.warn({ err: ipsResult.reason }, 'UDM IPS events unavailable');
     degraded.push('udm-ips');
   }
 
-  // Network events — same bug
+  // Recent network events (the v2 alert stream)
   const events: NetworkEvent[] = [];
 
   if (eventsResult.status === 'fulfilled') {
     const raw = (eventsResult.value as { result?: RawNetworkEvent[] })?.result ?? [];
     for (const e of raw.slice(0, 50)) {
       events.push({
-        id: e._id ?? `evt-${Math.random()}`,
-        timestamp: e.datetime ?? e.timestamp ?? new Date().toISOString(),
+        id: eventId('evt', e.timestamp, e.key, e.message),
+        timestamp: toIso(e.timestamp),
         type: eventTypeFromKey(e.key),
-        subject: e.msg ?? e.key ?? 'Network event',
+        subject: e.message || e.key || 'Network event',
+        category: e.category ?? '',
       });
     }
   } else {
-    logger.warn({ err: eventsResult.reason }, 'UDM network events unavailable (site-slug bug expected)');
+    logger.warn({ err: eventsResult.reason }, 'UDM network events unavailable');
     degraded.push('udm-events');
   }
 
