@@ -41,7 +41,7 @@ The Logs view reads OpenTelemetry logs from Elasticsearch through homelab-data-m
 
 ### Data sources
 
-Every field the dashboard shows has a real source; a field without one is removed, not left at zero. The WAN figures come from the UDM Pro, the only place that sees all internet traffic (ntopng on t5610 only sees that host's own NIC, so the dashboard no longer reads it). The UDM keeps no history, so the server samples it every 10 s and keeps the last 30 minutes in memory. A host whose newest Metricbeat sample is more than 5 minutes old shows as offline. Applications are the containers in the Docker inventory. There is no alert source since SigNoz was retired in 2026-12 (`/api/alerts` is gone), and no power, temperature or GPU data.
+Every field the dashboard shows has a real source; a field without one is removed, not left at zero. The WAN figures come from the UDM Pro, the only place that sees all internet traffic (ntopng on t5610 only sees that host's own NIC, so the dashboard no longer reads it). The UDM keeps no history, so the server keeps the readings it takes while the dashboard is polled (at most one every 10 s, the last 30 minutes) in memory; with no dashboard open, nothing is sampled. A host whose newest Metricbeat sample is more than 5 minutes old shows as offline. Applications are the containers in the Docker inventory. There is no alert source since SigNoz was retired in 2026-12 (`/api/alerts` is gone), and no power, temperature or GPU data.
 
 ## CSS Architecture (three-layer stack)
 
