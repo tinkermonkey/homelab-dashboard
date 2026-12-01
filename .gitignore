@@ -10,3 +10,6 @@ build/
 .playwright-mcp/
 screenshots/
 .claude_prompt_*
+
+# Documentation Robotics: per-checkout spec reference and analyzer state (recreated by the CLI)
+/.dr/
