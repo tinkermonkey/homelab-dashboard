@@ -1,73 +1,58 @@
 import React, { useCallback, useMemo } from 'react';
 import {
-  GraphCanvas, GraphInspector, TopologyNode, PageHeader, Chip, Button, AlertStrip,
-  type GraphNodeData, type GraphEdgeData,
+  GraphCanvas, GraphInspector, TopologyNode, PageHeader, Chip, AlertStrip,
+  type GraphNodeData, type TopologyNodeStatus,
 } from '@tinkermonkey/heimdall-ui';
+import type { TopologyNode as TopoNode } from '@homelab/shared';
 import { usePersistedState } from '../../utils/localStorage';
 import { asEyebrow } from '../../utils/pageHeader';
+import { timeAgo } from '../../utils/time';
 import { useTopology, useCluster } from '../../hooks/useAPI';
-import { Icon } from '@tinkermonkey/heimdall-ui';
-import { getRoleColor } from '../../utils/hostUtils';
+import { LAYER_LABELS, LAYERING, relationshipsOf, toGraph } from './topologyGraph';
 import './TopologyView.css';
 
-const HOST_LAYOUT: Record<string, { x: number; y: number }> = {
-  nyx: { x: 600, y: 400 },
-  helios: { x: 750, y: 400 },
-  aether: { x: 900, y: 400 },
-  vega: { x: 1050, y: 400 },
+const STATUS: Record<TopoNode['status'], TopologyNodeStatus> = {
+  ok: 'ok',
+  warn: 'warning',
+  err: 'error',
+  offline: 'idle',
+  unknown: 'idle',
 };
 
-const NO_EDGES: GraphEdgeData[] = [];
+const LANE_OPTIONS = { orientation: 'horizontal' as const, intraLinks: 'none' as const, skipLayerRouting: 'gutter' as const };
 
 export const TopologyView: React.FC = () => {
   const [selectedId, setSelectedId] = usePersistedState<string>('selectedTopologyHost', '');
-  const { data: topologyData, isLoading, error } = useTopology();
+  const { data, isLoading, error } = useTopology();
   const { data: clusterData } = useCluster();
 
-  const serverMap = useMemo(() => {
-    const m: Record<string, { role: string }> = {};
-    clusterData?.servers.forEach(s => { m[s.id] = { role: s.role }; });
-    return m;
-  }, [clusterData?.servers]);
+  const byId = useMemo(() => new Map((data?.nodes ?? []).map(n => [n.id, n])), [data]);
+  const graph = useMemo(() => (data ? toGraph(data) : { nodes: [], edges: [] }), [data]);
 
-  const nodes = useMemo((): GraphNodeData[] => {
-    if (!topologyData) return [];
-    return topologyData.hosts.map(hid => ({
-      id: `host:${hid}`,
-      label: hid,
-      kind: 'host',
-      domainColor: getRoleColor(serverMap[hid]?.role ?? 'compute'),
-      x: HOST_LAYOUT[hid]?.x,
-      y: HOST_LAYOUT[hid]?.y,
-    }));
-  }, [topologyData, serverMap]);
-
-  const renderNode = useCallback((node: GraphNodeData) => {
-    const s = serverMap[node.label];
+  const renderNode = useCallback((node: GraphNodeData, selected: boolean) => {
+    const n = byId.get(node.id);
     return (
       <TopologyNode
         title={node.label}
-        nodeRole={s?.role ?? 'host'}
-        status="ok"
-        onSelect={() => setSelectedId(node.id)}
+        nodeRole={n ? (n.host && n.kind !== 'host' ? `${n.kind} · ${n.host}` : n.kind) : undefined}
+        status={n ? STATUS[n.status] : 'idle'}
+        selected={selected}
       />
     );
-  }, [serverMap, setSelectedId]);
+  }, [byId]);
 
-  const inspectorNode = useMemo(() => {
-    if (!topologyData || !selectedId.startsWith('host:')) return null;
-    const hid = selectedId.slice(5);
-    if (!topologyData.hosts.includes(hid)) return null;
-    const s = serverMap[hid];
-    return {
-      id: `${hid}.lab.local`,
-      title: hid,
-      kind: 'host' as const,
-      domain: getRoleColor(s?.role ?? 'compute'),
-      description: `${s?.role ?? 'host'} node`,
-      metadata: { role: s?.role ?? '—' },
-    };
-  }, [topologyData, selectedId, serverMap]);
+  const selected = byId.get(selectedId) ?? null;
+  const inspectorNode = selected ? {
+    id: selected.id,
+    title: selected.label,
+    kind: selected.kind,
+    description: selected.description,
+    metadata: { layer: LAYER_LABELS[selected.layer], status: selected.status, ...selected.metadata },
+  } : null;
+  const relationships = useMemo(
+    () => (data && selected ? relationshipsOf(data, selected.id) : []),
+    [data, selected],
+  );
 
   if (isLoading) {
     return (
@@ -77,62 +62,66 @@ export const TopologyView: React.FC = () => {
     );
   }
 
-  if (error || !topologyData) {
+  if (error || !data) {
     return (
       <div className="topology-view">
-        <PageHeader
-          eyebrow=""
-          title="Failed to load topology"
-          subtitle={error?.message ?? 'Unknown error'}
-        />
+        <PageHeader eyebrow="" title="Failed to load topology" subtitle={error?.message ?? 'Unknown error'} />
       </div>
     );
   }
 
-  const degraded = topologyData.degraded;
-  const dataSource = topologyData.source;
+  const unhealthy = data.nodes.filter(n => n.status === 'err' || n.status === 'warn' || (n.status === 'offline' && n.kind === 'host'));
 
   return (
     <div className="topology-view">
       <PageHeader
-        eyebrow={
-          asEyebrow(<span className="eyebrow-row">
-            <Chip variant="violet">topology · hosts</Chip>
-            <span className="mono-meta">{topologyData.hosts.length} hosts</span>
-          </span>)
-        }
+        eyebrow={asEyebrow(
+          <span className="eyebrow-row">
+            <Chip variant="violet">topology · {data.nodes.length} nodes</Chip>
+            <span className="mono-meta">{data.edges.length} links · built {timeAgo(data.generatedAt)}</span>
+          </span>,
+        )}
         idChip={`/cluster/${(clusterData?.cluster?.name ?? 'cluster').toLowerCase()}/topology`}
         title="Topology"
-        subtitle="Cluster hosts and their roles. Drag to pan, scroll to zoom, click a node to inspect."
-        actions={
-          <Button variant="secondary" size="sm">
-            <Icon name="reload" size={13} />
-            Re-layout
-          </Button>
-        }
+        subtitle="How traffic reaches the homelab, lane by lane: the internet, the Cloudflare tunnel and the tailnet, the UDM, each host's interfaces, the hosts, their apps, and where they send traffic. Line width is current throughput; colour is health."
       />
 
-      {degraded && degraded.length > 0 && (
+      {data.degraded && data.degraded.length > 0 && (
         <AlertStrip
-          alerts={[{ id: 'degradation', severity: 'warn', message: `Partial Data: ${degraded.join(', ')} are temporarily unavailable. Showing ${dataSource === 'mock' ? 'fabricated sample data' : 'cached data'}.` }]}
-          style={{ marginBottom: '24px' }}
+          alerts={[{ id: 'degradation', severity: 'warn', message: `Partial data: ${data.degraded.join(', ')} unavailable, so parts of the map are missing.` }]}
+          style={{ marginBottom: 16 }}
+        />
+      )}
+      {unhealthy.length > 0 && (
+        <AlertStrip
+          alerts={[{
+            id: 'unhealthy',
+            severity: unhealthy.some(n => n.status === 'err') ? 'error' : 'warn',
+            message: `Needs attention: ${unhealthy.map(n => `${n.label} (${n.status})`).join(', ')}`,
+          }]}
+          style={{ marginBottom: 16 }}
         />
       )}
 
       <div className="topology-container">
         <GraphCanvas
-          nodes={nodes}
-          edges={NO_EDGES}
+          nodes={graph.nodes}
+          edges={graph.edges}
+          layout="layer-lanes"
+          layering={LAYERING}
+          laneOptions={LANE_OPTIONS}
           selectedNodeId={selectedId}
           onNodeSelect={setSelectedId}
+          onBackgroundClick={() => setSelectedId('')}
           renderNode={renderNode}
-          layout="manual"
+          fitView
           className="graph-canvas-topology"
         />
         <GraphInspector
           node={inspectorNode}
-          relationships={[]}
+          relationships={relationships}
           onNodeSelect={setSelectedId}
+          emptyStateText="Select a node to see its health, traffic and connections."
           className="graph-inspector-topology"
         />
       </div>
