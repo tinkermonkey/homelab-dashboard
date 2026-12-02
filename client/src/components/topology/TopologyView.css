@@ -26,3 +26,23 @@
   border-radius: 0;
   overflow: auto;
 }
+
+/* Fullscreen (the toolbar's button) takes the container: fill the screen on the canvas colour */
+.topology-container:fullscreen {
+  height: 100vh;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+  background: rgb(var(--canvas-bg));
+}
+
+/* Phones: the inspector goes under the map */
+@media (max-width: 768px) {
+  .topology-container {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(420px, 65vh) auto;
+    height: auto;
+    min-height: 0;
+  }
+  .topology-container:fullscreen { grid-template-rows: 1fr auto; height: 100vh; }
+}

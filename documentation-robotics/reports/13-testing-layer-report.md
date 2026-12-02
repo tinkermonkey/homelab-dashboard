@@ -16,15 +16,15 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 197   |
+| Elements                  | 200   |
 | Intra-Layer Relationships | 0     |
-| Inter-Layer Relationships | 197   |
+| Inter-Layer Relationships | 199   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 197   |
+| Outbound Relationships    | 199   |
 
 **Cross-Layer References**:
 
-- **Downstream layers**: [API](./07-api-layer-report.md), [Application](./05-application-layer-report.md), [UX](./10-ux-layer-report.md)
+- **Downstream layers**: [API](./07-api-layer-report.md), [Application](./05-application-layer-report.md), [Navigation](./11-navigation-layer-report.md), [UX](./10-ux-layer-report.md)
 
 ## Intra-Layer Relationships
 
@@ -32,6 +32,9 @@ Test strategies, test cases, test data, and test coverage.
 
 | Element                                                                                                                             | Type             | Relationships |
 | ----------------------------------------------------------------------------------------------------------------------------------- | ---------------- | ------------- |
+| `testing.testcasesketch.app-shell-opens-the-command-palette-on-k-and-navigates-to-the-chosen-view`                                  | `testcasesketch` | 0             |
+| `testing.testcasesketch.app-shell-persists-the-sidebar-collapse-toggle`                                                             | `testcasesketch` | 0             |
+| `testing.testcasesketch.app-shell-renders-the-routed-view-inside-the-shell-with-the-cluster-as-its-title`                           | `testcasesketch` | 0             |
 | `testing.testcasesketch.build-topology-carries-the-wan-from-the-internet-to-the-gateway-with-its-throughput`                        | `testcasesketch` | 0             |
 | `testing.testcasesketch.build-topology-draws-each-host-nic-off-the-gateway-and-the-tailnet-interface-off-tailscale`                 | `testcasesketch` | 0             |
 | `testing.testcasesketch.build-topology-puts-every-node-on-a-layer-and-every-edge-between-known-nodes`                               | `testcasesketch` | 0             |
@@ -250,6 +253,7 @@ flowchart TB
   testing["Testing"]
   testing --> api
   testing --> application
+  testing --> navigation
   testing --> ux
   class testing current
 ```
@@ -258,6 +262,8 @@ flowchart TB
 
 | Relationship ID                                                 | Source Node                                                                                                                         | Dest Node                                                | Dest Layer    | Predicate | Cardinality  | Strength |
 | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ------------- | --------- | ------------ | -------- |
+| `testing.testcasesketch.tests.navigation.route`                 | `testing.testcasesketch.app-shell-opens-the-command-palette-on-k-and-navigates-to-the-chosen-view`                                  | `navigation.route.cluster-topology`                      | `navigation`  | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.navigation.route`                 | `testing.testcasesketch.app-shell-renders-the-routed-view-inside-the-shell-with-the-cluster-as-its-title`                           | `navigation.route.cluster-overview`                      | `navigation`  | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.build-topology-carries-the-wan-from-the-internet-to-the-gateway-with-its-throughput`                        | `application.applicationfunction.build-topology`         | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.build-topology-draws-each-host-nic-off-the-gateway-and-the-tailnet-interface-off-tailscale`                 | `application.applicationfunction.build-topology`         | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.build-topology-puts-every-node-on-a-layer-and-every-edge-between-known-nodes`                               | `application.applicationfunction.build-topology`         | `application` | `tests`   | many-to-many | medium   |
@@ -457,6 +463,54 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.wan-rates-returns-null-without-a-wan-subsystem-or-rates`                                                    | `application.applicationfunction.record-wan-sample`      | `application` | `tests`   | many-to-many | medium   |
 
 ## Element Reference
+
+### App shell &gt; opens the command palette on ⌘K and navigates to the chosen view {#app-shell-opens-the-command-palette-on-k-and-navigates-to-the-chosen-view}
+
+**ID**: `testing.testcasesketch.app-shell-opens-the-command-palette-on-k-and-navigates-to-the-chosen-view`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                     | Predicate | Direction |
+| ----------- | ----------------------------------- | --------- | --------- |
+| inter-layer | `navigation.route.cluster-topology` | `tests`   | outbound  |
+
+### App shell &gt; persists the sidebar collapse toggle {#app-shell-persists-the-sidebar-collapse-toggle}
+
+**ID**: `testing.testcasesketch.app-shell-persists-the-sidebar-collapse-toggle`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+### App shell &gt; renders the routed view inside the shell with the cluster as its title {#app-shell-renders-the-routed-view-inside-the-shell-with-the-cluster-as-its-title}
+
+**ID**: `testing.testcasesketch.app-shell-renders-the-routed-view-inside-the-shell-with-the-cluster-as-its-title`
+
+**Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                     | Predicate | Direction |
+| ----------- | ----------------------------------- | --------- | --------- |
+| inter-layer | `navigation.route.cluster-overview` | `tests`   | outbound  |
 
 ### buildTopology &gt; carries the WAN from the internet to the gateway with its throughput {#buildtopology-carries-the-wan-from-the-internet-to-the-gateway-with-its-throughput}
 
@@ -4010,4 +4064,4 @@ Given clients on two networks, one wired and one Wi-Fi, the graph has the UDM, o
 
 ---
 
-Generated: 2026-12-01T21:25:56.899Z | Model Version: 0.1.0
+Generated: 2026-12-02T11:02:06.089Z | Model Version: 0.1.0

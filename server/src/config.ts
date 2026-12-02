@@ -30,7 +30,7 @@ export const config = {
 
   // Cluster identity (shown in dashboard chrome)
   clusterName: process.env.CLUSTER_NAME || 'Homelab',
-  clusterLocation: process.env.CLUSTER_LOCATION || 'rack-01 · basement',
+  clusterLocation: process.env.CLUSTER_LOCATION || '',
   clusterDomain: process.env.CLUSTER_DOMAIN || 'local',
 
   // Logging

@@ -4,11 +4,10 @@ import '@tinkermonkey/heimdall-ui/fonts';
 import '@tinkermonkey/heimdall-ui/css';
 import './styles/lab.css';
 import './styles/globals.css';
-import { Icon, Sidebar, Topbar, Statusbar } from '@tinkermonkey/heimdall-ui';
+import { Button, CommandPalette, Icon, PageHeader, ShellLayout, type Command } from '@tinkermonkey/heimdall-ui';
 import { timeAgo } from './utils/time';
 import { usePersistedState } from './utils/localStorage';
 import { useCluster, useStatus } from './hooks/useAPI';
-import { CommandPalette } from './components/shell/CommandPalette';
 import { NAV_TREE, PATH_TO_NAV_ID, NAV_ID_TO_PATH } from './components/shell/sidebarNav';
 import { OverviewView } from './components/overview/OverviewView';
 import { ContainersView } from './components/containers/ContainersView';
@@ -57,14 +56,6 @@ function resolveNavPath(id: string): string {
   return '/cluster/overview';
 }
 
-const PALETTE_COMMANDS = NAV_TREE.map(item => ({
-  id: item.id,
-  label: item.label,
-  path: NAV_ID_TO_PATH[item.id] ?? '/cluster/overview',
-  icon: item.icon,
-  category: 'Navigation',
-}));
-
 const AppContent: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -86,10 +77,19 @@ const AppContent: React.FC = () => {
     [clusterData],
   );
 
-  const crumbs = useMemo(() => {
-    const parts = activeNavId.split('/').filter(Boolean);
-    return ['/', 'cluster', clusterName, ...parts.map(s => s.toLowerCase())];
-  }, [activeNavId, clusterName]);
+  const activeLabel = NAV_TREE.find(item => item.id === activeNavId)?.label ?? 'Overview';
+  const breadcrumbs = useMemo(
+    () => [{ label: clusterName }, { label: activeLabel }],
+    [clusterName, activeLabel],
+  );
+
+  const paletteCommands: Command[] = useMemo(() => NAV_TREE.map(item => ({
+    id: item.id,
+    label: item.label,
+    icon: item.icon,
+    group: 'Go to',
+    onSelect: () => navigate(NAV_ID_TO_PATH[item.id] ?? '/cluster/overview'),
+  })), [navigate]);
 
   useEffect(() => {
     document.body.classList.toggle('dark-canvas', darkCanvas);
@@ -108,15 +108,15 @@ const AppContent: React.FC = () => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault();
         setCommandPaletteOpen(true);
-      } else if (e.key === 'Escape' && commandPaletteOpen) {
-        setCommandPaletteOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [commandPaletteOpen]);
+  }, []);
 
-  const overviewContent = isLoading ? null : error ? (
+  const overviewContent = isLoading ? (
+    <PageHeader eyebrow="" title="Loading overview…" />
+  ) : error ? (
     <ErrorView
       title="Failed to Load Overview"
       message="Could not fetch cluster data. Please try again in a moment."
@@ -144,176 +144,113 @@ const AppContent: React.FC = () => {
   const cpu = statusData?.cpu ?? 0;
   const ping = statusData?.ping ?? 0;
 
-  return (
-    <div className="desktop">
-      <div className="app-shell">
-
-        {/* Sidebar — package component, wrapped with brand row + footer */}
-        <aside className={`shell-rail${sidebarCollapsed ? ' collapsed' : ''}`}>
-          <div className="brand-row">
-            <span className="brand-mark"><i /></span>
-            <div className="brand-name">
-              {clusterName}
-              <span>{clusterData?.cluster?.domain || 'cluster'}</span>
-            </div>
-            <button
-              className="rail-collapse"
-              onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-              aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            >
-              <Icon name={sidebarCollapsed ? 'chevronRight' : 'chevronLeft'} size={11} />
-            </button>
-          </div>
-
-          <Sidebar
-            sections={navSections}
-            activeItemId={activeNavId}
-            collapsed={sidebarCollapsed}
-            onSelectItem={(id) => navigate(resolveNavPath(id))}
-          />
-
-          <div className="rail-footer">
-            <div className="rail-user">
-              <span className="avatar">YN</span>
-              <div className="rail-user-info">
-                <div className="n">you</div>
-                <div className="e">ssh · main</div>
-              </div>
-            </div>
-          </div>
-        </aside>
-
-        <div className="workspace">
-          {/* Topbar — package component; all chrome passed as children */}
-          <Topbar>
-            <button
-              className="topbar-ico"
-              title="Toggle sidebar"
-              aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-              onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-            >
-              <Icon name={sidebarCollapsed ? 'chevronRight' : 'chevronLeft'} size={14} />
-            </button>
-            <button className="ws-chip">
-              <span className="ws-chip-dot" />
-              <span>{clusterName}</span>
-              <Icon name="chevronDown" size={11} />
-            </button>
-            <div className="crumbs">
-              {crumbs.map((c, i) => (
-                <React.Fragment key={i}>
-                  {i > 0 && i !== 1 && <span className="sep">/</span>}
-                  {i === 0
-                    ? <span className="sep">{c}</span>
-                    : <span className={i === crumbs.length - 1 ? 'last' : ''}>{c}</span>
-                  }
-                </React.Fragment>
-              ))}
-            </div>
-            <button className="topbar-palette" onClick={() => setCommandPaletteOpen(true)}>
-              <Icon name="search" size={13} />
-              <span className="label">Search hosts, containers, apps… or run a command</span>
-              <span className="kbd">⌘K</span>
-            </button>
-            <button
-              className="topbar-ico"
-              title="Refresh"
-              aria-label="Refresh"
-              onClick={() => refetch()}
-            >
-              <Icon name="reload" size={15} />
-            </button>
-            <span className="env-pill">
-              <span className="dot" />
-              main
-            </span>
-          </Topbar>
-
-          <main className="canvas-area">
-            <div className="canvas-inner">
-              <CommandPalette
-                isOpen={commandPaletteOpen}
-                onClose={() => setCommandPaletteOpen(false)}
-                commands={PALETTE_COMMANDS}
-              />
-              <Routes>
-                <Route path="/" element={<Navigate to={activeRoute} replace />} />
-                <Route path="/cluster/overview" element={overviewContent} />
-                <Route path="/cluster/containers" element={<ContainersView />} />
-                <Route path="/cluster/topology" element={<TopologyView />} />
-                <Route path="/cluster/servers" element={<ServersView />} />
-                <Route path="/cluster/network" element={<NetworkView />} />
-                <Route path="/cluster/applications" element={<ApplicationsView />} />
-                <Route path="/cluster/storage" element={<StorageView />} />
-                <Route path="/cluster/logs" element={<LogsView />} />
-                <Route path="/cluster/configuration" element={<SettingsView />} />
-                <Route path="/cluster/apps" element={<Navigate to="/cluster/applications" replace />} />
-                <Route path="/cluster/settings" element={<Navigate to="/cluster/configuration" replace />} />
-              </Routes>
-            </div>
-          </main>
-        </div>
+  const statusLeft = (
+    <div className="statusbar-group">
+      <div className="sb-item">
+        <span className={`pulse ${esDegraded ? 'amber' : 'emerald'} xs`} />
+        elasticsearch<strong className="strong">{esDegraded ? ' unavailable' : ''}</strong>
       </div>
-
-      {/* Statusbar — package component with left/right content slots */}
-      <Statusbar
-        left={
-          <div className="statusbar-group">
-            <div className="sb-item">
-              <span className={`pulse ${esDegraded ? 'amber' : 'emerald'} xs`} />
-              elasticsearch<strong className="strong">{esDegraded ? ' unavailable' : ''}</strong>
-            </div>
-            {hostCount > 0 && (
-              <>
-                <span className="sb-divider" />
-                <div className="sb-item">
-                  <strong className="strong">{hostCount}</strong> host{hostCount !== 1 ? 's' : ''}&ensp;·&ensp;
-                  <strong className="strong">{appCount}</strong> app{appCount !== 1 ? 's' : ''}&ensp;·&ensp;
-                  <strong className="strong">{containerCount}</strong> container{containerCount !== 1 ? 's' : ''}
-                </div>
-              </>
-            )}
-            {attention.length > 0 && (
-              <>
-                <span className="sb-divider" />
-                <div className="sb-item">
-                  <span className="pulse amber xs" />
-                  {attention.map(s => `${s.id} ${s.status === 'offline' ? 'offline' : `cpu ${Math.round(s.cpu.v)}% mem ${Math.round(s.mem.v)}%`}`).join(' · ')}
-                </div>
-              </>
-            )}
+      {hostCount > 0 && (
+        <>
+          <span className="sb-divider" />
+          <div className="sb-item">
+            <strong className="strong">{hostCount}</strong> host{hostCount !== 1 ? 's' : ''}&ensp;·&ensp;
+            <strong className="strong">{appCount}</strong> app{appCount !== 1 ? 's' : ''}&ensp;·&ensp;
+            <strong className="strong">{containerCount}</strong> container{containerCount !== 1 ? 's' : ''}
           </div>
-        }
-        right={
-          <div className="statusbar-group">
-            {statusError ? (
-              <>
-                <div className="sb-item">
-                  <span className="pulse amber xs" />
-                  status unavailable
-                </div>
-                <span className="sb-divider" />
-              </>
-            ) : (
-              <>
-                <div className="sb-item">ping&ensp;<strong className="strong">{ping} ms</strong></div>
-                <span className="sb-divider" />
-                <div className="sb-item">
-                  ↓&ensp;<strong className="strong">{downMbps}</strong>&ensp;↑&ensp;<strong className="strong">{upMbps}</strong>&ensp;Mbps
-                </div>
-                <span className="sb-divider" />
-                <div className="sb-item">cluster cpu&ensp;<strong className="strong">{cpu}%</strong></div>
-                <span className="sb-divider" />
-              </>
-            )}
-            <div className="sb-item">
-              <Icon name="check" size={10} />
-              &ensp;synced&ensp;<strong className="strong">{timeAgo(clusterData?.cluster?.lastSync)}</strong>
-            </div>
+        </>
+      )}
+      {attention.length > 0 && (
+        <>
+          <span className="sb-divider" />
+          <div className="sb-item">
+            <span className="pulse amber xs" />
+            {attention.map(s => `${s.id} ${s.status === 'offline' ? 'offline' : `cpu ${Math.round(s.cpu.v)}% mem ${Math.round(s.mem.v)}%`}`).join(' · ')}
           </div>
-        }
-      />
+        </>
+      )}
     </div>
+  );
+
+  const statusRight = (
+    <div className="statusbar-group">
+      {statusError ? (
+        <>
+          <div className="sb-item">
+            <span className="pulse amber xs" />
+            status unavailable
+          </div>
+          <span className="sb-divider" />
+        </>
+      ) : (
+        <>
+          <div className="sb-item">ping&ensp;<strong className="strong">{ping} ms</strong></div>
+          <span className="sb-divider" />
+          <div className="sb-item">
+            ↓&ensp;<strong className="strong">{downMbps}</strong>&ensp;↑&ensp;<strong className="strong">{upMbps}</strong>&ensp;Mbps
+          </div>
+          <span className="sb-divider" />
+          <div className="sb-item">cluster cpu&ensp;<strong className="strong">{cpu}%</strong></div>
+          <span className="sb-divider" />
+        </>
+      )}
+      <div className="sb-item">
+        <Icon name="check" size={10} />
+        &ensp;synced&ensp;<strong className="strong">{timeAgo(clusterData?.cluster?.lastSync)}</strong>
+      </div>
+    </div>
+  );
+
+  return (
+    <>
+      <ShellLayout
+        appTitle={{ title: clusterName, version: clusterData?.cluster?.domain || 'cluster' }}
+        sidebar={{
+          sections: navSections,
+          activeItemId: activeNavId,
+          onSelectItem: (id) => navigate(resolveNavPath(id)),
+          collapsed: sidebarCollapsed,
+          onCollapse: setSidebarCollapsed,
+        }}
+        topbar={{
+          breadcrumbs,
+          children: (
+            <>
+              <Button variant="ghost" size="sm" onClick={() => setCommandPaletteOpen(true)} aria-label="Open command palette">
+                <Icon name="search" size={14} /> <span className="kbd-hint">⌘K</span>
+              </Button>
+              <Button variant="ghost" size="sm" icon aria-label="Refresh" onClick={() => refetch()}>
+                <Icon name="reload" size={14} />
+              </Button>
+            </>
+          ),
+        }}
+        statusbar={{ left: statusLeft, right: statusRight }}
+      >
+        <div className="canvas-inner">
+          <Routes>
+            <Route path="/" element={<Navigate to={activeRoute} replace />} />
+            <Route path="/cluster/overview" element={overviewContent} />
+            <Route path="/cluster/containers" element={<ContainersView />} />
+            <Route path="/cluster/topology" element={<TopologyView />} />
+            <Route path="/cluster/servers" element={<ServersView />} />
+            <Route path="/cluster/network" element={<NetworkView />} />
+            <Route path="/cluster/applications" element={<ApplicationsView />} />
+            <Route path="/cluster/storage" element={<StorageView />} />
+            <Route path="/cluster/logs" element={<LogsView />} />
+            <Route path="/cluster/configuration" element={<SettingsView />} />
+            <Route path="/cluster/apps" element={<Navigate to="/cluster/applications" replace />} />
+            <Route path="/cluster/settings" element={<Navigate to="/cluster/configuration" replace />} />
+          </Routes>
+        </div>
+      </ShellLayout>
+      <CommandPalette
+        isOpen={commandPaletteOpen}
+        onClose={() => setCommandPaletteOpen(false)}
+        commands={paletteCommands}
+        placeholder="Go to a view…"
+      />
+    </>
   );
 };
 

@@ -4,12 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-A monitoring & control dashboard for a 4-host homelab cluster (`asgard`: nyx, helios, aether, vega). It will be a frontend SPA backed by a lightweight server that proxies data from MCP servers in two sibling repos:
+A monitoring & control dashboard for a 4-host homelab cluster (`asgard`: nyx, helios, aether, vega). It is a frontend SPA backed by a lightweight server that proxies data from MCP servers in two sibling repos:
 
 - `../phone-home` — MCP servers on t5610; the dashboard calls `homelab-data-mcp` (MCP Streamable HTTP, port 3220, bearer token) for UDM, container and log data
 - `../homelab` — Ansible-managed homelab; the real infrastructure described by the dashboard
 
-No production app exists yet. The `design/` directory contains the full design reference as runnable HTML/JSX prototypes.
+The app is a React client (`client/`) and a Fastify server (`server/`), deployed by the homelab repo's `homelab-dashboard` role. The `design/` directory holds the original design reference as runnable HTML/JSX prototypes.
 
 ## Design Reference
 
@@ -26,7 +26,8 @@ All nine sidebar routes are fully implemented. The design reference (`design/app
 
 ```
 Browser SPA
-  ├── App shell: titlebar / sidebar (256px) / topbar / statusbar
+  ├── App shell: Heimdall ShellLayout (AppTitle + Sidebar, Topbar, Statusbar;
+  │   a drawer below 768px), Heimdall CommandPalette on ⌘K
   └── Canvas area: routed views (Overview, Containers, Topology, + 7 more)
 
 Server (Fastify, server/src)
@@ -55,9 +56,9 @@ Layer 2 — Globals:   client/src/styles/globals.css
                      shadow-toast, h1 type scale) and real host-ID → tint colour mappings.
 
 Layer 3 — Lab:       client/src/styles/lab.css
-                     Project-specific chrome: shell frame classes (.desktop, .app-shell,
-                     .workspace, .canvas-area), boot splash, statusbar/topbar widgets,
-                     and all bespoke composite layouts (see allowlist below).
+                     Statusbar slot content and the bespoke composite layouts
+                     (see allowlist below). The shell (sidebar, topbar, statusbar,
+                     mobile drawer) is Heimdall's ShellLayout; don't restyle it here.
 ```
 
 ### Bespoke Composite Allowlist
