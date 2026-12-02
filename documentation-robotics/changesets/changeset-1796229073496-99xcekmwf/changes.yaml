@@ -1,0 +1,34 @@
+- type: update
+  elementId: technology.systemsoftware.heimdall-ui
+  layerName: technology
+  before:
+    id: ac30a257-a04d-4286-93a7-5dbb1ee89baa
+    path: technology.systemsoftware.heimdall-ui
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: Heimdall UI
+    description: "@tinkermonkey/heimdall-ui 0.17.0: the design system and graph library every view is built from (ShellLayout, CommandPalette, panels, charts, GraphCanvas layer-lanes)."
+    attributes: &a1
+      softwareType: library
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: client/package.json
+    metadata: &a3
+      created_at: 2026-12-01T18:45:58.697Z
+      updated_at: 2026-12-01T18:45:58.697Z
+      version: 1
+  after:
+    id: ac30a257-a04d-4286-93a7-5dbb1ee89baa
+    path: technology.systemsoftware.heimdall-ui
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: Heimdall UI
+    description: "@tinkermonkey/heimdall-ui 0.17.1: the design system and graph library every view is built from (ShellLayout, CommandPalette, panels, charts, GraphCanvas layer-lanes)."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-02T16:31:14.110Z
+  sequenceNumber: 0

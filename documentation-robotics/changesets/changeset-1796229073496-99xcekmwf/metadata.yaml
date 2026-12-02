@@ -1,0 +1,15 @@
+id: changeset-1796229073496-99xcekmwf
+name: heimdall-0-17-1
+description: Heimdall 0.17.0 → 0.17.1 (inspector empty states padded and centred, heimdall#465).
+created: 2026-12-02T16:31:13.505Z
+modified: 2026-12-02T16:31:14.859Z
+status: committed
+baseSnapshot: v2:sha256:5a3ea471cbd7c87626031c9adbecca0c77bc3658458c3b4d323bcd3c3ab57d88
+origin:
+  kind: cli
+purpose: plan
+stats:
+  additions: 0
+  modifications: 1
+  deletions: 0
+lastSequence: 0

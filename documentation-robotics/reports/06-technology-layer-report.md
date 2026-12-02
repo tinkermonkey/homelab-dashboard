@@ -187,7 +187,7 @@ HTTP framework for the server.
 
 **Type**: `systemsoftware`
 
-@tinkermonkey/heimdall-ui 0.17.0: the design system and graph library every view is built from (ShellLayout, CommandPalette, panels, charts, GraphCanvas layer-lanes).
+@tinkermonkey/heimdall-ui 0.17.1: the design system and graph library every view is built from (ShellLayout, CommandPalette, panels, charts, GraphCanvas layer-lanes).
 
 #### Attributes
 
@@ -223,4 +223,4 @@ Server runtime (node:20-alpine).
 
 ---
 
-Generated: 2026-12-02T11:02:06.089Z | Model Version: 0.1.0
+Generated: 2026-12-02T16:31:14.862Z | Model Version: 0.1.0
