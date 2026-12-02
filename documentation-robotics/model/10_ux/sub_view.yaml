@@ -32,23 +32,6 @@ ux.subview.gateway-panel:
     created_at: 2026-12-01T18:44:15.863Z
     updated_at: 2026-12-01T18:44:15.863Z
     version: 1
-ux.subview.apps-panel:
-  id: 5853eac1-1c91-446f-b36d-fc837abe2169
-  path: ux.subview.apps-panel
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: AppsPanel
-  description: Containers as applications, tabbed by host.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: client/src/components/overview/AppsPanel.tsx
-        symbol: AppsPanel
-  metadata:
-    created_at: 2026-12-01T18:44:15.863Z
-    updated_at: 2026-12-01T18:44:15.863Z
-    version: 1
 ux.subview.host-containers-panel:
   id: e7422cb7-d567-4149-b6dc-5778092e98a4
   path: ux.subview.host-containers-panel
@@ -150,4 +133,21 @@ ux.subview.security-panel:
   metadata:
     created_at: 2026-12-01T20:51:35.877Z
     updated_at: 2026-12-01T20:51:35.877Z
+    version: 1
+ux.subview.applications-panel:
+  id: 1f7a6f39-d896-4b32-9c3b-e811428c7963
+  path: ux.subview.applications-panel
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: ApplicationsPanel
+  description: "Applications as hostnames: how each is reached (tabs), host, containers and health."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/applications/ApplicationsPanel.tsx
+        symbol: ApplicationsPanel
+  metadata:
+    created_at: 2026-12-02T11:28:01.631Z
+    updated_at: 2026-12-02T11:28:01.631Z
     version: 1

@@ -81,7 +81,7 @@ ux.view.applications-view:
   type: view
   layer_id: ux
   name: Applications view
-  description: Every container as an application, by host.
+  description: "The applications people reach at a hostname: how each is reached, the host and containers that serve it, and their health."
   attributes:
     type: page
   source_reference:

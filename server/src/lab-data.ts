@@ -50,6 +50,6 @@ export function emptyLabData(): LAB_DATA {
       vpnPeers: 0,
       vpnPeersActive: 0,
     },
-    apps: [],
+    containers: [],
   };
 }

@@ -16,11 +16,11 @@ REST APIs, operations, endpoints, and API integrations.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 8     |
+| Elements                  | 9     |
 | Intra-Layer Relationships | 0     |
-| Inter-Layer Relationships | 43    |
-| Inbound Relationships     | 28    |
-| Outbound Relationships    | 15    |
+| Inter-Layer Relationships | 48    |
+| Inbound Relationships     | 31    |
+| Outbound Relationships    | 17    |
 
 **Cross-Layer References**:
 
@@ -32,6 +32,7 @@ REST APIs, operations, endpoints, and API integrations.
 ```mermaid
 flowchart LR
   subgraph api
+    api_operation_get_api_applications["GET /api/applications"]
     api_operation_get_api_cluster["GET /api/cluster"]
     api_operation_get_api_docker["GET /api/docker"]
     api_operation_get_api_logs["GET /api/logs"]
@@ -68,53 +69,86 @@ flowchart TB
 
 ## Inter-Layer Relationships Table
 
-| Relationship ID                                           | Source Node                                                                                                       | Dest Node                                                 | Dest Layer    | Predicate    | Cardinality  | Strength |
-| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ------------- | ------------ | ------------ | -------- |
-| `api.operation.references.application.applicationservice` | `api.operation.get-api-cluster`                                                                                   | `application.applicationservice.cluster-service`          | `application` | `references` | many-to-many | medium   |
-| `api.operation.serves.application.applicationcomponent`   | `api.operation.get-api-cluster`                                                                                   | `application.applicationcomponent.dashboard-client`       | `application` | `serves`     | many-to-many | medium   |
-| `api.operation.references.application.applicationservice` | `api.operation.get-api-docker`                                                                                    | `application.applicationservice.docker-inventory-service` | `application` | `references` | many-to-many | medium   |
-| `api.operation.serves.application.applicationcomponent`   | `api.operation.get-api-docker`                                                                                    | `application.applicationcomponent.dashboard-client`       | `application` | `serves`     | many-to-many | medium   |
-| `api.operation.references.application.applicationservice` | `api.operation.get-api-logs`                                                                                      | `application.applicationservice.logs-service`             | `application` | `references` | many-to-many | medium   |
-| `api.operation.serves.application.applicationcomponent`   | `api.operation.get-api-logs`                                                                                      | `application.applicationcomponent.dashboard-client`       | `application` | `serves`     | many-to-many | medium   |
-| `api.operation.references.application.applicationservice` | `api.operation.get-api-network`                                                                                   | `application.applicationservice.network-service`          | `application` | `references` | many-to-many | medium   |
-| `api.operation.serves.application.applicationcomponent`   | `api.operation.get-api-network`                                                                                   | `application.applicationcomponent.dashboard-client`       | `application` | `serves`     | many-to-many | medium   |
-| `api.operation.references.application.applicationservice` | `api.operation.get-api-status`                                                                                    | `application.applicationservice.status-service`           | `application` | `references` | many-to-many | medium   |
-| `api.operation.serves.application.applicationcomponent`   | `api.operation.get-api-status`                                                                                    | `application.applicationcomponent.dashboard-client`       | `application` | `serves`     | many-to-many | medium   |
-| `api.operation.references.application.applicationservice` | `api.operation.get-api-storage`                                                                                   | `application.applicationservice.storage-service`          | `application` | `references` | many-to-many | medium   |
-| `api.operation.serves.application.applicationcomponent`   | `api.operation.get-api-storage`                                                                                   | `application.applicationcomponent.dashboard-client`       | `application` | `serves`     | many-to-many | medium   |
-| `api.operation.references.application.applicationservice` | `api.operation.get-api-topology`                                                                                  | `application.applicationservice.topology-service`         | `application` | `references` | many-to-many | medium   |
-| `api.operation.serves.application.applicationcomponent`   | `api.operation.get-api-topology`                                                                                  | `application.applicationcomponent.dashboard-client`       | `application` | `serves`     | many-to-many | medium   |
-| `api.operation.serves.application.applicationcomponent`   | `api.operation.get-health`                                                                                        | `application.applicationcomponent.dashboard-client`       | `application` | `serves`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-cache-behavior-passes-correct-cache-ttl-for-cluster-endpoint`               | `api.operation.get-api-cluster`                           | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-cache-behavior-passes-correct-cache-ttl-for-docker-endpoint`                | `api.operation.get-api-docker`                            | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-cache-behavior-passes-correct-cache-ttl-for-network-endpoint`               | `api.operation.get-api-network`                           | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-cache-behavior-passes-correct-cache-ttl-for-status-endpoint`                | `api.operation.get-api-status`                            | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-cluster-returns-500-when-cache-fails`                               | `api.operation.get-api-cluster`                           | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-cluster-returns-cluster-data-with-status-200-when-no-degradation`   | `api.operation.get-api-cluster`                           | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-cluster-returns-cluster-data-with-status-206-when-degraded`         | `api.operation.get-api-cluster`                           | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-docker-returns-docker-data-with-status-200-when-no-degradation`     | `api.operation.get-api-docker`                            | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-docker-returns-docker-data-with-status-206-when-degraded`           | `api.operation.get-api-docker`                            | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-logs-queries-apm-query-logs-and-maps-iso-timestamps-to-entries`     | `api.operation.get-api-logs`                              | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-logs-returns-empty-entries-with-unavailable-source-on-error`        | `api.operation.get-api-logs`                              | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-logs-returns-log-entries-from-the-elasticsearch-source`             | `api.operation.get-api-logs`                              | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-logs-returns-unavailable-when-the-mcp-call-fails`                   | `api.operation.get-api-logs`                              | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-logs-uses-a-10s-cache-ttl`                                          | `api.operation.get-api-logs`                              | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-network-returns-500-when-cache-fails`                               | `api.operation.get-api-network`                           | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-network-returns-network-data-with-status-200-when-no-degradation`   | `api.operation.get-api-network`                           | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-network-returns-network-data-with-status-206-when-degraded`         | `api.operation.get-api-network`                           | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-status-marks-the-udm-degraded-when-its-health-call-fails`           | `api.operation.get-api-status`                            | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-status-reads-wan-throughput-and-ping-from-the-udm`                  | `api.operation.get-api-status`                            | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-status-returns-500-when-cache-fails`                                | `api.operation.get-api-status`                            | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-status-returns-status-data`                                         | `api.operation.get-api-status`                            | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-storage-returns-206-when-storage-data-is-degraded`                  | `api.operation.get-api-storage`                           | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-storage-returns-empty-filesystems-with-unavailable-source-on-error` | `api.operation.get-api-storage`                           | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-storage-returns-filesystems-with-status-200-when-not-degraded`      | `api.operation.get-api-storage`                           | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-storage-uses-a-30s-cache-ttl`                                       | `api.operation.get-api-storage`                           | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-topology-returns-topology-data-with-status-200-when-no-degradation` | `api.operation.get-api-topology`                          | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-topology-returns-topology-data-with-status-206-when-degraded`       | `api.operation.get-api-topology`                          | `api`         | `tests`      | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-health-returns-200-with-ok-status`                                      | `api.operation.get-health`                                | `api`         | `tests`      | many-to-many | medium   |
+| Relationship ID                                           | Source Node                                                                                                          | Dest Node                                                 | Dest Layer    | Predicate    | Cardinality  | Strength |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ------------- | ------------ | ------------ | -------- |
+| `api.operation.references.application.applicationservice` | `api.operation.get-api-applications`                                                                                 | `application.applicationservice.applications-service`     | `application` | `references` | many-to-many | medium   |
+| `api.operation.serves.application.applicationcomponent`   | `api.operation.get-api-applications`                                                                                 | `application.applicationcomponent.dashboard-client`       | `application` | `serves`     | many-to-many | medium   |
+| `api.operation.references.application.applicationservice` | `api.operation.get-api-cluster`                                                                                      | `application.applicationservice.cluster-service`          | `application` | `references` | many-to-many | medium   |
+| `api.operation.serves.application.applicationcomponent`   | `api.operation.get-api-cluster`                                                                                      | `application.applicationcomponent.dashboard-client`       | `application` | `serves`     | many-to-many | medium   |
+| `api.operation.references.application.applicationservice` | `api.operation.get-api-docker`                                                                                       | `application.applicationservice.docker-inventory-service` | `application` | `references` | many-to-many | medium   |
+| `api.operation.serves.application.applicationcomponent`   | `api.operation.get-api-docker`                                                                                       | `application.applicationcomponent.dashboard-client`       | `application` | `serves`     | many-to-many | medium   |
+| `api.operation.references.application.applicationservice` | `api.operation.get-api-logs`                                                                                         | `application.applicationservice.logs-service`             | `application` | `references` | many-to-many | medium   |
+| `api.operation.serves.application.applicationcomponent`   | `api.operation.get-api-logs`                                                                                         | `application.applicationcomponent.dashboard-client`       | `application` | `serves`     | many-to-many | medium   |
+| `api.operation.references.application.applicationservice` | `api.operation.get-api-network`                                                                                      | `application.applicationservice.network-service`          | `application` | `references` | many-to-many | medium   |
+| `api.operation.serves.application.applicationcomponent`   | `api.operation.get-api-network`                                                                                      | `application.applicationcomponent.dashboard-client`       | `application` | `serves`     | many-to-many | medium   |
+| `api.operation.references.application.applicationservice` | `api.operation.get-api-status`                                                                                       | `application.applicationservice.status-service`           | `application` | `references` | many-to-many | medium   |
+| `api.operation.serves.application.applicationcomponent`   | `api.operation.get-api-status`                                                                                       | `application.applicationcomponent.dashboard-client`       | `application` | `serves`     | many-to-many | medium   |
+| `api.operation.references.application.applicationservice` | `api.operation.get-api-storage`                                                                                      | `application.applicationservice.storage-service`          | `application` | `references` | many-to-many | medium   |
+| `api.operation.serves.application.applicationcomponent`   | `api.operation.get-api-storage`                                                                                      | `application.applicationcomponent.dashboard-client`       | `application` | `serves`     | many-to-many | medium   |
+| `api.operation.references.application.applicationservice` | `api.operation.get-api-topology`                                                                                     | `application.applicationservice.topology-service`         | `application` | `references` | many-to-many | medium   |
+| `api.operation.serves.application.applicationcomponent`   | `api.operation.get-api-topology`                                                                                     | `application.applicationcomponent.dashboard-client`       | `application` | `serves`     | many-to-many | medium   |
+| `api.operation.serves.application.applicationcomponent`   | `api.operation.get-health`                                                                                           | `application.applicationcomponent.dashboard-client`       | `application` | `serves`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-cache-behavior-passes-correct-cache-ttl-for-cluster-endpoint`                  | `api.operation.get-api-cluster`                           | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-cache-behavior-passes-correct-cache-ttl-for-docker-endpoint`                   | `api.operation.get-api-docker`                            | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-cache-behavior-passes-correct-cache-ttl-for-network-endpoint`                  | `api.operation.get-api-network`                           | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-cache-behavior-passes-correct-cache-ttl-for-status-endpoint`                   | `api.operation.get-api-status`                            | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-applications-returns-206-when-the-manifest-is-missing`                 | `api.operation.get-api-applications`                      | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-applications-returns-500-when-cache-fails`                             | `api.operation.get-api-applications`                      | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-applications-returns-applications-with-status-200-when-no-degradation` | `api.operation.get-api-applications`                      | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-cluster-returns-500-when-cache-fails`                                  | `api.operation.get-api-cluster`                           | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-cluster-returns-cluster-data-with-status-200-when-no-degradation`      | `api.operation.get-api-cluster`                           | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-cluster-returns-cluster-data-with-status-206-when-degraded`            | `api.operation.get-api-cluster`                           | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-docker-returns-docker-data-with-status-200-when-no-degradation`        | `api.operation.get-api-docker`                            | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-docker-returns-docker-data-with-status-206-when-degraded`              | `api.operation.get-api-docker`                            | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-logs-queries-apm-query-logs-and-maps-iso-timestamps-to-entries`        | `api.operation.get-api-logs`                              | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-logs-returns-empty-entries-with-unavailable-source-on-error`           | `api.operation.get-api-logs`                              | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-logs-returns-log-entries-from-the-elasticsearch-source`                | `api.operation.get-api-logs`                              | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-logs-returns-unavailable-when-the-mcp-call-fails`                      | `api.operation.get-api-logs`                              | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-logs-uses-a-10s-cache-ttl`                                             | `api.operation.get-api-logs`                              | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-network-returns-500-when-cache-fails`                                  | `api.operation.get-api-network`                           | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-network-returns-network-data-with-status-200-when-no-degradation`      | `api.operation.get-api-network`                           | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-network-returns-network-data-with-status-206-when-degraded`            | `api.operation.get-api-network`                           | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-status-marks-the-udm-degraded-when-its-health-call-fails`              | `api.operation.get-api-status`                            | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-status-reads-wan-throughput-and-ping-from-the-udm`                     | `api.operation.get-api-status`                            | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-status-returns-500-when-cache-fails`                                   | `api.operation.get-api-status`                            | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-status-returns-status-data`                                            | `api.operation.get-api-status`                            | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-storage-returns-206-when-storage-data-is-degraded`                     | `api.operation.get-api-storage`                           | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-storage-returns-empty-filesystems-with-unavailable-source-on-error`    | `api.operation.get-api-storage`                           | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-storage-returns-filesystems-with-status-200-when-not-degraded`         | `api.operation.get-api-storage`                           | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-storage-uses-a-30s-cache-ttl`                                          | `api.operation.get-api-storage`                           | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-topology-returns-topology-data-with-status-200-when-no-degradation`    | `api.operation.get-api-topology`                          | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-api-topology-returns-topology-data-with-status-206-when-degraded`          | `api.operation.get-api-topology`                          | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.server-routes-get-health-returns-200-with-ok-status`                                         | `api.operation.get-health`                                | `api`         | `tests`      | many-to-many | medium   |
 
 ## Element Reference
+
+### GET /api/applications {#get-api-applications}
+
+**ID**: `api.operation.get-api-applications`
+
+**Type**: `operation`
+
+The applications: hostnames from the edge manifest with how each is reached, its host, containers and health.
+
+#### Attributes
+
+| Name        | Value                                   |
+| ----------- | --------------------------------------- |
+| http_method | GET                                     |
+| http_path   | /api/applications                       |
+| operationId | getApplications                         |
+| summary     | The applications reached at a hostname. |
+| tags        | dashboard                               |
+
+#### Relationships
+
+| Type        | Related Element                                                                                                      | Predicate    | Direction |
+| ----------- | -------------------------------------------------------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `application.applicationservice.applications-service`                                                                | `references` | outbound  |
+| inter-layer | `application.applicationcomponent.dashboard-client`                                                                  | `serves`     | outbound  |
+| inter-layer | `testing.testcasesketch.server-routes-get-api-applications-returns-206-when-the-manifest-is-missing`                 | `tests`      | inbound   |
+| inter-layer | `testing.testcasesketch.server-routes-get-api-applications-returns-500-when-cache-fails`                             | `tests`      | inbound   |
+| inter-layer | `testing.testcasesketch.server-routes-get-api-applications-returns-applications-with-status-200-when-no-degradation` | `tests`      | inbound   |
 
 ### GET /api/cluster {#get-api-cluster}
 
@@ -345,4 +379,4 @@ Liveness check.
 
 ---
 
-Generated: 2026-12-01T18:48:49.078Z | Model Version: 0.1.0
+Generated: 2026-12-02T11:29:10.627Z | Model Version: 0.1.0

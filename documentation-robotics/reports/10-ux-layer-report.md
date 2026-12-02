@@ -18,8 +18,8 @@ User interface components, screens, and user experience elements.
 | ------------------------- | ----- |
 | Elements                  | 23    |
 | Intra-Layer Relationships | 22    |
-| Inter-Layer Relationships | 37    |
-| Inbound Relationships     | 28    |
+| Inter-Layer Relationships | 38    |
+| Inbound Relationships     | 29    |
 | Outbound Relationships    | 9     |
 
 **Cross-Layer References**:
@@ -34,7 +34,7 @@ flowchart LR
   subgraph ux
     ux_librarysubview_error_boundary["ErrorBoundary"]
     ux_librarysubview_error_view["ErrorView"]
-    ux_subview_apps_panel["AppsPanel"]
+    ux_subview_applications_panel["ApplicationsPanel"]
     ux_subview_containers_tab["ContainersTab"]
     ux_subview_gateway_panel["GatewayPanel"]
     ux_subview_host_card["HostCard"]
@@ -67,14 +67,14 @@ flowchart LR
     ux_uxspec_homelab_monitoring -->|aggregates| ux_view_servers_view
     ux_uxspec_homelab_monitoring -->|aggregates| ux_view_storage_view
     ux_uxspec_homelab_monitoring -->|aggregates| ux_view_topology_view
-    ux_view_applications_view -->|composes| ux_subview_apps_panel
+    ux_view_applications_view -->|composes| ux_subview_applications_panel
     ux_view_containers_view -->|composes| ux_subview_containers_tab
     ux_view_containers_view -->|composes| ux_subview_host_containers_panel
     ux_view_containers_view -->|composes| ux_subview_networks_tab
     ux_view_containers_view -->|composes| ux_subview_volumes_tab
     ux_view_network_view -->|composes| ux_subview_lan_map
     ux_view_network_view -->|composes| ux_subview_security_panel
-    ux_view_overview_view -->|composes| ux_subview_apps_panel
+    ux_view_overview_view -->|composes| ux_subview_applications_panel
     ux_view_overview_view -->|composes| ux_subview_gateway_panel
     ux_view_overview_view -->|composes| ux_subview_host_card
   end
@@ -109,7 +109,8 @@ flowchart TB
 
 | Relationship ID                                 | Source Node                                                                                                                | Dest Node                            | Dest Layer | Predicate  | Cardinality  | Strength |
 | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ | ---------- | ---------- | ------------ | -------- |
-| `application.applicationservice.serves.ux.view` | `application.applicationservice.cluster-service`                                                                           | `ux.view.applications-view`          | `ux`       | `serves`   | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view` | `application.applicationservice.applications-service`                                                                      | `ux.view.applications-view`          | `ux`       | `serves`   | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view` | `application.applicationservice.applications-service`                                                                      | `ux.view.overview-view`              | `ux`       | `serves`   | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view` | `application.applicationservice.cluster-service`                                                                           | `ux.view.configuration-view`         | `ux`       | `serves`   | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view` | `application.applicationservice.cluster-service`                                                                           | `ux.view.containers-view`            | `ux`       | `serves`   | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view` | `application.applicationservice.cluster-service`                                                                           | `ux.view.logs-view`                  | `ux`       | `serves`   | many-to-many | medium   |
@@ -177,13 +178,13 @@ Full-view error and degraded message.
 | ----------- | ------------------------------------------ | ------------ | --------- |
 | intra-layer | `ux.uxlibrary.dashboard-shared-components` | `aggregates` | inbound   |
 
-### AppsPanel {#appspanel}
+### ApplicationsPanel {#applicationspanel}
 
-**ID**: `ux.subview.apps-panel`
+**ID**: `ux.subview.applications-panel`
 
 **Type**: `subview`
 
-Containers as applications, tabbed by host.
+Applications as hostnames: how each is reached (tabs), host, containers and health.
 
 #### Relationships
 
@@ -377,7 +378,7 @@ The dashboard's one user experience: nine routed views of the homelab's health.
 
 **Type**: `view`
 
-Every container as an application, by host.
+The applications people reach at a hostname: how each is reached, the host and containers that serve it, and their health.
 
 #### Attributes
 
@@ -387,13 +388,13 @@ Every container as an application, by host.
 
 #### Relationships
 
-| Type        | Related Element                                  | Predicate    | Direction |
-| ----------- | ------------------------------------------------ | ------------ | --------- |
-| inter-layer | `application.applicationservice.cluster-service` | `serves`     | inbound   |
-| inter-layer | `navigation.route.cluster-applications`          | `maps-to`    | inbound   |
-| inter-layer | `product.feature.applications-page`              | `realizes`   | outbound  |
-| intra-layer | `ux.uxspec.homelab-monitoring`                   | `aggregates` | inbound   |
-| intra-layer | `ux.subview.apps-panel`                          | `composes`   | outbound  |
+| Type        | Related Element                                       | Predicate    | Direction |
+| ----------- | ----------------------------------------------------- | ------------ | --------- |
+| inter-layer | `application.applicationservice.applications-service` | `serves`     | inbound   |
+| inter-layer | `navigation.route.cluster-applications`               | `maps-to`    | inbound   |
+| inter-layer | `product.feature.applications-page`                   | `realizes`   | outbound  |
+| intra-layer | `ux.uxspec.homelab-monitoring`                        | `aggregates` | inbound   |
+| intra-layer | `ux.subview.applications-panel`                       | `composes`   | outbound  |
 
 ### Configuration view {#configuration-view}
 
@@ -513,15 +514,16 @@ Host cards, WAN, cluster summary and applications.
 
 #### Relationships
 
-| Type        | Related Element                                  | Predicate    | Direction |
-| ----------- | ------------------------------------------------ | ------------ | --------- |
-| inter-layer | `application.applicationservice.cluster-service` | `serves`     | inbound   |
-| inter-layer | `navigation.route.cluster-overview`              | `maps-to`    | inbound   |
-| inter-layer | `product.feature.overview-page`                  | `realizes`   | outbound  |
-| intra-layer | `ux.uxspec.homelab-monitoring`                   | `aggregates` | inbound   |
-| intra-layer | `ux.subview.apps-panel`                          | `composes`   | outbound  |
-| intra-layer | `ux.subview.gateway-panel`                       | `composes`   | outbound  |
-| intra-layer | `ux.subview.host-card`                           | `composes`   | outbound  |
+| Type        | Related Element                                       | Predicate    | Direction |
+| ----------- | ----------------------------------------------------- | ------------ | --------- |
+| inter-layer | `application.applicationservice.applications-service` | `serves`     | inbound   |
+| inter-layer | `application.applicationservice.cluster-service`      | `serves`     | inbound   |
+| inter-layer | `navigation.route.cluster-overview`                   | `maps-to`    | inbound   |
+| inter-layer | `product.feature.overview-page`                       | `realizes`   | outbound  |
+| intra-layer | `ux.uxspec.homelab-monitoring`                        | `aggregates` | inbound   |
+| intra-layer | `ux.subview.applications-panel`                       | `composes`   | outbound  |
+| intra-layer | `ux.subview.gateway-panel`                            | `composes`   | outbound  |
+| intra-layer | `ux.subview.host-card`                                | `composes`   | outbound  |
 
 ### Servers view {#servers-view}
 
@@ -597,4 +599,4 @@ Layer-lanes graph from the internet through the edge, gateway, interfaces and ho
 
 ---
 
-Generated: 2026-12-02T11:26:23.064Z | Model Version: 0.1.0
+Generated: 2026-12-02T11:29:10.627Z | Model Version: 0.1.0

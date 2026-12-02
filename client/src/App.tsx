@@ -7,7 +7,7 @@ import './styles/globals.css';
 import { Button, CommandPalette, Icon, PageHeader, ShellLayout, type Command } from '@tinkermonkey/heimdall-ui';
 import { timeAgo } from './utils/time';
 import { usePersistedState } from './utils/localStorage';
-import { useCluster, useStatus } from './hooks/useAPI';
+import { useApplications, useCluster, useStatus } from './hooks/useAPI';
 import { NAV_TREE, PATH_TO_NAV_ID, NAV_ID_TO_PATH } from './components/shell/sidebarNav';
 import { OverviewView } from './components/overview/OverviewView';
 import { ContainersView } from './components/containers/ContainersView';
@@ -23,7 +23,7 @@ import { ErrorView } from './components/shared/ErrorView';
 // Build package Sidebar sections from nav tree + live cluster data
 function buildNavSections(
   servers: { id: string; role: string; containers: number }[] = [],
-  apps: { id: string }[] = [],
+  appCount = 0,
 ) {
   const totalContainers = servers.reduce((n, s) => n + s.containers, 0);
 
@@ -40,7 +40,7 @@ function buildNavSections(
         case 'containers':
           return { ...item, count: totalContainers || undefined };
         case 'apps':
-          return { ...item, count: apps.length || undefined };
+          return { ...item, count: appCount || undefined };
         default:
           return { ...item };
       }
@@ -68,13 +68,15 @@ const AppContent: React.FC = () => {
 
   const { data: clusterData, isLoading, error, refetch } = useCluster();
   const { data: statusData, error: statusError } = useStatus();
+  const { data: appsData } = useApplications();
+  const appCount = appsData?.applications.length ?? 0;
 
   const clusterName = clusterData?.cluster?.name ?? 'homelab';
   const activeNavId = PATH_TO_NAV_ID[location.pathname] ?? 'overview';
 
   const navSections = useMemo(
-    () => buildNavSections(clusterData?.servers, clusterData?.apps),
-    [clusterData],
+    () => buildNavSections(clusterData?.servers, appCount),
+    [clusterData, appCount],
   );
 
   const activeLabel = NAV_TREE.find(item => item.id === activeNavId)?.label ?? 'Overview';
@@ -134,7 +136,6 @@ const AppContent: React.FC = () => {
 
   // Statusbar metrics
   const hostCount = clusterData?.servers?.length ?? 0;
-  const appCount = clusterData?.apps?.length ?? 0;
   const containerCount = clusterData?.servers?.reduce((sum, s) => sum + s.containers, 0) ?? 0;
   // Hosts needing attention: offline, or over the CPU/memory warning thresholds
   const attention = (clusterData?.servers ?? []).filter(s => s.status !== 'ok');

@@ -1,0 +1,1037 @@
+- type: add
+  elementId: data-model.objectschema.container-summary
+  layerName: data-model
+  after:
+    id: 4e0da1ef-a5a2-42f1-bb1b-b45fd99af128
+    path: data-model.objectschema.container-summary
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: ContainerSummary
+    description: "A container from the Docker inventory, summarised for the cluster payload: name, host, image, tag, state."
+    attributes:
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: shared/src/index.ts
+          symbol: ContainerSummary
+    metadata:
+      created_at: 2026-12-02T11:27:55.904Z
+      updated_at: 2026-12-02T11:27:55.904Z
+      version: 1
+  timestamp: 2026-12-02T11:27:55.914Z
+  sequenceNumber: 0
+- type: add
+  elementId: data-model.objectschema.application
+  layerName: data-model
+  after:
+    id: 5e807c40-9615-4af5-bcd3-87fa2ed5308c
+    path: data-model.objectschema.application
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Application
+    description: "A service reached at a hostname: how it is reached (Cloudflare tunnel, tailnet, LAN), its host and upstream, the containers behind it and its health."
+    attributes:
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: shared/src/index.ts
+          symbol: Application
+    metadata:
+      created_at: 2026-12-02T11:27:56.474Z
+      updated_at: 2026-12-02T11:27:56.474Z
+      version: 1
+  timestamp: 2026-12-02T11:27:56.484Z
+  sequenceNumber: 1
+- type: add
+  elementId: data-model.objectschema.applications-data
+  layerName: data-model
+  after:
+    id: f7ea8640-c654-4879-85f1-6d742fe33398
+    path: data-model.objectschema.applications-data
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: APPLICATIONS_DATA
+    description: The applications list from GET /api/applications, with degraded sources.
+    attributes:
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: shared/src/index.ts
+          symbol: APPLICATIONS_DATA
+    metadata:
+      created_at: 2026-12-02T11:27:57.037Z
+      updated_at: 2026-12-02T11:27:57.037Z
+      version: 1
+  timestamp: 2026-12-02T11:27:57.048Z
+  sequenceNumber: 2
+- type: delete
+  elementId: data-model.objectschema.app
+  layerName: data-model
+  before:
+    id: a58682d4-1933-4889-a169-c218b95efc06
+    path: data-model.objectschema.app
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: App
+    description: A container as an application.
+    attributes:
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: shared/src/index.ts
+          symbol: App
+    metadata:
+      created_at: 2026-12-01T18:43:24.061Z
+      updated_at: 2026-12-01T18:43:24.061Z
+      version: 1
+  timestamp: 2026-12-02T11:27:57.628Z
+  sequenceNumber: 3
+- type: relationship-delete
+  elementId: data-model.objectschema.lab-data::references::data-model.objectschema.app
+  layerName: data-model
+  before:
+    source: data-model.objectschema.lab-data
+    target: data-model.objectschema.app
+    predicate: references
+    layer: data-model
+  timestamp: 2026-12-02T11:27:57.633Z
+  sequenceNumber: 4
+- type: relationship-delete
+  elementId: application.applicationfunction.transform-metrics::accesses::data-model.objectschema.app
+  layerName: application
+  before:
+    source: application.applicationfunction.transform-metrics
+    target: data-model.objectschema.app
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+  timestamp: 2026-12-02T11:27:57.636Z
+  sequenceNumber: 5
+- type: update
+  elementId: data-model.objectschema.lab-data
+  layerName: data-model
+  before:
+    id: fb1f7945-2fd5-4d29-8c1a-5006e45b821d
+    path: data-model.objectschema.lab-data
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: LAB_DATA
+    description: "Cluster payload: cluster summary, servers, gateway, apps."
+    attributes: &a1
+      type: object
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: shared/src/index.ts
+          symbol: LAB_DATA
+    metadata: &a3
+      created_at: 2026-12-01T18:43:24.061Z
+      updated_at: 2026-12-01T18:43:24.061Z
+      version: 1
+  after:
+    id: fb1f7945-2fd5-4d29-8c1a-5006e45b821d
+    path: data-model.objectschema.lab-data
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: LAB_DATA
+    description: "The cluster payload: identity, hosts with metrics, gateway, and the container summaries from Docker."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-02T11:27:58.224Z
+  sequenceNumber: 6
+- type: add
+  elementId: application.applicationfunction.build-applications
+  layerName: application
+  after:
+    id: b9a1c9dc-d8fe-410e-ac68-f8852c8c5a87
+    path: application.applicationfunction.build-applications
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: buildApplications
+    description: Builds the applications from the edge manifest's hostnames, resolving each to its host and serving container; a Compose project that serves only that application adds its other containers. Health is the serving container's, else the host's.
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/applications.ts
+          symbol: buildApplications
+    metadata:
+      created_at: 2026-12-02T11:27:58.788Z
+      updated_at: 2026-12-02T11:27:58.788Z
+      version: 1
+  timestamp: 2026-12-02T11:27:58.799Z
+  sequenceNumber: 7
+- type: add
+  elementId: application.applicationservice.applications-service
+  layerName: application
+  after:
+    id: b9f9791b-dd5c-473b-9de5-04ebc233d00f
+    path: application.applicationservice.applications-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Applications service
+    description: What people reach at a hostname, with the host and containers that serve it and their health.
+    attributes:
+      serviceType: synchronous
+    metadata:
+      created_at: 2026-12-02T11:27:59.347Z
+      updated_at: 2026-12-02T11:27:59.347Z
+      version: 1
+  timestamp: 2026-12-02T11:27:59.358Z
+  sequenceNumber: 8
+- type: add
+  elementId: application.applicationfunction.use-applications
+  layerName: application
+  after:
+    id: b354eeb2-e5cc-4a11-8882-b1e0781087ee
+    path: application.applicationfunction.use-applications
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: useApplications
+    description: React Query hook polling the Applications service.
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: client/src/hooks/useAPI.ts
+          symbol: useApplications
+    metadata:
+      created_at: 2026-12-02T11:27:59.910Z
+      updated_at: 2026-12-02T11:27:59.910Z
+      version: 1
+  timestamp: 2026-12-02T11:27:59.921Z
+  sequenceNumber: 9
+- type: update
+  elementId: application.applicationfunction.transform-metrics
+  layerName: application
+  before:
+    id: 531a4d35-c7ce-4bf0-95c2-12348bc54d85
+    path: application.applicationfunction.transform-metrics
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: transformMetrics
+    description: "Builds the cluster payload: host metrics and offline state from Metricbeat, gateway and WAN from the UDM, apps and container counts from Docker."
+    source_reference: &a4
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/metrics-transformer.ts
+          symbol: transformMetrics
+    metadata: &a5
+      created_at: 2026-12-01T18:43:24.060Z
+      updated_at: 2026-12-01T18:43:24.060Z
+      version: 1
+  after:
+    id: 531a4d35-c7ce-4bf0-95c2-12348bc54d85
+    path: application.applicationfunction.transform-metrics
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: transformMetrics
+    description: "Builds the cluster payload: host metrics and offline state from Metricbeat, gateway and WAN from the UDM, container summaries and counts from Docker."
+    source_reference: *a4
+    metadata: *a5
+  timestamp: 2026-12-02T11:28:00.519Z
+  sequenceNumber: 10
+- type: add
+  elementId: api.operation.get-api-applications
+  layerName: api
+  after:
+    id: c7c23a3a-2e68-4e5d-a6e4-01698ebd182e
+    path: api.operation.get-api-applications
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: GET /api/applications
+    description: "The applications: hostnames from the edge manifest with how each is reached, its host, containers and health."
+    attributes:
+      operationId: getApplications
+      summary: The applications reached at a hostname.
+      tags: dashboard
+      http_method: GET
+      http_path: /api/applications
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/index.ts
+          symbol: registerRoutes
+    metadata:
+      created_at: 2026-12-02T11:28:01.061Z
+      updated_at: 2026-12-02T11:28:01.061Z
+      version: 1
+  timestamp: 2026-12-02T11:28:01.073Z
+  sequenceNumber: 11
+- type: add
+  elementId: ux.subview.applications-panel
+  layerName: ux
+  after:
+    id: 1f7a6f39-d896-4b32-9c3b-e811428c7963
+    path: ux.subview.applications-panel
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: ApplicationsPanel
+    description: "Applications as hostnames: how each is reached (tabs), host, containers and health."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: client/src/components/applications/ApplicationsPanel.tsx
+          symbol: ApplicationsPanel
+    metadata:
+      created_at: 2026-12-02T11:28:01.631Z
+      updated_at: 2026-12-02T11:28:01.631Z
+      version: 1
+  timestamp: 2026-12-02T11:28:01.642Z
+  sequenceNumber: 12
+- type: delete
+  elementId: ux.subview.apps-panel
+  layerName: ux
+  before:
+    id: 5853eac1-1c91-446f-b36d-fc837abe2169
+    path: ux.subview.apps-panel
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: AppsPanel
+    description: Containers as applications, tabbed by host.
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: client/src/components/overview/AppsPanel.tsx
+          symbol: AppsPanel
+    metadata:
+      created_at: 2026-12-01T18:44:15.863Z
+      updated_at: 2026-12-01T18:44:15.863Z
+      version: 1
+  timestamp: 2026-12-02T11:28:02.242Z
+  sequenceNumber: 13
+- type: relationship-delete
+  elementId: ux.view.overview-view::composes::ux.subview.apps-panel
+  layerName: ux
+  before:
+    source: ux.view.overview-view
+    target: ux.subview.apps-panel
+    predicate: composes
+    layer: ux
+  timestamp: 2026-12-02T11:28:02.251Z
+  sequenceNumber: 14
+- type: relationship-delete
+  elementId: ux.view.applications-view::composes::ux.subview.apps-panel
+  layerName: ux
+  before:
+    source: ux.view.applications-view
+    target: ux.subview.apps-panel
+    predicate: composes
+    layer: ux
+  timestamp: 2026-12-02T11:28:02.258Z
+  sequenceNumber: 15
+- type: update
+  elementId: ux.view.applications-view
+  layerName: ux
+  before:
+    id: f2390603-425b-45d4-a48e-55b9c8673bd4
+    path: ux.view.applications-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Applications view
+    description: Every container as an application, by host.
+    attributes: &a6
+      type: page
+    source_reference: &a7
+      provenance: extracted
+      locations:
+        - file: client/src/components/applications/ApplicationsView.tsx
+          symbol: ApplicationsView
+    metadata: &a8
+      created_at: 2026-12-01T18:43:24.059Z
+      updated_at: 2026-12-01T18:43:24.059Z
+      version: 1
+  after:
+    id: f2390603-425b-45d4-a48e-55b9c8673bd4
+    path: ux.view.applications-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Applications view
+    description: "The applications people reach at a hostname: how each is reached, the host and containers that serve it, and their health."
+    attributes: *a6
+    source_reference: *a7
+    metadata: *a8
+  timestamp: 2026-12-02T11:28:02.873Z
+  sequenceNumber: 16
+- type: relationship-add
+  elementId: data-model.objectschema.lab-data::references::data-model.objectschema.container-summary
+  layerName: data-model
+  after:
+    source: data-model.objectschema.lab-data
+    target: data-model.objectschema.container-summary
+    predicate: references
+    layer: data-model
+    category: structural
+  timestamp: 2026-12-02T11:28:14.343Z
+  sequenceNumber: 17
+- type: relationship-add
+  elementId: data-model.objectschema.applications-data::references::data-model.objectschema.application
+  layerName: data-model
+  after:
+    source: data-model.objectschema.applications-data
+    target: data-model.objectschema.application
+    predicate: references
+    layer: data-model
+    category: structural
+  timestamp: 2026-12-02T11:28:14.974Z
+  sequenceNumber: 18
+- type: relationship-add
+  elementId: application.applicationfunction.transform-metrics::accesses::data-model.objectschema.container-summary
+  layerName: application
+  after:
+    source: application.applicationfunction.transform-metrics
+    target: data-model.objectschema.container-summary
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-02T11:28:15.592Z
+  sequenceNumber: 19
+- type: relationship-add
+  elementId: application.applicationfunction.build-applications::realizes::application.applicationservice.applications-service
+  layerName: application
+  after:
+    source: application.applicationfunction.build-applications
+    target: application.applicationservice.applications-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-02T11:28:16.202Z
+  sequenceNumber: 20
+- type: relationship-add
+  elementId: application.applicationfunction.build-applications::accesses::data-model.objectschema.applications-data
+  layerName: application
+  after:
+    source: application.applicationfunction.build-applications
+    target: data-model.objectschema.applications-data
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-02T11:28:16.825Z
+  sequenceNumber: 21
+- type: relationship-add
+  elementId: application.applicationfunction.build-applications::accesses::data-model.objectschema.application
+  layerName: application
+  after:
+    source: application.applicationfunction.build-applications
+    target: data-model.objectschema.application
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-02T11:28:17.439Z
+  sequenceNumber: 22
+- type: relationship-add
+  elementId: application.applicationfunction.build-applications::accesses::data-model.objectschema.edge-manifest
+  layerName: application
+  after:
+    source: application.applicationfunction.build-applications
+    target: data-model.objectschema.edge-manifest
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-02T11:28:18.054Z
+  sequenceNumber: 23
+- type: relationship-add
+  elementId: application.applicationfunction.build-applications::accesses::data-model.objectschema.docker-data
+  layerName: application
+  after:
+    source: application.applicationfunction.build-applications
+    target: data-model.objectschema.docker-data
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-02T11:28:18.668Z
+  sequenceNumber: 24
+- type: relationship-add
+  elementId: application.applicationfunction.build-applications::accesses::data-model.objectschema.lab-data
+  layerName: application
+  after:
+    source: application.applicationfunction.build-applications
+    target: data-model.objectschema.lab-data
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-02T11:28:19.302Z
+  sequenceNumber: 25
+- type: relationship-add
+  elementId: application.applicationfunction.build-applications::depends-on::application.applicationfunction.build-topology
+  layerName: application
+  after:
+    source: application.applicationfunction.build-applications
+    target: application.applicationfunction.build-topology
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-02T11:28:19.909Z
+  sequenceNumber: 26
+- type: relationship-add
+  elementId: application.applicationfunction.build-applications::depends-on::application.applicationfunction.transform-metrics
+  layerName: application
+  after:
+    source: application.applicationfunction.build-applications
+    target: application.applicationfunction.transform-metrics
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-02T11:28:20.520Z
+  sequenceNumber: 27
+- type: relationship-add
+  elementId: application.applicationcomponent.dashboard-server::assigned-to::application.applicationfunction.build-applications
+  layerName: application
+  after:
+    source: application.applicationcomponent.dashboard-server
+    target: application.applicationfunction.build-applications
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-02T11:28:21.148Z
+  sequenceNumber: 28
+- type: relationship-add
+  elementId: application.applicationcomponent.dashboard-client::assigned-to::application.applicationfunction.use-applications
+  layerName: application
+  after:
+    source: application.applicationcomponent.dashboard-client
+    target: application.applicationfunction.use-applications
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-02T11:28:21.754Z
+  sequenceNumber: 29
+- type: relationship-add
+  elementId: application.applicationfunction.load-manifest::realizes::application.applicationservice.applications-service
+  layerName: application
+  after:
+    source: application.applicationfunction.load-manifest
+    target: application.applicationservice.applications-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-02T11:28:22.394Z
+  sequenceNumber: 30
+- type: relationship-add
+  elementId: application.applicationservice.applications-service::serves::ux.view.applications-view
+  layerName: application
+  after:
+    source: application.applicationservice.applications-service
+    target: ux.view.applications-view
+    predicate: serves
+    layer: application
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-02T11:28:23.032Z
+  sequenceNumber: 31
+- type: relationship-add
+  elementId: application.applicationservice.applications-service::serves::ux.view.overview-view
+  layerName: application
+  after:
+    source: application.applicationservice.applications-service
+    target: ux.view.overview-view
+    predicate: serves
+    layer: application
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-02T11:28:23.661Z
+  sequenceNumber: 32
+- type: relationship-add
+  elementId: application.applicationservice.applications-service::serves::application.applicationfunction.use-applications
+  layerName: application
+  after:
+    source: application.applicationservice.applications-service
+    target: application.applicationfunction.use-applications
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-02T11:28:24.278Z
+  sequenceNumber: 33
+- type: relationship-add
+  elementId: application.applicationservice.applications-service::realizes::motivation.goal.see-homelab-health-from-real-data
+  layerName: application
+  after:
+    source: application.applicationservice.applications-service
+    target: motivation.goal.see-homelab-health-from-real-data
+    predicate: realizes
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-02T11:28:24.914Z
+  sequenceNumber: 34
+- type: relationship-add
+  elementId: api.operation.get-api-applications::references::application.applicationservice.applications-service
+  layerName: api
+  after:
+    source: api.operation.get-api-applications
+    target: application.applicationservice.applications-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-02T11:28:25.599Z
+  sequenceNumber: 35
+- type: relationship-add
+  elementId: api.operation.get-api-applications::serves::application.applicationcomponent.dashboard-client
+  layerName: api
+  after:
+    source: api.operation.get-api-applications
+    target: application.applicationcomponent.dashboard-client
+    predicate: serves
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-02T11:28:26.227Z
+  sequenceNumber: 36
+- type: relationship-add
+  elementId: ux.view.applications-view::composes::ux.subview.applications-panel
+  layerName: ux
+  after:
+    source: ux.view.applications-view
+    target: ux.subview.applications-panel
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-02T11:28:26.875Z
+  sequenceNumber: 37
+- type: relationship-add
+  elementId: ux.view.overview-view::composes::ux.subview.applications-panel
+  layerName: ux
+  after:
+    source: ux.view.overview-view
+    target: ux.subview.applications-panel
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-02T11:28:27.530Z
+  sequenceNumber: 38
+- type: relationship-delete
+  elementId: application.applicationservice.cluster-service::serves::ux.view.applications-view
+  layerName: application
+  before:
+    source: application.applicationservice.cluster-service
+    target: ux.view.applications-view
+    predicate: serves
+    layer: application
+    targetLayer: ux
+  timestamp: 2026-12-02T11:28:39.634Z
+  sequenceNumber: 39
+- type: update
+  elementId: testing.testcasesketch.container-state-apps-from-docker-lists-every-container-as-an-application-on-its-host
+  layerName: testing
+  before:
+    id: ed9e17cb-1e33-44f0-a88d-78599af17742
+    path: testing.testcasesketch.container-state-apps-from-docker-lists-every-container-as-an-application-on-its-host
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: containerState / appsFromDocker > lists every container as an application on its host
+    attributes: &a9
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/metrics-transformer.test.ts
+          symbol: containerState / appsFromDocker > lists every container as an application on its host
+    metadata: &a10
+      created_at: 2026-12-01T18:42:03.718Z
+      updated_at: 2026-12-01T18:42:03.718Z
+      version: 1
+  after:
+    id: ed9e17cb-1e33-44f0-a88d-78599af17742
+    path: testing.testcasesketch.container-state-apps-from-docker-lists-every-container-as-an-application-on-its-host
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: containerState / containersFromDocker > lists every container on its host
+    attributes: *a9
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/metrics-transformer.test.ts
+          symbol: containerState / containersFromDocker > lists every container on its host
+    metadata: *a10
+  timestamp: 2026-12-02T11:28:40.278Z
+  sequenceNumber: 40
+- type: update
+  elementId: testing.testcasesketch.container-state-apps-from-docker-maps-docker-state-and-health-onto-application-state
+  layerName: testing
+  before:
+    id: 97518b0d-ee94-4641-9e5b-e47311caa7bb
+    path: testing.testcasesketch.container-state-apps-from-docker-maps-docker-state-and-health-onto-application-state
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: containerState / appsFromDocker > maps Docker state and health onto application state
+    attributes: &a11
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/metrics-transformer.test.ts
+          symbol: containerState / appsFromDocker > maps Docker state and health onto application state
+    metadata: &a12
+      created_at: 2026-12-01T18:42:03.718Z
+      updated_at: 2026-12-01T18:42:03.718Z
+      version: 1
+  after:
+    id: 97518b0d-ee94-4641-9e5b-e47311caa7bb
+    path: testing.testcasesketch.container-state-apps-from-docker-maps-docker-state-and-health-onto-application-state
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: containerState / containersFromDocker > maps Docker state and health onto a container state
+    attributes: *a11
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/metrics-transformer.test.ts
+          symbol: containerState / containersFromDocker > maps Docker state and health onto a container state
+    metadata: *a12
+  timestamp: 2026-12-02T11:28:40.917Z
+  sequenceNumber: 41
+- type: update
+  elementId: testing.testcasesketch.transform-metrics-counts-running-containers-per-host-and-lists-apps-from-docker
+  layerName: testing
+  before:
+    id: d1137905-a07e-43f2-baea-32c05f2a3d85
+    path: testing.testcasesketch.transform-metrics-counts-running-containers-per-host-and-lists-apps-from-docker
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: transformMetrics > counts running containers per host and lists apps from Docker
+    attributes: &a13
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/metrics-transformer.test.ts
+          symbol: transformMetrics > counts running containers per host and lists apps from Docker
+    metadata: &a14
+      created_at: 2026-12-01T18:42:03.718Z
+      updated_at: 2026-12-01T18:42:03.718Z
+      version: 1
+  after:
+    id: d1137905-a07e-43f2-baea-32c05f2a3d85
+    path: testing.testcasesketch.transform-metrics-counts-running-containers-per-host-and-lists-apps-from-docker
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: transformMetrics > counts running containers per host and lists containers from Docker
+    attributes: *a13
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/metrics-transformer.test.ts
+          symbol: transformMetrics > counts running containers per host and lists containers from Docker
+    metadata: *a14
+  timestamp: 2026-12-02T11:28:41.552Z
+  sequenceNumber: 42
+- type: add
+  elementId: testing.testcasesketch.build-applications-lists-every-hostname-once-by-name
+  layerName: testing
+  after:
+    id: d5315348-4238-4e11-94c2-3b44bb81bdd8
+    path: testing.testcasesketch.build-applications-lists-every-hostname-once-by-name
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: buildApplications > lists every hostname once, by name
+    description: Caddy virtual hosts and tunnel routes become one application per hostname, sorted by name.
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/applications.test.ts
+          symbol: buildApplications > lists every hostname once, by name
+    metadata:
+      created_at: 2026-12-02T11:28:42.144Z
+      updated_at: 2026-12-02T11:28:42.144Z
+      version: 1
+  timestamp: 2026-12-02T11:28:42.159Z
+  sequenceNumber: 43
+- type: add
+  elementId: testing.testcasesketch.build-applications-says-how-each-is-reached
+  layerName: testing
+  after:
+    id: 2aa931bd-7c37-41ad-8656-8bb83b3679fb
+    path: testing.testcasesketch.build-applications-says-how-each-is-reached
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: buildApplications > says how each is reached
+    description: Tailnet and LAN virtual hosts and Cloudflare routes carry their access, host and upstream.
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/applications.test.ts
+          symbol: buildApplications > says how each is reached
+    metadata:
+      created_at: 2026-12-02T11:28:43.393Z
+      updated_at: 2026-12-02T11:28:43.393Z
+      version: 1
+  timestamp: 2026-12-02T11:28:43.408Z
+  sequenceNumber: 44
+- type: add
+  elementId: testing.testcasesketch.build-applications-maps-an-application-to-its-serving-container-and-alone-in-its-project-its-e11fae92
+  layerName: testing
+  after:
+    id: e9abaa82-c936-4d70-986c-62fa4a742c13
+    path: testing.testcasesketch.build-applications-maps-an-application-to-its-serving-container-and-alone-in-its-project-its-e11fae92
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: buildApplications > maps an application to its serving container and, alone in its project, its Compose neighbours
+    description: kibana brings elasticsearch from its project; phone-home's routes each show only their own MCP server; an unhealthy server makes the application err.
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/applications.test.ts
+          symbol: buildApplications > maps an application to its serving container and, alone in its project, its Compose neighbours
+    metadata:
+      created_at: 2026-12-02T11:28:44.663Z
+      updated_at: 2026-12-02T11:28:44.663Z
+      version: 1
+  timestamp: 2026-12-02T11:28:44.678Z
+  sequenceNumber: 45
+- type: add
+  elementId: testing.testcasesketch.build-applications-falls-back-to-the-host-when-no-container-serves-it
+  layerName: testing
+  after:
+    id: 52151abd-e41b-427b-bfaa-626f4e9209cd
+    path: testing.testcasesketch.build-applications-falls-back-to-the-host-when-no-container-serves-it
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: buildApplications > falls back to the host when no container serves it
+    description: "An application outside Docker takes its host's state: offline for an offline host, unknown otherwise or for an unknown address."
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/applications.test.ts
+          symbol: buildApplications > falls back to the host when no container serves it
+    metadata:
+      created_at: 2026-12-02T11:28:45.923Z
+      updated_at: 2026-12-02T11:28:45.923Z
+      version: 1
+  timestamp: 2026-12-02T11:28:45.940Z
+  sequenceNumber: 46
+- type: add
+  elementId: testing.testcasesketch.build-applications-has-no-applications-without-a-manifest
+  layerName: testing
+  after:
+    id: 757e026f-f27c-40b5-9b10-c7e01358b853
+    path: testing.testcasesketch.build-applications-has-no-applications-without-a-manifest
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: buildApplications > has no applications without a manifest
+    description: Without the edge manifest the list is empty.
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/applications.test.ts
+          symbol: buildApplications > has no applications without a manifest
+    metadata:
+      created_at: 2026-12-02T11:28:47.192Z
+      updated_at: 2026-12-02T11:28:47.192Z
+      version: 1
+  timestamp: 2026-12-02T11:28:47.208Z
+  sequenceNumber: 47
+- type: add
+  elementId: testing.testcasesketch.server-routes-get-api-applications-returns-applications-with-status-200-when-no-degradation
+  layerName: testing
+  after:
+    id: e2da157f-f688-4b42-8bd0-5059b61fd1c5
+    path: testing.testcasesketch.server-routes-get-api-applications-returns-applications-with-status-200-when-no-degradation
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Server Routes > GET /api/applications > returns applications with status 200 when no degradation
+    description: With every source answering, 200 and source real.
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/index.test.ts
+          symbol: Server Routes > GET /api/applications > returns applications with status 200 when no degradation
+    metadata:
+      created_at: 2026-12-02T11:28:48.475Z
+      updated_at: 2026-12-02T11:28:48.475Z
+      version: 1
+  timestamp: 2026-12-02T11:28:48.491Z
+  sequenceNumber: 48
+- type: add
+  elementId: testing.testcasesketch.server-routes-get-api-applications-returns-206-when-the-manifest-is-missing
+  layerName: testing
+  after:
+    id: 6545a0d3-3ac5-430a-aaa5-a56af8051f59
+    path: testing.testcasesketch.server-routes-get-api-applications-returns-206-when-the-manifest-is-missing
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Server Routes > GET /api/applications > returns 206 when the manifest is missing
+    description: A missing manifest is a degraded response.
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/index.test.ts
+          symbol: Server Routes > GET /api/applications > returns 206 when the manifest is missing
+    metadata:
+      created_at: 2026-12-02T11:28:49.746Z
+      updated_at: 2026-12-02T11:28:49.746Z
+      version: 1
+  timestamp: 2026-12-02T11:28:49.762Z
+  sequenceNumber: 49
+- type: add
+  elementId: testing.testcasesketch.server-routes-get-api-applications-returns-500-when-cache-fails
+  layerName: testing
+  after:
+    id: b639a364-0df9-4c50-96f9-ca00f92693e5
+    path: testing.testcasesketch.server-routes-get-api-applications-returns-500-when-cache-fails
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Server Routes > GET /api/applications > returns 500 when cache fails
+    description: A failed build is a 500.
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/index.test.ts
+          symbol: Server Routes > GET /api/applications > returns 500 when cache fails
+    metadata:
+      created_at: 2026-12-02T11:28:51.004Z
+      updated_at: 2026-12-02T11:28:51.004Z
+      version: 1
+  timestamp: 2026-12-02T11:28:51.020Z
+  sequenceNumber: 50
+- type: relationship-add
+  elementId: testing.testcasesketch.build-applications-lists-every-hostname-once-by-name::tests::application.applicationfunction.build-applications
+  layerName: testing
+  after:
+    source: testing.testcasesketch.build-applications-lists-every-hostname-once-by-name
+    target: application.applicationfunction.build-applications
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-02T11:29:04.921Z
+  sequenceNumber: 51
+- type: relationship-add
+  elementId: testing.testcasesketch.build-applications-says-how-each-is-reached::tests::application.applicationfunction.build-applications
+  layerName: testing
+  after:
+    source: testing.testcasesketch.build-applications-says-how-each-is-reached
+    target: application.applicationfunction.build-applications
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-02T11:29:05.600Z
+  sequenceNumber: 52
+- type: relationship-add
+  elementId: testing.testcasesketch.build-applications-maps-an-application-to-its-serving-container-and-alone-in-its-project-its-e11fae92::tests::application.applicationfunction.build-applications
+  layerName: testing
+  after:
+    source: testing.testcasesketch.build-applications-maps-an-application-to-its-serving-container-and-alone-in-its-project-its-e11fae92
+    target: application.applicationfunction.build-applications
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-02T11:29:06.278Z
+  sequenceNumber: 53
+- type: relationship-add
+  elementId: testing.testcasesketch.build-applications-falls-back-to-the-host-when-no-container-serves-it::tests::application.applicationfunction.build-applications
+  layerName: testing
+  after:
+    source: testing.testcasesketch.build-applications-falls-back-to-the-host-when-no-container-serves-it
+    target: application.applicationfunction.build-applications
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-02T11:29:06.959Z
+  sequenceNumber: 54
+- type: relationship-add
+  elementId: testing.testcasesketch.build-applications-has-no-applications-without-a-manifest::tests::application.applicationfunction.build-applications
+  layerName: testing
+  after:
+    source: testing.testcasesketch.build-applications-has-no-applications-without-a-manifest
+    target: application.applicationfunction.build-applications
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-02T11:29:07.632Z
+  sequenceNumber: 55
+- type: relationship-add
+  elementId: testing.testcasesketch.server-routes-get-api-applications-returns-applications-with-status-200-when-no-degradation::tests::api.operation.get-api-applications
+  layerName: testing
+  after:
+    source: testing.testcasesketch.server-routes-get-api-applications-returns-applications-with-status-200-when-no-degradation
+    target: api.operation.get-api-applications
+    predicate: tests
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-02T11:29:08.320Z
+  sequenceNumber: 56
+- type: relationship-add
+  elementId: testing.testcasesketch.server-routes-get-api-applications-returns-206-when-the-manifest-is-missing::tests::api.operation.get-api-applications
+  layerName: testing
+  after:
+    source: testing.testcasesketch.server-routes-get-api-applications-returns-206-when-the-manifest-is-missing
+    target: api.operation.get-api-applications
+    predicate: tests
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-02T11:29:09.018Z
+  sequenceNumber: 57
+- type: relationship-add
+  elementId: testing.testcasesketch.server-routes-get-api-applications-returns-500-when-cache-fails::tests::api.operation.get-api-applications
+  layerName: testing
+  after:
+    source: testing.testcasesketch.server-routes-get-api-applications-returns-500-when-cache-fails
+    target: api.operation.get-api-applications
+    predicate: tests
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-02T11:29:09.680Z
+  sequenceNumber: 58

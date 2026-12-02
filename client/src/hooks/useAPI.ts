@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import type {
-  LAB_DATA, DOCKER_DATA, TOPOLOGY_DATA, STATUS_DATA, NETWORK_DATA,
+  LAB_DATA, DOCKER_DATA, TOPOLOGY_DATA, STATUS_DATA, NETWORK_DATA, APPLICATIONS_DATA,
   LOGS_DATA, STORAGE_DATA,
 } from '@homelab/shared';
 
@@ -101,6 +101,24 @@ export function useDocker() {
     refetchInterval: 30000,
     staleTime: 10000,
     gcTime: 15 * 60 * 1000,
+  });
+}
+
+// Applications: the hostnames in the edge manifest and what serves them
+export function useApplications() {
+  return useQuery({
+    queryKey: ['applications'],
+    queryFn: async () => {
+      const response = await fetchJSON<APPLICATIONS_DATA>(`${API_BASE}/applications`);
+      return {
+        ...response.data,
+        degraded: response.degraded,
+        source: response.source,
+      };
+    },
+    refetchInterval: 30000,
+    staleTime: 20000,
+    gcTime: 10 * 60 * 1000,
   });
 }
 

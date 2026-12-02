@@ -4,7 +4,8 @@ import { AlertStrip, PageHeader, StatGrid, StatTile, Chip, Button } from '@tinke
 import { Icon } from '@tinkermonkey/heimdall-ui';
 import { HostCard } from './HostCard';
 import { GatewayPanel } from './GatewayPanel';
-import { AppsPanel } from './AppsPanel';
+import { ApplicationsPanel } from '../applications/ApplicationsPanel';
+import { useApplications } from '../../hooks/useAPI';
 import { asEyebrow } from '../../utils/pageHeader';
 import { timeAgo } from '../../utils/time';
 
@@ -16,8 +17,9 @@ interface OverviewViewProps {
 export const OverviewView: React.FC<OverviewViewProps> = ({ data, onRefresh }) => {
   const { cluster, gateway } = data;
   const offline = data.servers.filter(s => s.status === 'offline').map(s => s.id);
-  const running = data.apps.filter(a => a.state === 'running').length;
-  const failing = data.apps.filter(a => a.state === 'failed' || a.state === 'degraded').length;
+  const running = data.containers.filter(c => c.state === 'running').length;
+  const failing = data.containers.filter(c => c.state === 'failed' || c.state === 'degraded').length;
+  const { data: apps } = useApplications();
 
   return (
     <div className="overview-view">
@@ -30,7 +32,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ data, onRefresh }) =
         )}
         idChip={`/cluster/${cluster.name.toLowerCase()}`}
         title="Overview"
-        subtitle="Resource state across hosts, gateway health, and deployed services. All systems polled every 15 s."
+        subtitle="Resource state across hosts, gateway health, and the applications they serve. Polled every 15 s."
         actions={
           <Button variant="secondary" size="sm" onClick={onRefresh}>
             <Icon name="reload" size={13} />
@@ -57,7 +59,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ data, onRefresh }) =
         <StatTile
           color={failing > 0 ? 'rose' : 'cyan'}
           label="Containers running"
-          value={`${running}/${data.apps.length}`}
+          value={`${running}/${data.containers.length}`}
           meta={failing > 0 ? `${failing} unhealthy` : 'all healthy'}
           metaIcon={failing > 0 ? 'alert' : 'check'}
         />
@@ -83,7 +85,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ data, onRefresh }) =
       </div>
 
       <GatewayPanel gateway={gateway} />
-      <AppsPanel apps={data.apps} />
+      {apps && apps.applications.length > 0 && <ApplicationsPanel applications={apps.applications} />}
     </div>
   );
 };

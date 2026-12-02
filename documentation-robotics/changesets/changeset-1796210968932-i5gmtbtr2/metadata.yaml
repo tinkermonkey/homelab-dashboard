@@ -1,0 +1,15 @@
+id: changeset-1796210968932-i5gmtbtr2
+name: applications-page-feature
+description: "Follow-up to applications-as-hostnames (PR #111, #104): the Applications page feature describes hostnames, and the Applications service points at its source."
+created: 2026-12-02T11:29:28.944Z
+modified: 2026-12-02T11:29:30.863Z
+status: committed
+baseSnapshot: v2:sha256:fdd6b37219ba8e9c87c73e67b6c55289aee80931f835cdc7579ad94a1aa409ea
+origin:
+  kind: cli
+purpose: plan
+stats:
+  additions: 0
+  modifications: 2
+  deletions: 0
+lastSequence: 1

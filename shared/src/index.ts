@@ -68,8 +68,8 @@ export interface Gateway {
   clientsTotal?: number;
 }
 
-// An application is a container from the Docker inventory (list_containers).
-export interface App {
+// A container from the Docker inventory (list_containers), summarised.
+export interface ContainerSummary {
   id: string; // container name
   host: string;
   image: string;
@@ -91,7 +91,7 @@ export interface LAB_DATA {
   };
   servers: Server[];
   gateway: Gateway;
-  apps: App[];
+  containers: ContainerSummary[];
   degraded?: string[];
   source?: 'real' | 'mock';
 }
@@ -187,6 +187,34 @@ export interface TopologyEdge {
   label?: string;
   mbps?: number; // current throughput, both directions
   bytes?: number; // volume over the last 24 h (traffic edges)
+}
+
+// An application is a service reached at a hostname: a Caddy virtual host or
+// a Cloudflare tunnel route from the edge manifest, with the containers
+// behind it (/api/applications).
+export type ApplicationAccess = 'cloudflare' | 'tailscale' | 'lan';
+
+export interface ApplicationContainer {
+  name: string;
+  host: string;
+  state: ContainerSummary['state'];
+}
+
+export interface Application {
+  hostname: string; // e.g. dashboard.austinsand.com
+  name: string; // the hostname's first label, e.g. dashboard
+  access: ApplicationAccess; // Cloudflare tunnel, or Caddy on the tailnet or the LAN
+  host: string | null; // the host serving it, when the manifest says
+  upstream: string | null; // where Caddy or the tunnel forwards, e.g. 192.168.0.72:8080
+  status: TopologyStatus; // the serving container's health, else its host's
+  containers: ApplicationContainer[]; // the serving container first, then its Compose neighbours
+}
+
+export interface APPLICATIONS_DATA {
+  applications: Application[];
+  generatedAt: string;
+  degraded?: string[];
+  source?: 'real' | 'unavailable';
 }
 
 export interface TOPOLOGY_DATA {

@@ -96,3 +96,22 @@ application.applicationservice.storage-service:
     created_at: 2026-12-01T18:43:24.061Z
     updated_at: 2026-12-01T18:43:24.061Z
     version: 1
+application.applicationservice.applications-service:
+  id: b9f9791b-dd5c-473b-9de5-04ebc233d00f
+  path: application.applicationservice.applications-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Applications service
+  description: What people reach at a hostname, with the host and containers that serve it and their health.
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: server/src/transformers/applications.ts
+        symbol: buildApplications
+  metadata:
+    created_at: 2026-12-02T11:27:59.347Z
+    updated_at: 2026-12-02T11:27:59.347Z
+    version: 1

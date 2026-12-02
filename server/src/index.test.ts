@@ -56,7 +56,7 @@ const mockLabData: LAB_DATA = {
     vpnPeers: 0,
     vpnPeersActive: 0,
   },
-  apps: [],
+  containers: [],
 };
 
 const mockDockerData: DOCKER_DATA = {
@@ -280,6 +280,27 @@ describe('Server Routes', () => {
 
       expect(response.statusCode).toBe(206);
       expect(JSON.parse(response.body).source).toBe('mock');
+    });
+  });
+
+  describe('GET /api/applications', () => {
+    it('returns applications with status 200 when no degradation', async () => {
+      vi.mocked(getCachedData).mockResolvedValue({ applications: [], generatedAt: '', degraded: [], source: 'real' });
+      const response = await fastify.inject({ method: 'GET', url: '/api/applications' });
+      expect(response.statusCode).toBe(200);
+      expect(JSON.parse(response.body).source).toBe('real');
+    });
+
+    it('returns 206 when the manifest is missing', async () => {
+      vi.mocked(getCachedData).mockResolvedValue({ applications: [], generatedAt: '', degraded: ['manifest'], source: 'unavailable' });
+      const response = await fastify.inject({ method: 'GET', url: '/api/applications' });
+      expect(response.statusCode).toBe(206);
+    });
+
+    it('returns 500 when cache fails', async () => {
+      vi.mocked(getCachedData).mockRejectedValue(new Error('boom'));
+      const response = await fastify.inject({ method: 'GET', url: '/api/applications' });
+      expect(response.statusCode).toBe(500);
     });
   });
 

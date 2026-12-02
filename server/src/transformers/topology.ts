@@ -59,7 +59,7 @@ export function containerFor(docker: DOCKER_DATA | null, host: string, service: 
     ?? null;
 }
 
-function containerStatus(c: Container): TopologyStatus {
+export function containerStatus(c: Container): TopologyStatus {
   const state = containerState(c);
   if (state === 'running') return 'ok';
   if (state === 'degraded' || state === 'updating') return 'warn';

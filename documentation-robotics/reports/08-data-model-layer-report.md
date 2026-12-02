@@ -16,10 +16,10 @@ Data entities, relationships, and data structure definitions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 14    |
-| Intra-Layer Relationships | 6     |
-| Inter-Layer Relationships | 21    |
-| Inbound Relationships     | 21    |
+| Elements                  | 16    |
+| Intra-Layer Relationships | 7     |
+| Inter-Layer Relationships | 26    |
+| Inbound Relationships     | 26    |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -31,8 +31,10 @@ Data entities, relationships, and data structure definitions.
 ```mermaid
 flowchart LR
   subgraph data_model
-    data_model_objectschema_app["App"]
+    data_model_objectschema_application["Application"]
+    data_model_objectschema_applications_data["APPLICATIONS_DATA"]
     data_model_objectschema_container["Container"]
+    data_model_objectschema_container_summary["ContainerSummary"]
     data_model_objectschema_docker_data["DOCKER_DATA"]
     data_model_objectschema_edge_manifest["EdgeManifest"]
     data_model_objectschema_gateway["Gateway"]
@@ -45,8 +47,9 @@ flowchart LR
     data_model_objectschema_topology_data["TOPOLOGY_DATA"]
     data_model_objectschema_topology_edge["TopologyEdge"]
     data_model_objectschema_topology_node["TopologyNode"]
+    data_model_objectschema_applications_data -->|references| data_model_objectschema_application
     data_model_objectschema_docker_data -->|references| data_model_objectschema_container
-    data_model_objectschema_lab_data -->|references| data_model_objectschema_app
+    data_model_objectschema_lab_data -->|references| data_model_objectschema_container_summary
     data_model_objectschema_lab_data -->|references| data_model_objectschema_gateway
     data_model_objectschema_lab_data -->|references| data_model_objectschema_server
     data_model_objectschema_topology_data -->|references| data_model_objectschema_topology_edge
@@ -78,39 +81,44 @@ flowchart TB
 
 ## Inter-Layer Relationships Table
 
-| Relationship ID                                                     | Source Node                                              | Dest Node                               | Dest Layer   | Predicate  | Cardinality  | Strength |
-| ------------------------------------------------------------------- | -------------------------------------------------------- | --------------------------------------- | ------------ | ---------- | ------------ | -------- |
-| `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.dashboard-server`      | `data-model.objectschema.lab-data`      | `data-model` | `accesses` | many-to-many | medium   |
-| `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.dashboard-server`      | `data-model.objectschema.logs-data`     | `data-model` | `accesses` | many-to-many | medium   |
-| `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.dashboard-server`      | `data-model.objectschema.status-data`   | `data-model` | `accesses` | many-to-many | medium   |
-| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-topology`         | `data-model.objectschema.container`     | `data-model` | `accesses` | many-to-many | medium   |
-| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-topology`         | `data-model.objectschema.docker-data`   | `data-model` | `accesses` | many-to-many | medium   |
-| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-topology`         | `data-model.objectschema.edge-manifest` | `data-model` | `accesses` | many-to-many | medium   |
-| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-topology`         | `data-model.objectschema.lab-data`      | `data-model` | `accesses` | many-to-many | medium   |
-| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-topology`         | `data-model.objectschema.topology-data` | `data-model` | `accesses` | many-to-many | medium   |
-| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-topology`         | `data-model.objectschema.topology-edge` | `data-model` | `accesses` | many-to-many | medium   |
-| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-topology`         | `data-model.objectschema.topology-node` | `data-model` | `accesses` | many-to-many | medium   |
-| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.load-manifest`          | `data-model.objectschema.edge-manifest` | `data-model` | `accesses` | many-to-many | medium   |
-| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.to-lan-graph`           | `data-model.objectschema.network-data`  | `data-model` | `accesses` | many-to-many | medium   |
-| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-docker-data`  | `data-model.objectschema.docker-data`   | `data-model` | `accesses` | many-to-many | medium   |
-| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-log-records`  | `data-model.objectschema.logs-data`     | `data-model` | `accesses` | many-to-many | medium   |
-| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-metrics`      | `data-model.objectschema.app`           | `data-model` | `accesses` | many-to-many | medium   |
-| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-metrics`      | `data-model.objectschema.container`     | `data-model` | `accesses` | many-to-many | medium   |
-| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-metrics`      | `data-model.objectschema.docker-data`   | `data-model` | `accesses` | many-to-many | medium   |
-| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-metrics`      | `data-model.objectschema.lab-data`      | `data-model` | `accesses` | many-to-many | medium   |
-| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-metrics`      | `data-model.objectschema.server`        | `data-model` | `accesses` | many-to-many | medium   |
-| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-network-data` | `data-model.objectschema.network-data`  | `data-model` | `accesses` | many-to-many | medium   |
-| `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.storage-service`         | `data-model.objectschema.storage-data`  | `data-model` | `accesses` | many-to-many | medium   |
+| Relationship ID                                                     | Source Node                                              | Dest Node                                   | Dest Layer   | Predicate  | Cardinality  | Strength |
+| ------------------------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------- | ------------ | ---------- | ------------ | -------- |
+| `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.dashboard-server`      | `data-model.objectschema.lab-data`          | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.dashboard-server`      | `data-model.objectschema.logs-data`         | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.dashboard-server`      | `data-model.objectschema.status-data`       | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-applications`     | `data-model.objectschema.application`       | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-applications`     | `data-model.objectschema.applications-data` | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-applications`     | `data-model.objectschema.docker-data`       | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-applications`     | `data-model.objectschema.edge-manifest`     | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-applications`     | `data-model.objectschema.lab-data`          | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-topology`         | `data-model.objectschema.container`         | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-topology`         | `data-model.objectschema.docker-data`       | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-topology`         | `data-model.objectschema.edge-manifest`     | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-topology`         | `data-model.objectschema.lab-data`          | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-topology`         | `data-model.objectschema.topology-data`     | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-topology`         | `data-model.objectschema.topology-edge`     | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-topology`         | `data-model.objectschema.topology-node`     | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.load-manifest`          | `data-model.objectschema.edge-manifest`     | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.to-lan-graph`           | `data-model.objectschema.network-data`      | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-docker-data`  | `data-model.objectschema.docker-data`       | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-log-records`  | `data-model.objectschema.logs-data`         | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-metrics`      | `data-model.objectschema.container`         | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-metrics`      | `data-model.objectschema.container-summary` | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-metrics`      | `data-model.objectschema.docker-data`       | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-metrics`      | `data-model.objectschema.lab-data`          | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-metrics`      | `data-model.objectschema.server`            | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-network-data` | `data-model.objectschema.network-data`      | `data-model` | `accesses` | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.storage-service`         | `data-model.objectschema.storage-data`      | `data-model` | `accesses` | many-to-many | medium   |
 
 ## Element Reference
 
-### App {#app}
+### Application {#application}
 
-**ID**: `data-model.objectschema.app`
+**ID**: `data-model.objectschema.application`
 
 **Type**: `objectschema`
 
-A container as an application.
+A service reached at a hostname: how it is reached (Cloudflare tunnel, tailnet, LAN), its host and upstream, the containers behind it and its health.
 
 #### Attributes
 
@@ -120,10 +128,31 @@ A container as an application.
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate    | Direction |
-| ----------- | --------------------------------------------------- | ------------ | --------- |
-| inter-layer | `application.applicationfunction.transform-metrics` | `accesses`   | inbound   |
-| intra-layer | `data-model.objectschema.lab-data`                  | `references` | inbound   |
+| Type        | Related Element                                      | Predicate    | Direction |
+| ----------- | ---------------------------------------------------- | ------------ | --------- |
+| inter-layer | `application.applicationfunction.build-applications` | `accesses`   | inbound   |
+| intra-layer | `data-model.objectschema.applications-data`          | `references` | inbound   |
+
+### APPLICATIONS_DATA {#applications-data}
+
+**ID**: `data-model.objectschema.applications-data`
+
+**Type**: `objectschema`
+
+The applications list from GET /api/applications, with degraded sources.
+
+#### Attributes
+
+| Name | Value  |
+| ---- | ------ |
+| type | object |
+
+#### Relationships
+
+| Type        | Related Element                                      | Predicate    | Direction |
+| ----------- | ---------------------------------------------------- | ------------ | --------- |
+| inter-layer | `application.applicationfunction.build-applications` | `accesses`   | inbound   |
+| intra-layer | `data-model.objectschema.application`                | `references` | outbound  |
 
 ### Container {#container}
 
@@ -147,6 +176,27 @@ One container's state, health, ports, mounts.
 | inter-layer | `application.applicationfunction.transform-metrics` | `accesses`   | inbound   |
 | intra-layer | `data-model.objectschema.docker-data`               | `references` | inbound   |
 
+### ContainerSummary {#containersummary}
+
+**ID**: `data-model.objectschema.container-summary`
+
+**Type**: `objectschema`
+
+A container from the Docker inventory, summarised for the cluster payload: name, host, image, tag, state.
+
+#### Attributes
+
+| Name | Value  |
+| ---- | ------ |
+| type | object |
+
+#### Relationships
+
+| Type        | Related Element                                     | Predicate    | Direction |
+| ----------- | --------------------------------------------------- | ------------ | --------- |
+| inter-layer | `application.applicationfunction.transform-metrics` | `accesses`   | inbound   |
+| intra-layer | `data-model.objectschema.lab-data`                  | `references` | inbound   |
+
 ### DOCKER_DATA {#docker-data}
 
 **ID**: `data-model.objectschema.docker-data`
@@ -165,6 +215,7 @@ Docker inventory per host.
 
 | Type        | Related Element                                         | Predicate    | Direction |
 | ----------- | ------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `application.applicationfunction.build-applications`    | `accesses`   | inbound   |
 | inter-layer | `application.applicationfunction.build-topology`        | `accesses`   | inbound   |
 | inter-layer | `application.applicationfunction.transform-docker-data` | `accesses`   | inbound   |
 | inter-layer | `application.applicationfunction.transform-metrics`     | `accesses`   | inbound   |
@@ -186,10 +237,11 @@ The edge manifest Ansible writes: hosts, services, Caddy vhosts, tunnels, tailne
 
 #### Relationships
 
-| Type        | Related Element                                  | Predicate  | Direction |
-| ----------- | ------------------------------------------------ | ---------- | --------- |
-| inter-layer | `application.applicationfunction.build-topology` | `accesses` | inbound   |
-| inter-layer | `application.applicationfunction.load-manifest`  | `accesses` | inbound   |
+| Type        | Related Element                                      | Predicate  | Direction |
+| ----------- | ---------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationfunction.build-applications` | `accesses` | inbound   |
+| inter-layer | `application.applicationfunction.build-topology`     | `accesses` | inbound   |
+| inter-layer | `application.applicationfunction.load-manifest`      | `accesses` | inbound   |
 
 ### Gateway {#gateway}
 
@@ -217,7 +269,7 @@ The UDM WAN link, gateway load and last speedtest.
 
 **Type**: `objectschema`
 
-Cluster payload: cluster summary, servers, gateway, apps.
+The cluster payload: identity, hosts with metrics, gateway, and the container summaries from Docker.
 
 #### Attributes
 
@@ -227,14 +279,15 @@ Cluster payload: cluster summary, servers, gateway, apps.
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate    | Direction |
-| ----------- | --------------------------------------------------- | ------------ | --------- |
-| inter-layer | `application.applicationcomponent.dashboard-server` | `accesses`   | inbound   |
-| inter-layer | `application.applicationfunction.build-topology`    | `accesses`   | inbound   |
-| inter-layer | `application.applicationfunction.transform-metrics` | `accesses`   | inbound   |
-| intra-layer | `data-model.objectschema.app`                       | `references` | outbound  |
-| intra-layer | `data-model.objectschema.gateway`                   | `references` | outbound  |
-| intra-layer | `data-model.objectschema.server`                    | `references` | outbound  |
+| Type        | Related Element                                      | Predicate    | Direction |
+| ----------- | ---------------------------------------------------- | ------------ | --------- |
+| inter-layer | `application.applicationcomponent.dashboard-server`  | `accesses`   | inbound   |
+| inter-layer | `application.applicationfunction.build-applications` | `accesses`   | inbound   |
+| inter-layer | `application.applicationfunction.build-topology`     | `accesses`   | inbound   |
+| inter-layer | `application.applicationfunction.transform-metrics`  | `accesses`   | inbound   |
+| intra-layer | `data-model.objectschema.container-summary`          | `references` | outbound  |
+| intra-layer | `data-model.objectschema.gateway`                    | `references` | outbound  |
+| intra-layer | `data-model.objectschema.server`                     | `references` | outbound  |
 
 ### LOGS_DATA {#logs-data}
 
@@ -405,4 +458,4 @@ A node on one of the seven layers.
 
 ---
 
-Generated: 2026-12-01T21:25:56.899Z | Model Version: 0.1.0
+Generated: 2026-12-02T11:29:10.627Z | Model Version: 0.1.0

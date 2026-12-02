@@ -5,7 +5,7 @@ application.applicationfunction.transform-metrics:
   type: applicationfunction
   layer_id: application
   name: transformMetrics
-  description: "Builds the cluster payload: host metrics and offline state from Metricbeat, gateway and WAN from the UDM, apps and container counts from Docker."
+  description: "Builds the cluster payload: host metrics and offline state from Metricbeat, gateway and WAN from the UDM, container summaries and counts from Docker."
   source_reference:
     provenance: extracted
     locations:
@@ -320,4 +320,38 @@ application.applicationfunction.to-lan-graph:
   metadata:
     created_at: 2026-12-01T20:51:35.877Z
     updated_at: 2026-12-01T20:51:35.877Z
+    version: 1
+application.applicationfunction.build-applications:
+  id: b9a1c9dc-d8fe-410e-ac68-f8852c8c5a87
+  path: application.applicationfunction.build-applications
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: buildApplications
+  description: Builds the applications from the edge manifest's hostnames, resolving each to its host and serving container; a Compose project that serves only that application adds its other containers. Health is the serving container's, else the host's.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/applications.ts
+        symbol: buildApplications
+  metadata:
+    created_at: 2026-12-02T11:27:58.788Z
+    updated_at: 2026-12-02T11:27:58.788Z
+    version: 1
+application.applicationfunction.use-applications:
+  id: b354eeb2-e5cc-4a11-8882-b1e0781087ee
+  path: application.applicationfunction.use-applications
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: useApplications
+  description: React Query hook polling the Applications service.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/hooks/useAPI.ts
+        symbol: useApplications
+  metadata:
+    created_at: 2026-12-02T11:27:59.910Z
+    updated_at: 2026-12-02T11:27:59.910Z
     version: 1

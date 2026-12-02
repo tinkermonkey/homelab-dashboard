@@ -1,43 +1,56 @@
 import React from 'react';
 import { PageHeader, Chip, AlertStrip } from '@tinkermonkey/heimdall-ui';
-import { useCluster } from '../../hooks/useAPI';
+import { useApplications, useCluster } from '../../hooks/useAPI';
 import { ErrorView } from '../shared/ErrorView';
-import { AppsPanel } from '../overview/AppsPanel';
+import { ApplicationsPanel } from './ApplicationsPanel';
 import { asEyebrow } from '../../utils/pageHeader';
 
 export const ApplicationsView: React.FC = () => {
-  const { data, isLoading, error } = useCluster();
+  const { data, isLoading, error } = useApplications();
+  const { data: clusterData } = useCluster();
 
-  if (isLoading) return <div style={{ padding: 24 }}>Loading…</div>;
+  if (isLoading) return <PageHeader eyebrow="" title="Loading applications…" />;
   if (error || !data) return (
     <ErrorView
-      title="Failed to Load Application Data"
-      message={error instanceof Error ? error.message : 'Could not fetch cluster data. Please try again in a moment.'}
+      title="Failed to Load Applications"
+      message={error instanceof Error ? error.message : 'Could not fetch applications. Please try again in a moment.'}
     />
   );
 
-  const apps = data.apps ?? [];
+  const failing = data.applications.filter(a => a.status === 'err' || a.status === 'warn' || a.status === 'offline');
 
   return (
     <>
       <PageHeader
         eyebrow={asEyebrow(
           <span className="eyebrow-row">
-            <Chip variant="cyan">services · {apps.length}</Chip>
-            <span className="mono-meta">polled every 15 s</span>
+            <Chip variant="cyan">applications · {data.applications.length}</Chip>
+            <span className="mono-meta">polled every 30 s</span>
           </span>
         )}
-        idChip={`/cluster/${(data?.cluster?.name ?? 'cluster').toLowerCase()}/apps`}
+        idChip={`/cluster/${(clusterData?.cluster?.name ?? 'cluster').toLowerCase()}/applications`}
         title="Applications"
-        subtitle="Every container running across the cluster, by host, from the Docker inventory."
+        subtitle="What you reach at a hostname: Caddy's virtual hosts on the tailnet and the LAN, and the Cloudflare tunnel's routes, each with the host and containers that serve it. Health is the serving container's."
       />
-      {data?.degraded && data.degraded.length > 0 && (
+      {data.degraded?.includes('manifest') ? (
         <AlertStrip
-          alerts={[{ id: 'degradation', severity: 'warn', message: `Partial Data: ${data?.degraded.join(', ')} are temporarily unavailable. Showing cached data.` }]}
-          style={{ marginBottom: '24px' }}
+          alerts={[{ id: 'manifest', severity: 'warn', message: 'The edge manifest (TOPOLOGY_MANIFEST) is missing, so there are no hostnames to list. The homelab-dashboard Ansible role writes it.' }]}
+        />
+      ) : data.degraded && data.degraded.length > 0 ? (
+        <AlertStrip
+          alerts={[{ id: 'degradation', severity: 'warn', message: `Partial data: ${data.degraded.join(', ')} unavailable, so some health and containers are missing.` }]}
+        />
+      ) : null}
+      {failing.length > 0 && (
+        <AlertStrip
+          alerts={[{
+            id: 'failing',
+            severity: failing.some(a => a.status === 'err') ? 'error' : 'warn',
+            message: `Needs attention: ${failing.map(a => a.name).join(', ')}`,
+          }]}
         />
       )}
-      <AppsPanel apps={apps} />
+      <ApplicationsPanel applications={data.applications} />
     </>
   );
 };

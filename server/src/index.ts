@@ -10,6 +10,7 @@ import { getCachedData, peekCache } from './cache.js';
 import { transformMetrics } from './transformers/metrics-transformer.js';
 import { transformDockerData } from './transformers/mcp-transformer.js';
 import { buildTopology, type EdgeManifest } from './transformers/topology.js';
+import { buildApplications } from './transformers/applications.js';
 import { elastiflowClient } from './clients/elastiflow-client.js';
 import { readFile } from 'node:fs/promises';
 import { transformNetworkData } from './transformers/network-transformer.js';
@@ -23,7 +24,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // The Docker inventory, shared by /api/docker and /api/cluster (container
-// counts and applications) under one cache entry.
+// counts, applications and topology) under one cache entry.
 function loadDocker(app: FastifyInstance): Promise<DOCKER_DATA> {
   return getCachedData('docker', 20, async () => {
     const { data: dockerData, degraded, source } = await transformDockerData(app.log);
@@ -179,6 +180,42 @@ export async function registerRoutes(app: FastifyInstance) {
       const message = error instanceof Error ? error.message : 'Unknown error';
       app.log.error(`Failed to fetch topology data: ${message}`);
       reply.status(500).send({ error: 'Failed to fetch topology data' });
+    }
+  });
+
+  // GET /api/applications (30s cadence, 20s cache): the hostnames in the edge
+  // manifest, each with the host and containers that serve it
+  app.get('/api/applications', async (request, reply) => {
+    try {
+      const data = await getCachedData('applications', 20, async () => {
+        const [cluster, inventory, manifest] = await Promise.all([
+          loadCluster(app).catch(() => null),
+          loadDocker(app).catch(() => null),
+          loadManifest(app),
+        ]);
+        const docker = inventory?.source === 'real' ? inventory : null;
+        const degraded = [
+          ...(cluster ? [] : ['cluster']),
+          ...(docker ? [] : ['docker']),
+          ...(manifest ? [] : ['manifest']),
+        ];
+        return {
+          applications: buildApplications({ manifest, cluster, docker }),
+          generatedAt: new Date().toISOString(),
+          degraded,
+          source: manifest ? ('real' as const) : ('unavailable' as const),
+        };
+      }, (msg) => app.log.error(msg));
+
+      if (data.degraded.length > 0) {
+        reply.status(206);
+      }
+
+      reply.send(data);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Unknown error';
+      app.log.error(`Failed to fetch applications: ${message}`);
+      reply.status(500).send({ error: 'Failed to fetch applications' });
     }
   });
 

@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.10.0
 spec_version: 0.16.0
 created: 2026-12-01T18:41:36.394Z
-updated: 2026-12-02T11:26:23.090Z
+updated: 2026-12-02T11:29:30.900Z
 project:
   name: homelab-dashboard
   description: "The homelab's monitoring dashboard: a React SPA on Heimdall and a Fastify server that reads Elasticsearch (Metricbeat, ElastiFlow), homelab-data-mcp (UDM, Docker, logs) and the Ansible edge manifest."
@@ -43,8 +43,8 @@ layers:
     enabled: true
     elements:
       applicationcomponent: 6
-      applicationfunction: 19
-      applicationservice: 7
+      applicationfunction: 21
+      applicationservice: 8
   technology:
     order: 6
     name: Technology
@@ -61,14 +61,14 @@ layers:
     path: documentation-robotics/model/07_api/
     enabled: true
     elements:
-      operation: 8
+      operation: 9
   data-model:
     order: 8
     name: Data model
     path: documentation-robotics/model/08_data-model/
     enabled: true
     elements:
-      objectschema: 14
+      objectschema: 16
   data-store:
     order: 9
     name: Data store
@@ -108,7 +108,7 @@ layers:
     path: documentation-robotics/model/13_testing/
     enabled: true
     elements:
-      testcasesketch: 201
+      testcasesketch: 209
 changeset_history:
   - name: bootstrap-homelab-dashboard
     committed_at: 2026-12-01T18:48:49.003Z
@@ -121,6 +121,12 @@ changeset_history:
     action: committed
   - name: lan-wifi-networks
     committed_at: 2026-12-02T11:26:23.060Z
+    action: committed
+  - name: applications-as-hostnames
+    committed_at: 2026-12-02T11:29:10.621Z
+    action: committed
+  - name: applications-page-feature
+    committed_at: 2026-12-02T11:29:30.862Z
     action: committed
 reconciled:
   changeset: bootstrap-homelab-dashboard

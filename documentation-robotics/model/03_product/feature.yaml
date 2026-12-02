@@ -65,7 +65,7 @@ product.feature.applications-page:
   type: feature
   layer_id: product
   name: Applications page
-  description: Every container as an application, by host.
+  description: "Applications as people reach them: one row per hostname with how it is reached, the host and containers that serve it, and their health (#104)."
   attributes:
     priority: high
     status: delivered

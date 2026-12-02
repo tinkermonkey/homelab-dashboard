@@ -4,12 +4,13 @@ import { render, screen, fireEvent, within } from '@testing-library/react';
 // The shell is what's under test: stub the data hooks and the routed views.
 vi.mock('./hooks/useAPI', () => ({
   useCluster: () => ({
-    data: { cluster: { name: 'asgard', domain: 'local', location: '', lastSync: new Date().toISOString() }, servers: [], apps: [] },
+    data: { cluster: { name: 'asgard', domain: 'local', location: '', lastSync: new Date().toISOString() }, servers: [], containers: [] },
     isLoading: false,
     error: null,
     refetch: vi.fn(),
   }),
   useStatus: () => ({ data: undefined, error: null }),
+  useApplications: () => ({ data: undefined, error: null }),
 }));
 vi.mock('./components/overview/OverviewView', () => ({ OverviewView: () => <div>overview view</div> }));
 vi.mock('./components/containers/ContainersView', () => ({ ContainersView: () => <div>containers view</div> }));
