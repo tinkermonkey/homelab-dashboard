@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import {
-  appsFromDocker,
+  containersFromDocker,
   containerState,
   fillGaps,
   latest,
@@ -101,7 +101,7 @@ describe('latest / fillGaps', () => {
   });
 });
 
-describe('containerState / appsFromDocker', () => {
+describe('containerState / containersFromDocker', () => {
   it('maps Docker state and health onto application state', () => {
     expect(containerState(container({}))).toBe('running');
     expect(containerState(container({ health: 'unhealthy' }))).toBe('failed');
@@ -110,7 +110,7 @@ describe('containerState / appsFromDocker', () => {
   });
 
   it('lists every container as an application on its host', () => {
-    const apps = appsFromDocker(docker);
+    const apps = containersFromDocker(docker);
     expect(apps.map(a => `${a.host}/${a.id}`)).toEqual(['t5610/caddy', 't5610/kibana', 't5610/old', 'hp7052/unbound']);
     expect(apps[0]).toMatchObject({ image: 'caddy', version: '2.8', state: 'running', meta: 'Up 2 days' });
   });
@@ -170,19 +170,19 @@ describe('transformMetrics', () => {
     });
   });
 
-  it('counts running containers per host and lists apps from Docker', async () => {
+  it('counts running containers per host and lists containers from Docker', async () => {
     setupMocks();
     const { data } = await transformMetrics(emptyLabData(), mockLogger, docker, NOW);
     expect(data.servers.find(s => s.id === 't5610')!.containers).toBe(2);
     expect(data.servers.find(s => s.id === 'hp7052')!.containers).toBe(1);
-    expect(data.apps).toHaveLength(4);
+    expect(data.containers).toHaveLength(4);
   });
 
   it('marks docker degraded when the inventory is unavailable', async () => {
     setupMocks();
     const { data, degraded } = await transformMetrics(emptyLabData(), mockLogger, null, NOW);
     expect(degraded).toContain('docker');
-    expect(data.apps).toEqual([]);
+    expect(data.containers).toEqual([]);
   });
 
   it('marks the UDM degraded when its tools fail', async () => {

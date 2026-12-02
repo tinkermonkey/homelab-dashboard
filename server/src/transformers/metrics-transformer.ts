@@ -1,4 +1,4 @@
-import type { App, Container, DOCKER_DATA, LAB_DATA, Server } from '@homelab/shared';
+import type { Container, ContainerSummary, DOCKER_DATA, LAB_DATA, Server } from '@homelab/shared';
 import type { FastifyBaseLogger } from 'fastify';
 import { elastiflowClient } from '../clients/elastiflow-client.js';
 import { metricbeatClient, type HostSnapshot, type InterfaceRate } from '../clients/metricbeat-client.js';
@@ -55,7 +55,7 @@ export function fillGaps(hist: Array<number | null>): number[] {
   return out;
 }
 
-export function containerState(c: Container): App['state'] {
+export function containerState(c: Container): ContainerSummary['state'] {
   if (c.state === 'updating' || c.health === 'pulling') return 'updating';
   if (c.state === 'exited') return c.health === 'failed' ? 'failed' : 'stopped';
   if (c.health === 'unhealthy' || c.health === 'failed') return 'failed';
@@ -63,8 +63,8 @@ export function containerState(c: Container): App['state'] {
   return 'running';
 }
 
-// Every container in the Docker inventory is an application.
-export function appsFromDocker(docker: DOCKER_DATA | null): App[] {
+// Every container in the Docker inventory, summarised for the cluster payload.
+export function containersFromDocker(docker: DOCKER_DATA | null): ContainerSummary[] {
   return (docker?.hosts ?? []).flatMap(h =>
     h.containers.map(c => ({
       id: c.name,
@@ -239,7 +239,7 @@ export async function transformMetrics(
       const host = docker.hosts.find(h => h.id === server.id);
       server.containers = host ? host.containers.filter(c => c.state === 'running').length : 0;
     }
-    result.apps = appsFromDocker(docker);
+    result.containers = containersFromDocker(docker);
   } else {
     degraded.push('docker');
   }
