@@ -1,0 +1,22 @@
+- type: relationship-add
+  elementId: testing.testcasesketch.build-topology-puts-each-application-on-its-own-lane-proxied-by-caddy-and-served-by-its-containers-e986dd90::tests::application.applicationfunction.build-topology
+  layerName: testing
+  after:
+    source: testing.testcasesketch.build-topology-puts-each-application-on-its-own-lane-proxied-by-caddy-and-served-by-its-containers-e986dd90
+    target: application.applicationfunction.build-topology
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-02T15:57:10.679Z
+  sequenceNumber: 0
+- type: relationship-delete
+  elementId: application.applicationfunction.build-applications::depends-on::application.applicationfunction.build-topology
+  layerName: application
+  before:
+    source: application.applicationfunction.build-applications
+    target: application.applicationfunction.build-topology
+    predicate: depends-on
+    layer: application
+  timestamp: 2026-12-02T15:57:11.272Z
+  sequenceNumber: 1

@@ -22,7 +22,7 @@ application.applicationfunction.build-topology:
   type: applicationfunction
   layer_id: application
   name: buildTopology
-  description: Builds the topology model's nodes and edges on seven layers from the edge manifest and live data.
+  description: "Builds the topology model's nodes and edges on eight layers from the edge manifest and live data: containers on the hosts that run them, and the applications (buildApplications) proxied by Caddy or the tunnel connector and served by their containers or host."
   source_reference:
     provenance: extracted
     locations:

@@ -1,0 +1,15 @@
+id: changeset-1796227030050-1jlu2prqb
+name: topology-applications-links
+description: "Follow-up to topology-applications (#114): link the new test sketch to buildTopology, and drop buildApplications' dependency on buildTopology now that both use transformers/services.ts."
+created: 2026-12-02T15:57:10.059Z
+modified: 2026-12-02T15:57:12.032Z
+status: committed
+baseSnapshot: v2:sha256:747eba55c57fc3f5a4ada0fe7f2883a3038e23408d33d1f78736c6c2fe7fa90c
+origin:
+  kind: cli
+purpose: plan
+stats:
+  additions: 1
+  modifications: 0
+  deletions: 1
+lastSequence: 1

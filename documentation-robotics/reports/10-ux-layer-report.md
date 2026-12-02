@@ -579,7 +579,7 @@ Root filesystem capacity per host and Docker volumes.
 
 **Type**: `view`
 
-Layer-lanes graph from the internet through the edge, gateway, interfaces and hosts to apps and what they reach.
+Layer-lanes graph from the internet through the edge, gateway, interfaces and hosts to the containers they run, the applications those containers serve, and what hosts reach. Clicking a node selects it and fills the inspector.
 
 #### Attributes
 
@@ -599,4 +599,4 @@ Layer-lanes graph from the internet through the edge, gateway, interfaces and ho
 
 ---
 
-Generated: 2026-12-02T11:29:10.627Z | Model Version: 0.1.0
+Generated: 2026-12-02T15:57:03.454Z | Model Version: 0.1.0

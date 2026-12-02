@@ -1,0 +1,18 @@
+id: changeset-1796227016577-fqd3egqpg
+name: topology-applications
+description: |-
+  Record the topology fixes (issues #113, #114): nodes select on click (TopologyView's renderNode passes onSelect), the Apps lane becomes Containers, and a new Applications lane shows each hostname, proxied by Caddy or the tunnel connector and served by its containers or host. Manifest service resolution moves to transformers/services.ts.
+
+  **Done when:** the model describes the topology's lanes and links as built.
+created: 2026-12-02T15:56:56.590Z
+modified: 2026-12-02T15:57:03.450Z
+status: committed
+baseSnapshot: v2:sha256:8b72d1a0ce9c3839eb3fb420ee6e04e334fcd489bb64d0472fb39639bda05cf1
+origin:
+  kind: cli
+purpose: plan
+stats:
+  additions: 2
+  modifications: 6
+  deletions: 2
+lastSequence: 9
