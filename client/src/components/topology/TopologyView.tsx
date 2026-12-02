@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo, useRef } from 'react';
 import {
   GraphCanvas, GraphInspector, TopologyNode, PageHeader, Chip, AlertStrip,
-  type GraphNodeData, type TopologyNodeStatus,
+  type GraphCanvasProps, type TopologyNodeStatus,
 } from '@tinkermonkey/heimdall-ui';
 import type { TopologyNode as TopoNode } from '@homelab/shared';
 import { usePersistedState } from '../../utils/localStorage';
@@ -31,7 +31,12 @@ export const TopologyView: React.FC = () => {
   const byId = useMemo(() => new Map((data?.nodes ?? []).map(n => [n.id, n])), [data]);
   const graph = useMemo(() => (data ? toGraph(data) : { nodes: [], edges: [] }), [data]);
 
-  const renderNode = useCallback((node: GraphNodeData, selected: boolean) => {
+  // A second click on the selected node clears it, as the lanes' own selection does
+  const toggleSelected = useCallback((id: string) => setSelectedId(selectedId === id ? '' : id), [selectedId, setSelectedId]);
+
+  // GraphCanvas doesn't select a custom node on click: the card calls props.onSelect,
+  // which also makes it a focusable button with a pointer cursor.
+  const renderNode = useCallback<NonNullable<GraphCanvasProps['renderNode']>>((node, selected, _hierarchy, props) => {
     const n = byId.get(node.id);
     return (
       <TopologyNode
@@ -39,6 +44,7 @@ export const TopologyView: React.FC = () => {
         nodeRole={n ? (n.host && n.kind !== 'host' ? `${n.kind} · ${n.host}` : n.kind) : undefined}
         status={n ? STATUS[n.status] : 'idle'}
         selected={selected}
+        onSelect={props?.onSelect ? () => props.onSelect?.(node.id) : undefined}
       />
     );
   }, [byId]);
@@ -85,7 +91,7 @@ export const TopologyView: React.FC = () => {
         )}
         idChip={`/cluster/${(clusterData?.cluster?.name ?? 'cluster').toLowerCase()}/topology`}
         title="Topology"
-        subtitle="How traffic reaches the homelab, lane by lane: the internet, the Cloudflare tunnel and the tailnet, the UDM, each host's interfaces, the hosts, their apps, and where they send traffic. Line width is current throughput; colour is health."
+        subtitle="How traffic reaches the homelab, lane by lane: the internet, the Cloudflare tunnel and the tailnet, the UDM, each host's interfaces, the hosts, the containers they run, the applications those containers serve (proxied by Caddy or the tunnel), and where hosts send traffic. Line width is current throughput; colour is health."
       />
 
       {data.degraded && data.degraded.length > 0 && (
@@ -113,7 +119,7 @@ export const TopologyView: React.FC = () => {
           layering={LAYERING}
           laneOptions={LANE_OPTIONS}
           selectedNodeId={selectedId}
-          onNodeSelect={setSelectedId}
+          onNodeSelect={toggleSelected}
           onBackgroundClick={() => setSelectedId('')}
           renderNode={renderNode}
           fitView

@@ -119,7 +119,7 @@ ux.view.topology-view:
   type: view
   layer_id: ux
   name: Topology view
-  description: Layer-lanes graph from the internet through the edge, gateway, interfaces and hosts to apps and what they reach.
+  description: Layer-lanes graph from the internet through the edge, gateway, interfaces and hosts to the containers they run, the applications those containers serve, and what hosts reach. Clicking a node selects it and fills the inspector.
   attributes:
     type: page
   source_reference:

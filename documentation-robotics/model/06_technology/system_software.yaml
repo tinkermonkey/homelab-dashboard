@@ -41,7 +41,7 @@ technology.systemsoftware.heimdall-ui:
   type: systemsoftware
   layer_id: technology
   name: Heimdall UI
-  description: "@tinkermonkey/heimdall-ui 0.17.0: the design system and graph library every view is built from (ShellLayout, CommandPalette, panels, charts, GraphCanvas layer-lanes)."
+  description: "@tinkermonkey/heimdall-ui 0.17.1: the design system and graph library every view is built from (ShellLayout, CommandPalette, panels, charts, GraphCanvas layer-lanes)."
   attributes:
     softwareType: library
   source_reference:

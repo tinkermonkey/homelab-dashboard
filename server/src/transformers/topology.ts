@@ -1,30 +1,8 @@
 import type {
-  Container, DOCKER_DATA, InterfaceStat, LAB_DATA, TopologyEdge, TopologyNode, TopologyStatus, TOPOLOGY_DATA,
+  DOCKER_DATA, InterfaceStat, LAB_DATA, TopologyEdge, TopologyNode, TOPOLOGY_DATA,
 } from '@homelab/shared';
-import { containerState } from './metrics-transformer.js';
-
-// The edge manifest the homelab's Ansible role writes (topology/edge.json):
-// what no live source reports — Caddy's virtual hosts, the Cloudflare tunnel's
-// routes, the tailnet and the service map.
-export interface EdgeManifest {
-  domain: string;
-  hosts: Record<string, { lan_ip: string; tailscale_ip: string | null }>;
-  services: Array<{ name: string; host: string; ports: Record<string, number> }>;
-  caddy: {
-    host: string;
-    container: string;
-    vhosts: Array<{ hostname: string; listen: 'tailscale' | 'lan'; service: string | null; upstream: string | null }>;
-  };
-  tunnels: Array<{
-    name: string;
-    provider: 'cloudflare';
-    host: string;
-    container: string;
-    gateway: string;
-    routes: Array<{ hostname: string; host: string; port: number | null }>;
-  }>;
-  tailnet: { hosts: string[] };
-}
+import { containerFor, containerStatus, type EdgeManifest } from './services.js';
+import { buildApplications } from './applications.js';
 
 export interface TopologyInputs {
   manifest: EdgeManifest | null;
@@ -35,43 +13,14 @@ export interface TopologyInputs {
   now?: number;
 }
 
-// Services whose container name doesn't follow from the service name, keyed
-// by service, or by "service:port key" for a service with several servers.
-const SERVICE_CONTAINER: Record<string, string> = {
-  conceptnet_compose: 'conceptnet-api',
-  'phone-home:homelab_data_port': 'phone-home-homelab-data-mcp-1',
-  'phone-home:maps_port': 'phone-home-maps-mcp-1',
-  'ansible-executor': 'phone-home-ansible-executor-1',
-  infisical: 'infisical-infisical-1',
-  otel_gateway: 'otel-gateway',
-  caddy: 'caddy-caddy-1',
-};
-
-const norm = (s: string) => s.toLowerCase().replace(/_/g, '-');
-
-export function containerFor(docker: DOCKER_DATA | null, host: string, service: string, portKey?: string): Container | null {
-  const containers = docker?.hosts.find(h => h.id === host)?.containers ?? [];
-  const alias = (portKey && SERVICE_CONTAINER[`${service}:${portKey}`]) ?? SERVICE_CONTAINER[service];
-  if (alias) return containers.find(c => c.name === alias) ?? null;
-  const svc = norm(service);
-  return containers.find(c => norm(c.name) === svc)
-    ?? containers.find(c => norm(c.name).startsWith(`${svc}-`))
-    ?? null;
-}
-
-export function containerStatus(c: Container): TopologyStatus {
-  const state = containerState(c);
-  if (state === 'running') return 'ok';
-  if (state === 'degraded' || state === 'updating') return 'warn';
-  if (state === 'stopped') return 'offline';
-  return 'err';
-}
-
-const appId = (host: string, name: string) => `app:${host}/${name}`;
+const containerId = (host: string, name: string) => `container:${host}/${name}`;
+const applicationId = (hostname: string) => `application:${hostname}`;
 const mbps = (v: number) => Math.round(v * 100) / 100;
 const fmtMbps = (v: number) => `${mbps(v)} Mbps`;
 const fmtBytes = (b: number) =>
   b >= 1e9 ? `${(b / 1e9).toFixed(1)} GB` : b >= 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.round(b / 1e3)} kB`;
+
+const ACCESS = { cloudflare: 'Cloudflare tunnel', tailscale: 'tailnet', lan: 'LAN' } as const;
 
 const PHYSICAL = /^(en\d+|enp\w+|eno\d+|eth\d+|wlan\d+|wlp\w+)$/;
 const DOCKER_BRIDGE = /^(docker\d+|br-\w+)$/;
@@ -170,16 +119,16 @@ export function buildTopology({ manifest, cluster, docker, peers, now = Date.now
 
     for (const c of docker?.hosts.find(h => h.id === server.id)?.containers ?? []) {
       addNode({
-        id: appId(server.id, c.name),
+        id: containerId(server.id, c.name),
         label: c.name,
-        kind: 'app',
-        layer: 'app',
+        kind: 'container',
+        layer: 'container',
         status: containerStatus(c),
         host: server.id,
         description: `${c.image}:${c.tag}`,
         metadata: { state: c.uptime, health: c.health, ...(c.ports.length ? { ports: c.ports.join(', ') } : {}) },
       });
-      addEdge({ source: hostId, target: appId(server.id, c.name), kind: 'runs' });
+      addEdge({ source: hostId, target: containerId(server.id, c.name), kind: 'runs' });
     }
 
     for (const p of peers[server.id] ?? []) {
@@ -190,22 +139,8 @@ export function buildTopology({ manifest, cluster, docker, peers, now = Date.now
   }
 
   if (manifest) {
-    const lanToHost = new Map(Object.entries(manifest.hosts).map(([h, v]) => [v.lan_ip, h]));
-    const resolveUpstream = (upstream: string | null, service: string | null) => {
-      if (service) {
-        const svc = manifest.services.find(s => s.name === service);
-        if (svc) {
-          const c = containerFor(docker, svc.host, service);
-          return c ? appId(svc.host, c.name) : `host:${svc.host}`;
-        }
-      }
-      if (!upstream) return null;
-      const [addr] = upstream.split(':');
-      const host = manifest.hosts[addr] ? addr : lanToHost.get(addr);
-      return host ? `host:${host}` : null;
-    };
-
-    // Cloudflare tunnels: Cloudflare's edge → the connector container → origins
+    // Cloudflare tunnels: Cloudflare's edge → the connector container, which
+    // proxies the tunnel's hostnames (the applications, below)
     for (const t of manifest.tunnels) {
       const cfId = `cloudflare:${t.name}`;
       const connector = docker?.hosts.find(h => h.id === t.host)?.containers.find(c => c.name === t.container) ?? null;
@@ -219,19 +154,8 @@ export function buildTopology({ manifest, cluster, docker, peers, now = Date.now
         metadata: { routes: String(t.routes.length), connector: `${t.host}/${t.container}` },
       });
       addEdge({ source: 'internet', target: cfId, kind: 'wan' });
-      const connectorId = appId(t.host, t.container);
+      const connectorId = containerId(t.host, t.container);
       addEdge({ source: cfId, target: connectorId, kind: 'tunnel', label: 'tunnel' });
-      for (const r of t.routes) {
-        const svc = manifest.services.find(s => s.host === r.host && Object.values(s.ports).includes(r.port ?? -1));
-        const portKey = svc ? Object.entries(svc.ports).find(([, v]) => v === r.port)?.[0] : undefined;
-        const c = svc ? containerFor(docker, r.host, svc.name, portKey) : null;
-        addEdge({
-          source: connectorId,
-          target: c ? appId(r.host, c.name) : `host:${r.host}`,
-          kind: 'route',
-          label: r.hostname.split('.')[0],
-        });
-      }
     }
 
     // Tailscale: the tailnet reaches each member host; Caddy serves the
@@ -256,13 +180,35 @@ export function buildTopology({ manifest, cluster, docker, peers, now = Date.now
       });
     }
 
+    // Applications: each hostname, proxied by Caddy or the tunnel's connector
+    // and served by its containers (or its host, outside Docker)
     const caddy = containerFor(docker, manifest.caddy.host, 'caddy');
-    if (caddy) {
-      const caddyId = appId(manifest.caddy.host, caddy.name);
-      for (const v of manifest.caddy.vhosts) {
-        const target = resolveUpstream(v.upstream, v.service);
-        if (target) addEdge({ source: caddyId, target, kind: 'route', label: v.hostname.split('.')[0] });
-      }
+    const proxyOf = (hostname: string): string | null => {
+      const t = manifest.tunnels.find(x => x.routes.some(r => r.hostname === hostname));
+      if (t) return containerId(t.host, t.container);
+      return caddy ? containerId(manifest.caddy.host, caddy.name) : null;
+    };
+    for (const a of buildApplications({ manifest, cluster, docker })) {
+      const id = applicationId(a.hostname);
+      addNode({
+        id,
+        label: a.name,
+        kind: 'application',
+        layer: 'application',
+        status: a.status,
+        ...(a.host ? { host: a.host } : {}),
+        description: `${a.hostname}, reached through ${ACCESS[a.access]}.`,
+        metadata: {
+          hostname: a.hostname,
+          'reached through': ACCESS[a.access],
+          ...(a.upstream ? { upstream: a.upstream } : {}),
+          containers: a.containers.length ? a.containers.map(c => c.name).join(', ') : 'not in Docker',
+        },
+      });
+      const proxy = proxyOf(a.hostname);
+      if (proxy) addEdge({ source: proxy, target: id, kind: 'proxies', label: ACCESS[a.access] });
+      for (const c of a.containers) addEdge({ source: containerId(c.host, c.name), target: id, kind: 'serves' });
+      if (a.containers.length === 0 && a.host) addEdge({ source: `host:${a.host}`, target: id, kind: 'serves' });
     }
   }
 

@@ -7,11 +7,11 @@ const data: TOPOLOGY_DATA = {
   nodes: [
     { id: 'gateway', label: 'UDM', kind: 'gateway', layer: 'gateway', status: 'ok', metadata: {} },
     { id: 'host:t5610', label: 't5610', kind: 'host', layer: 'host', status: 'ok', metadata: {} },
-    { id: 'app:t5610/kibana', label: 'kibana', kind: 'app', layer: 'app', status: 'err', metadata: {} },
+    { id: 'container:t5610/kibana', label: 'kibana', kind: 'container', layer: 'container', status: 'err', metadata: {} },
   ],
   edges: [
     { id: 'link:gateway->host:t5610', source: 'gateway', target: 'host:t5610', kind: 'link', mbps: 80, label: '80 Mbps' },
-    { id: 'runs:host:t5610->app:t5610/kibana', source: 'host:t5610', target: 'app:t5610/kibana', kind: 'runs' },
+    { id: 'runs:host:t5610->container:t5610/kibana', source: 'host:t5610', target: 'container:t5610/kibana', kind: 'runs' },
   ],
 };
 
@@ -35,7 +35,7 @@ describe('relationshipsOf', () => {
   it('lists both directions with a readable predicate', () => {
     expect(relationshipsOf(data, 'host:t5610')).toEqual([
       { id: 'link:gateway->host:t5610', target: 'gateway', targetTitle: 'UDM', predicate: 'linked from · 80 Mbps', direction: 'in' },
-      { id: 'runs:host:t5610->app:t5610/kibana', target: 'app:t5610/kibana', targetTitle: 'kibana', predicate: 'runs', direction: 'out' },
+      { id: 'runs:host:t5610->container:t5610/kibana', target: 'container:t5610/kibana', targetTitle: 'kibana', predicate: 'runs', direction: 'out' },
     ]);
   });
 });

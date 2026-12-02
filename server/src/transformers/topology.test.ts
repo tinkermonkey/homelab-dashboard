@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import type { Container, DOCKER_DATA, LAB_DATA } from '@homelab/shared';
-import { buildTopology, containerFor, drawnInterfaces, type EdgeManifest } from './topology.js';
+import { buildTopology, drawnInterfaces } from './topology.js';
+import { containerFor, type EdgeManifest } from './services.js';
 import { emptyLabData } from '../lab-data.js';
 
 const container = (name: string, over: Partial<Container> = {}): Container => ({
@@ -130,29 +131,35 @@ describe('buildTopology', () => {
     expect(edge(topo, 'tailnet', 'tailscale', 'host:austins-mac-mini')).toBeDefined();
   });
 
-  it('routes the Cloudflare tunnel through its connector to the MCP servers', () => {
+  it('runs the Cloudflare tunnel to its connector, which proxies the tunnel\'s applications', () => {
     const cf = topo.nodes.find(n => n.id === 'cloudflare:phone-home');
     expect(cf).toMatchObject({ layer: 'edge', status: 'ok' });
-    expect(edge(topo, 'tunnel', 'cloudflare:phone-home', 'app:t5610/phone-home-tunnel-1')).toBeDefined();
-    const connector = 'app:t5610/phone-home-tunnel-1';
-    expect(edge(topo, 'route', connector, 'app:t5610/phone-home-homelab-data-mcp-1')).toMatchObject({ label: 'homelab-data-origin' });
-    expect(edge(topo, 'route', connector, 'app:t5610/phone-home-maps-mcp-1')).toBeDefined();
-    expect(edge(topo, 'route', connector, 'app:t5610/phone-home-ansible-executor-1')).toBeDefined();
+    const connector = 'container:t5610/phone-home-tunnel-1';
+    expect(edge(topo, 'tunnel', 'cloudflare:phone-home', connector)).toBeDefined();
+    expect(edge(topo, 'proxies', connector, 'application:homelab-data-origin.austinsand.com')).toMatchObject({ label: 'Cloudflare tunnel' });
+    expect(edge(topo, 'serves', 'container:t5610/phone-home-homelab-data-mcp-1', 'application:homelab-data-origin.austinsand.com')).toBeDefined();
+    expect(edge(topo, 'serves', 'container:t5610/phone-home-maps-mcp-1', 'application:maps-origin.austinsand.com')).toBeDefined();
   });
 
-  it('routes Caddy virtual hosts to their upstream apps or hosts', () => {
-    const caddy = 'app:t5610/caddy-caddy-1';
-    expect(edge(topo, 'route', caddy, 'app:t5610/kibana')).toMatchObject({ label: 'kibana' });
-    expect(edge(topo, 'route', caddy, 'app:hp7052/homelab-dashboard')).toMatchObject({ label: 'dashboard' });
-    expect(edge(topo, 'route', caddy, 'host:austins-mac-mini')).toMatchObject({ label: 'context-helpers' });
-    // An upstream on an address no host has is left out
-    expect(topo.edges.some(e => e.label === 'matrix')).toBe(false);
+  it('puts each application on its own lane, proxied by Caddy and served by its containers or host', () => {
+    const app = topo.nodes.find(n => n.id === 'application:kibana.austinsand.com');
+    expect(app).toMatchObject({ label: 'kibana', kind: 'application', layer: 'application', status: 'ok', host: 't5610' });
+    const caddy = 'container:t5610/caddy-caddy-1';
+    expect(edge(topo, 'proxies', caddy, 'application:kibana.austinsand.com')).toMatchObject({ label: 'tailnet' });
+    expect(edge(topo, 'serves', 'container:t5610/kibana', 'application:kibana.austinsand.com')).toBeDefined();
+    expect(edge(topo, 'serves', 'container:hp7052/homelab-dashboard', 'application:dashboard.austinsand.com')).toBeDefined();
+    // Outside Docker, the host serves it; a LAN virtual host is proxied by Caddy too
+    expect(edge(topo, 'serves', 'host:austins-mac-mini', 'application:context-helpers.austinsand.com')).toBeDefined();
+    expect(edge(topo, 'proxies', caddy, 'application:context-helpers.austinsand.com')).toMatchObject({ label: 'LAN' });
+    // An upstream no host has is still an application, with nothing serving it
+    expect(topo.nodes.some(n => n.id === 'application:matrix.austinsand.com')).toBe(true);
+    expect(topo.edges.some(e => e.kind === 'serves' && e.target === 'application:matrix.austinsand.com')).toBe(false);
   });
 
-  it('takes app health from Docker and host status from metrics', () => {
-    expect(topo.nodes.find(n => n.id === 'app:t5610/phone-home-maps-mcp-1')?.status).toBe('err');
+  it('takes container health from Docker and host status from metrics', () => {
+    expect(topo.nodes.find(n => n.id === 'container:t5610/phone-home-maps-mcp-1')?.status).toBe('err');
     expect(topo.nodes.find(n => n.id === 'host:petit-cochon')?.status).toBe('offline');
-    expect(edge(topo, 'runs', 'host:t5610', 'app:t5610/kibana')).toBeDefined();
+    expect(edge(topo, 'runs', 'host:t5610', 'container:t5610/kibana')).toBeDefined();
   });
 
   it('shows what each host reaches outside the homelab', () => {
@@ -164,6 +171,7 @@ describe('buildTopology', () => {
     const live = buildTopology({ manifest: null, cluster: cluster(), docker, peers: {} });
     expect(live.nodes.some(n => n.kind === 'cloudflare' || n.kind === 'tailscale')).toBe(false);
     expect(live.nodes.some(n => n.id === 'host:t5610')).toBe(true);
-    expect(live.nodes.some(n => n.id === 'app:t5610/kibana')).toBe(true);
+    expect(live.nodes.some(n => n.id === 'container:t5610/kibana')).toBe(true);
+    expect(live.nodes.some(n => n.kind === 'application')).toBe(false);
   });
 });

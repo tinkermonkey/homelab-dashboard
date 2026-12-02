@@ -3040,38 +3040,20 @@ testing.testcasesketch.build-topology-puts-every-node-on-a-layer-and-every-edge-
     created_at: 2026-12-01T18:42:03.718Z
     updated_at: 2026-12-01T18:42:03.718Z
     version: 1
-testing.testcasesketch.build-topology-routes-caddy-virtual-hosts-to-their-upstream-apps-or-hosts:
-  id: 56e0cf89-48ef-43dc-8660-ac1ce50e7e91
-  path: testing.testcasesketch.build-topology-routes-caddy-virtual-hosts-to-their-upstream-apps-or-hosts
-  spec_node_id: testing.testcasesketch
-  type: testcasesketch
-  layer_id: testing
-  name: buildTopology > routes Caddy virtual hosts to their upstream apps or hosts
-  attributes:
-    status: automated
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: server/src/transformers/topology.test.ts
-        symbol: buildTopology > routes Caddy virtual hosts to their upstream apps or hosts
-  metadata:
-    created_at: 2026-12-01T18:42:03.718Z
-    updated_at: 2026-12-01T18:42:03.718Z
-    version: 1
 testing.testcasesketch.build-topology-routes-the-cloudflare-tunnel-through-its-connector-to-the-mcp-servers:
   id: 12d68fe1-80ab-41ee-abe3-05a5dc3808cf
   path: testing.testcasesketch.build-topology-routes-the-cloudflare-tunnel-through-its-connector-to-the-mcp-servers
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: buildTopology > routes the Cloudflare tunnel through its connector to the MCP servers
+  name: buildTopology > runs the Cloudflare tunnel to its connector, which proxies the tunnel's applications
   attributes:
     status: automated
   source_reference:
     provenance: extracted
     locations:
       - file: server/src/transformers/topology.test.ts
-        symbol: buildTopology > routes the Cloudflare tunnel through its connector to the MCP servers
+        symbol: buildTopology > runs the Cloudflare tunnel to its connector, which proxies the tunnel's applications
   metadata:
     created_at: 2026-12-01T18:42:03.718Z
     updated_at: 2026-12-01T18:42:03.718Z
@@ -3118,14 +3100,14 @@ testing.testcasesketch.build-topology-takes-app-health-from-docker-and-host-stat
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: buildTopology > takes app health from Docker and host status from metrics
+  name: buildTopology > takes container health from Docker and host status from metrics
   attributes:
     status: automated
   source_reference:
     provenance: extracted
     locations:
       - file: server/src/transformers/topology.test.ts
-        symbol: buildTopology > takes app health from Docker and host status from metrics
+        symbol: buildTopology > takes container health from Docker and host status from metrics
   metadata:
     created_at: 2026-12-01T18:42:03.718Z
     updated_at: 2026-12-01T18:42:03.718Z
@@ -3778,4 +3760,23 @@ testing.testcasesketch.server-routes-get-api-applications-returns-500-when-cache
   metadata:
     created_at: 2026-12-02T11:28:51.004Z
     updated_at: 2026-12-02T11:28:51.004Z
+    version: 1
+testing.testcasesketch.build-topology-puts-each-application-on-its-own-lane-proxied-by-caddy-and-served-by-its-containers-e986dd90:
+  id: dbff2560-cde0-4d23-b487-6ed5fabe1549
+  path: testing.testcasesketch.build-topology-puts-each-application-on-its-own-lane-proxied-by-caddy-and-served-by-its-containers-e986dd90
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: buildTopology > puts each application on its own lane, proxied by Caddy and served by its containers or host
+  description: kibana is an application node proxied by caddy-caddy-1 over the tailnet and served by its container; context-helpers is served by its host and proxied as LAN; matrix has nothing serving it.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/topology.test.ts
+        symbol: buildTopology > puts each application on its own lane, proxied by Caddy and served by its containers or host
+  metadata:
+    created_at: 2026-12-02T15:57:01.974Z
+    updated_at: 2026-12-02T15:57:01.974Z
     version: 1

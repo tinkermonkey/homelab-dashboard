@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-02T11:29:10.614Z
+# Last updated: 2026-12-02T15:57:12.023Z
 
 - source: motivation.requirement.show-only-fields-with-a-real-source
   target: motivation.goal.see-homelab-health-from-real-data
@@ -754,12 +754,6 @@
   targetLayer: application
   category: structural
 - source: testing.testcasesketch.build-topology-puts-every-node-on-a-layer-and-every-edge-between-known-nodes
-  target: application.applicationfunction.build-topology
-  predicate: tests
-  layer: testing
-  targetLayer: application
-  category: structural
-- source: testing.testcasesketch.build-topology-routes-caddy-virtual-hosts-to-their-upstream-apps-or-hosts
   target: application.applicationfunction.build-topology
   predicate: tests
   layer: testing
@@ -2266,11 +2260,6 @@
   targetLayer: data-model
   category: structural
 - source: application.applicationfunction.build-applications
-  target: application.applicationfunction.build-topology
-  predicate: depends-on
-  layer: application
-  category: structural
-- source: application.applicationfunction.build-applications
   target: application.applicationfunction.transform-metrics
   predicate: depends-on
   layer: application
@@ -2382,4 +2371,15 @@
   predicate: tests
   layer: testing
   targetLayer: api
+  category: structural
+- source: application.applicationfunction.build-topology
+  target: application.applicationfunction.build-applications
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: testing.testcasesketch.build-topology-puts-each-application-on-its-own-lane-proxied-by-caddy-and-served-by-its-containers-e986dd90
+  target: application.applicationfunction.build-topology
+  predicate: tests
+  layer: testing
+  targetLayer: application
   category: structural

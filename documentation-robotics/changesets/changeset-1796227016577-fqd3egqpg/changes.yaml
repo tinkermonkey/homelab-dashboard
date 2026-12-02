@@ -1,0 +1,280 @@
+- type: update
+  elementId: ux.view.topology-view
+  layerName: ux
+  before:
+    id: af9f6be6-f04e-482d-b7df-4221a8ceae7e
+    path: ux.view.topology-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Topology view
+    description: Layer-lanes graph from the internet through the edge, gateway, interfaces and hosts to apps and what they reach.
+    attributes: &a1
+      type: page
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: client/src/components/topology/TopologyView.tsx
+          symbol: TopologyView
+    metadata: &a3
+      created_at: 2026-12-01T18:43:24.059Z
+      updated_at: 2026-12-01T18:43:24.059Z
+      version: 1
+  after:
+    id: af9f6be6-f04e-482d-b7df-4221a8ceae7e
+    path: ux.view.topology-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Topology view
+    description: Layer-lanes graph from the internet through the edge, gateway, interfaces and hosts to the containers they run, the applications those containers serve, and what hosts reach. Clicking a node selects it and fills the inspector.
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-02T15:56:57.174Z
+  sequenceNumber: 0
+- type: update
+  elementId: data-model.objectschema.topology-node
+  layerName: data-model
+  before:
+    id: 5d557376-6a54-4ca8-b0d9-1269ca439bef
+    path: data-model.objectschema.topology-node
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: TopologyNode
+    description: A node on one of the seven layers.
+    attributes: &a4
+      type: object
+    source_reference: &a5
+      provenance: extracted
+      locations:
+        - file: shared/src/index.ts
+          symbol: TopologyNode
+    metadata: &a6
+      created_at: 2026-12-01T18:43:24.061Z
+      updated_at: 2026-12-01T18:43:24.061Z
+      version: 1
+  after:
+    id: 5d557376-6a54-4ca8-b0d9-1269ca439bef
+    path: data-model.objectschema.topology-node
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: TopologyNode
+    description: "A node on one of the eight layers: internet, edge, gateway, interface, host, container, application, external."
+    attributes: *a4
+    source_reference: *a5
+    metadata: *a6
+  timestamp: 2026-12-02T15:56:57.754Z
+  sequenceNumber: 1
+- type: update
+  elementId: data-model.objectschema.topology-edge
+  layerName: data-model
+  before:
+    id: 639ede48-430e-4d40-a1e6-b2552397237f
+    path: data-model.objectschema.topology-edge
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: TopologyEdge
+    description: A wan, tunnel, tailnet, route, link, attach, runs or traffic edge.
+    attributes: &a7
+      type: object
+    source_reference: &a8
+      provenance: extracted
+      locations:
+        - file: shared/src/index.ts
+          symbol: TopologyEdge
+    metadata: &a9
+      created_at: 2026-12-01T18:43:24.061Z
+      updated_at: 2026-12-01T18:43:24.061Z
+      version: 1
+  after:
+    id: 639ede48-430e-4d40-a1e6-b2552397237f
+    path: data-model.objectschema.topology-edge
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: TopologyEdge
+    description: A wan, tunnel, tailnet, link, attach, runs, proxies, serves or traffic edge.
+    attributes: *a7
+    source_reference: *a8
+    metadata: *a9
+  timestamp: 2026-12-02T15:56:58.334Z
+  sequenceNumber: 2
+- type: update
+  elementId: application.applicationfunction.build-topology
+  layerName: application
+  before:
+    id: d6384996-1883-48ae-ba51-595954587edc
+    path: application.applicationfunction.build-topology
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: buildTopology
+    description: Builds the topology model's nodes and edges on seven layers from the edge manifest and live data.
+    source_reference: &a10
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/topology.ts
+          symbol: buildTopology
+    metadata: &a11
+      created_at: 2026-12-01T18:43:24.060Z
+      updated_at: 2026-12-01T18:43:24.060Z
+      version: 1
+  after:
+    id: d6384996-1883-48ae-ba51-595954587edc
+    path: application.applicationfunction.build-topology
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: buildTopology
+    description: "Builds the topology model's nodes and edges on eight layers from the edge manifest and live data: containers on the hosts that run them, and the applications (buildApplications) proxied by Caddy or the tunnel connector and served by their containers or host."
+    source_reference: *a10
+    metadata: *a11
+  timestamp: 2026-12-02T15:56:58.908Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: application.applicationfunction.build-topology::depends-on::application.applicationfunction.build-applications
+  layerName: application
+  after:
+    source: application.applicationfunction.build-topology
+    target: application.applicationfunction.build-applications
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-02T15:56:59.522Z
+  sequenceNumber: 4
+- type: delete
+  elementId: testing.testcasesketch.build-topology-routes-caddy-virtual-hosts-to-their-upstream-apps-or-hosts
+  layerName: testing
+  before:
+    id: 56e0cf89-48ef-43dc-8660-ac1ce50e7e91
+    path: testing.testcasesketch.build-topology-routes-caddy-virtual-hosts-to-their-upstream-apps-or-hosts
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: buildTopology > routes Caddy virtual hosts to their upstream apps or hosts
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/topology.test.ts
+          symbol: buildTopology > routes Caddy virtual hosts to their upstream apps or hosts
+    metadata:
+      created_at: 2026-12-01T18:42:03.718Z
+      updated_at: 2026-12-01T18:42:03.718Z
+      version: 1
+  timestamp: 2026-12-02T15:57:00.117Z
+  sequenceNumber: 5
+- type: relationship-delete
+  elementId: testing.testcasesketch.build-topology-routes-caddy-virtual-hosts-to-their-upstream-apps-or-hosts::tests::application.applicationfunction.build-topology
+  layerName: testing
+  before:
+    source: testing.testcasesketch.build-topology-routes-caddy-virtual-hosts-to-their-upstream-apps-or-hosts
+    target: application.applicationfunction.build-topology
+    predicate: tests
+    layer: testing
+    targetLayer: application
+  timestamp: 2026-12-02T15:57:00.123Z
+  sequenceNumber: 6
+- type: update
+  elementId: testing.testcasesketch.build-topology-routes-the-cloudflare-tunnel-through-its-connector-to-the-mcp-servers
+  layerName: testing
+  before:
+    id: 12d68fe1-80ab-41ee-abe3-05a5dc3808cf
+    path: testing.testcasesketch.build-topology-routes-the-cloudflare-tunnel-through-its-connector-to-the-mcp-servers
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: buildTopology > routes the Cloudflare tunnel through its connector to the MCP servers
+    attributes: &a12
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/topology.test.ts
+          symbol: buildTopology > routes the Cloudflare tunnel through its connector to the MCP servers
+    metadata: &a13
+      created_at: 2026-12-01T18:42:03.718Z
+      updated_at: 2026-12-01T18:42:03.718Z
+      version: 1
+  after:
+    id: 12d68fe1-80ab-41ee-abe3-05a5dc3808cf
+    path: testing.testcasesketch.build-topology-routes-the-cloudflare-tunnel-through-its-connector-to-the-mcp-servers
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: buildTopology > runs the Cloudflare tunnel to its connector, which proxies the tunnel's applications
+    attributes: *a12
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/topology.test.ts
+          symbol: buildTopology > runs the Cloudflare tunnel to its connector, which proxies the tunnel's applications
+    metadata: *a13
+  timestamp: 2026-12-02T15:57:00.748Z
+  sequenceNumber: 7
+- type: update
+  elementId: testing.testcasesketch.build-topology-takes-app-health-from-docker-and-host-status-from-metrics
+  layerName: testing
+  before:
+    id: 3cce46b1-3f63-44fe-bec1-981f208bceb4
+    path: testing.testcasesketch.build-topology-takes-app-health-from-docker-and-host-status-from-metrics
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: buildTopology > takes app health from Docker and host status from metrics
+    attributes: &a14
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/topology.test.ts
+          symbol: buildTopology > takes app health from Docker and host status from metrics
+    metadata: &a15
+      created_at: 2026-12-01T18:42:03.718Z
+      updated_at: 2026-12-01T18:42:03.718Z
+      version: 1
+  after:
+    id: 3cce46b1-3f63-44fe-bec1-981f208bceb4
+    path: testing.testcasesketch.build-topology-takes-app-health-from-docker-and-host-status-from-metrics
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: buildTopology > takes container health from Docker and host status from metrics
+    attributes: *a14
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/topology.test.ts
+          symbol: buildTopology > takes container health from Docker and host status from metrics
+    metadata: *a15
+  timestamp: 2026-12-02T15:57:01.378Z
+  sequenceNumber: 8
+- type: add
+  elementId: testing.testcasesketch.build-topology-puts-each-application-on-its-own-lane-proxied-by-caddy-and-served-by-its-containers-e986dd90
+  layerName: testing
+  after:
+    id: dbff2560-cde0-4d23-b487-6ed5fabe1549
+    path: testing.testcasesketch.build-topology-puts-each-application-on-its-own-lane-proxied-by-caddy-and-served-by-its-containers-e986dd90
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: buildTopology > puts each application on its own lane, proxied by Caddy and served by its containers or host
+    description: kibana is an application node proxied by caddy-caddy-1 over the tailnet and served by its container; context-helpers is served by its host and proxied as LAN; matrix has nothing serving it.
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/topology.test.ts
+          symbol: buildTopology > puts each application on its own lane, proxied by Caddy and served by its containers or host
+    metadata:
+      created_at: 2026-12-02T15:57:01.974Z
+      updated_at: 2026-12-02T15:57:01.974Z
+      version: 1
+  timestamp: 2026-12-02T15:57:01.986Z
+  sequenceNumber: 9

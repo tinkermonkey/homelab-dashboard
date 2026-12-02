@@ -420,7 +420,7 @@ Topology nodes and edges with health and traffic.
 
 **Type**: `objectschema`
 
-A wan, tunnel, tailnet, route, link, attach, runs or traffic edge.
+A wan, tunnel, tailnet, link, attach, runs, proxies, serves or traffic edge.
 
 #### Attributes
 
@@ -441,7 +441,7 @@ A wan, tunnel, tailnet, route, link, attach, runs or traffic edge.
 
 **Type**: `objectschema`
 
-A node on one of the seven layers.
+A node on one of the eight layers: internet, edge, gateway, interface, host, container, application, external.
 
 #### Attributes
 
@@ -458,4 +458,4 @@ A node on one of the seven layers.
 
 ---
 
-Generated: 2026-12-02T11:29:10.627Z | Model Version: 0.1.0
+Generated: 2026-12-02T15:57:03.454Z | Model Version: 0.1.0
