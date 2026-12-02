@@ -5,7 +5,7 @@ ux.uxlibrary.dashboard-shared-components:
   type: uxlibrary
   layer_id: ux
   name: Dashboard shared components
-  description: "The client's own shared building blocks: the command palette, the error view and the error boundary."
+  description: "The client's own shared building blocks: the error view and the error boundary."
   attributes:
     version: 1.0.0
   source_reference:

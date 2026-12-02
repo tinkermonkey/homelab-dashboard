@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.9.0
 spec_version: 0.16.0
 created: 2026-12-01T18:41:36.394Z
-updated: 2026-12-01T21:25:56.897Z
+updated: 2026-12-02T11:02:06.088Z
 project:
   name: homelab-dashboard
   description: "The homelab's monitoring dashboard: a React SPA on Heimdall and a Fastify server that reads Elasticsearch (Metricbeat, ElastiFlow), homelab-data-mcp (UDM, Docker, logs) and the Ansible edge manifest."
@@ -23,7 +23,6 @@ layers:
     name: Business
     path: documentation-robotics/model/02_business/
     enabled: true
-    elements: {}
   product:
     order: 3
     name: Product
@@ -37,7 +36,6 @@ layers:
     name: Security
     path: documentation-robotics/model/04_security/
     enabled: true
-    elements: {}
   application:
     order: 5
     name: Application
@@ -85,7 +83,7 @@ layers:
     path: documentation-robotics/model/10_ux/
     enabled: true
     elements:
-      librarysubview: 3
+      librarysubview: 2
       subview: 9
       uxapplication: 1
       uxlibrary: 1
@@ -104,20 +102,22 @@ layers:
     name: Apm
     path: documentation-robotics/model/12_apm/
     enabled: true
-    elements: {}
   testing:
     order: 13
     name: Testing
     path: documentation-robotics/model/13_testing/
     enabled: true
     elements:
-      testcasesketch: 197
+      testcasesketch: 200
 changeset_history:
   - name: bootstrap-homelab-dashboard
     committed_at: 2026-12-01T18:48:49.003Z
     action: committed
   - name: network-lan-graph
     committed_at: 2026-12-01T21:25:56.890Z
+    action: committed
+  - name: shell-layout
+    committed_at: 2026-12-02T11:02:06.086Z
     action: committed
 reconciled:
   changeset: bootstrap-homelab-dashboard
