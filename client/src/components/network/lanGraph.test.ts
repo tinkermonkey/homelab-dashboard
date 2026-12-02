@@ -47,6 +47,20 @@ describe('toLanGraph', () => {
     expect(g.nodes.some(n => n.id === 'internet')).toBe(false);
   });
 
+  it('gives each Wi-Fi network (SSID) its own body, whatever the LAN is called', () => {
+    const sensor = client('sensor', { isWired: false, network: 'Default', essid: 'hoth' });
+    const laptop = client('laptop', { isWired: false, network: 'Default', essid: 'tatooine' });
+    const g = toLanGraph(data([t5610, sensor, laptop]));
+    const structural = g.edges.filter(isStructural).map(e => `${e.sourceId} > ${e.targetId}`);
+    expect(structural).toContain('udm > net:wifi:hoth');
+    expect(structural).toContain('net:wifi:hoth > client:mac-sensor');
+    expect(structural).toContain('udm > net:wifi:tatooine');
+    expect(structural).toContain('net:wifi:tatooine > client:mac-laptop');
+    expect(g.nodes.find(n => n.id === 'net:wifi:hoth')?.label).toBe('Wi-Fi · hoth');
+    // Wired clients stay on the LAN's name
+    expect(structural).toContain('udm > net:wired:Default');
+  });
+
   it('draws an IPS detection to the client it hit', () => {
     const g = toLanGraph(data([t5610, phone], [ips('5.6.7.8', '192.168.4.74'), ips('5.6.7.8', '192.168.4.74'), ips('1.2.3.4', '')]));
     expect(g.edges.find(e => e.id === 'ips:ext:5.6.7.8->client:mac-t5610')).toMatchObject({ label: 'IPS ×2', variant: 'hot' });

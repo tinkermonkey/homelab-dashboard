@@ -18,12 +18,13 @@ Application routing, navigation flows, and page structures.
 | ------------------------- | ----- |
 | Elements                  | 10    |
 | Intra-Layer Relationships | 9     |
-| Inter-Layer Relationships | 9     |
-| Inbound Relationships     | 0     |
+| Inter-Layer Relationships | 11    |
+| Inbound Relationships     | 2     |
 | Outbound Relationships    | 9     |
 
 **Cross-Layer References**:
 
+- **Upstream layers**: [Testing](./13-testing-layer-report.md)
 - **Downstream layers**: [UX](./10-ux-layer-report.md)
 
 ## Intra-Layer Relationships
@@ -72,22 +73,25 @@ flowchart TB
   apm["APM"]
   testing["Testing"]
   navigation --> ux
+  testing --> navigation
   class navigation current
 ```
 
 ## Inter-Layer Relationships Table
 
-| Relationship ID                    | Source Node                              | Dest Node                    | Dest Layer | Predicate | Cardinality  | Strength |
-| ---------------------------------- | ---------------------------------------- | ---------------------------- | ---------- | --------- | ------------ | -------- |
-| `navigation.route.maps-to.ux.view` | `navigation.route.cluster-applications`  | `ux.view.applications-view`  | `ux`       | `maps-to` | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view` | `navigation.route.cluster-configuration` | `ux.view.configuration-view` | `ux`       | `maps-to` | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view` | `navigation.route.cluster-containers`    | `ux.view.containers-view`    | `ux`       | `maps-to` | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view` | `navigation.route.cluster-logs`          | `ux.view.logs-view`          | `ux`       | `maps-to` | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view` | `navigation.route.cluster-network`       | `ux.view.network-view`       | `ux`       | `maps-to` | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view` | `navigation.route.cluster-overview`      | `ux.view.overview-view`      | `ux`       | `maps-to` | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view` | `navigation.route.cluster-servers`       | `ux.view.servers-view`       | `ux`       | `maps-to` | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view` | `navigation.route.cluster-storage`       | `ux.view.storage-view`       | `ux`       | `maps-to` | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view` | `navigation.route.cluster-topology`      | `ux.view.topology-view`      | `ux`       | `maps-to` | many-to-many | medium   |
+| Relationship ID                                 | Source Node                                                                                               | Dest Node                           | Dest Layer   | Predicate | Cardinality  | Strength |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------- | ------------ | --------- | ------------ | -------- |
+| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-applications`                                                                   | `ux.view.applications-view`         | `ux`         | `maps-to` | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-configuration`                                                                  | `ux.view.configuration-view`        | `ux`         | `maps-to` | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-containers`                                                                     | `ux.view.containers-view`           | `ux`         | `maps-to` | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-logs`                                                                           | `ux.view.logs-view`                 | `ux`         | `maps-to` | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-network`                                                                        | `ux.view.network-view`              | `ux`         | `maps-to` | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-overview`                                                                       | `ux.view.overview-view`             | `ux`         | `maps-to` | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-servers`                                                                        | `ux.view.servers-view`              | `ux`         | `maps-to` | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-storage`                                                                        | `ux.view.storage-view`              | `ux`         | `maps-to` | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`              | `navigation.route.cluster-topology`                                                                       | `ux.view.topology-view`             | `ux`         | `maps-to` | many-to-many | medium   |
+| `testing.testcasesketch.tests.navigation.route` | `testing.testcasesketch.app-shell-opens-the-command-palette-on-k-and-navigates-to-the-chosen-view`        | `navigation.route.cluster-topology` | `navigation` | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.navigation.route` | `testing.testcasesketch.app-shell-renders-the-routed-view-inside-the-shell-with-the-cluster-as-its-title` | `navigation.route.cluster-overview` | `navigation` | `tests`   | many-to-many | medium   |
 
 ## Element Reference
 
@@ -241,10 +245,11 @@ Renders the Overview view.
 
 #### Relationships
 
-| Type        | Related Element                               | Predicate  | Direction |
-| ----------- | --------------------------------------------- | ---------- | --------- |
-| inter-layer | `ux.view.overview-view`                       | `maps-to`  | outbound  |
-| intra-layer | `navigation.navigationgraph.dashboard-routes` | `composes` | inbound   |
+| Type        | Related Element                                                                                           | Predicate  | Direction |
+| ----------- | --------------------------------------------------------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `ux.view.overview-view`                                                                                   | `maps-to`  | outbound  |
+| inter-layer | `testing.testcasesketch.app-shell-renders-the-routed-view-inside-the-shell-with-the-cluster-as-its-title` | `tests`    | inbound   |
+| intra-layer | `navigation.navigationgraph.dashboard-routes`                                                             | `composes` | inbound   |
 
 ### /cluster/servers {#cluster-servers}
 
@@ -304,11 +309,12 @@ Renders the Topology view.
 
 #### Relationships
 
-| Type        | Related Element                               | Predicate  | Direction |
-| ----------- | --------------------------------------------- | ---------- | --------- |
-| inter-layer | `ux.view.topology-view`                       | `maps-to`  | outbound  |
-| intra-layer | `navigation.navigationgraph.dashboard-routes` | `composes` | inbound   |
+| Type        | Related Element                                                                                    | Predicate  | Direction |
+| ----------- | -------------------------------------------------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `ux.view.topology-view`                                                                            | `maps-to`  | outbound  |
+| inter-layer | `testing.testcasesketch.app-shell-opens-the-command-palette-on-k-and-navigates-to-the-chosen-view` | `tests`    | inbound   |
+| intra-layer | `navigation.navigationgraph.dashboard-routes`                                                      | `composes` | inbound   |
 
 ---
 
-Generated: 2026-12-01T18:48:49.078Z | Model Version: 0.1.0
+Generated: 2026-12-02T11:02:06.089Z | Model Version: 0.1.0

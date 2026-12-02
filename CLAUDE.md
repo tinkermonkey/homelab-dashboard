@@ -4,12 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-A monitoring & control dashboard for a 4-host homelab cluster (`asgard`: nyx, helios, aether, vega). It will be a frontend SPA backed by a lightweight server that proxies data from MCP servers in two sibling repos:
+A monitoring & control dashboard for a 4-host homelab cluster (`asgard`: nyx, helios, aether, vega). It is a frontend SPA backed by a lightweight server that proxies data from MCP servers in two sibling repos:
 
 - `../phone-home` — MCP servers on t5610; the dashboard calls `homelab-data-mcp` (MCP Streamable HTTP, port 3220, bearer token) for UDM, container and log data
 - `../homelab` — Ansible-managed homelab; the real infrastructure described by the dashboard
 
-No production app exists yet. The `design/` directory contains the full design reference as runnable HTML/JSX prototypes.
+The app is a React client (`client/`) and a Fastify server (`server/`), deployed by the homelab repo's `homelab-dashboard` role. The `design/` directory holds the original design reference as runnable HTML/JSX prototypes.
 
 ## Design Reference
 

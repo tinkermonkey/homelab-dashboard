@@ -3546,3 +3546,84 @@ testing.testcasesketch.transform-network-data-reads-null-fields-the-tools-return
     created_at: 2026-12-01T21:17:13.866Z
     updated_at: 2026-12-01T21:17:13.866Z
     version: 1
+testing.testcasesketch.app-shell-renders-the-routed-view-inside-the-shell-with-the-cluster-as-its-title:
+  id: fa57d817-b1c7-492d-8d84-791759b53a0d
+  path: testing.testcasesketch.app-shell-renders-the-routed-view-inside-the-shell-with-the-cluster-as-its-title
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: App shell > renders the routed view inside the shell with the cluster as its title
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: client/src/App.test.tsx
+        symbol: App shell > renders the routed view inside the shell with the cluster as its title
+  metadata:
+    created_at: 2026-12-02T11:00:42.498Z
+    updated_at: 2026-12-02T11:00:42.498Z
+    version: 1
+testing.testcasesketch.app-shell-opens-the-command-palette-on-k-and-navigates-to-the-chosen-view:
+  id: 6c87d92a-3818-4f32-8b2c-b44fc10edba1
+  path: testing.testcasesketch.app-shell-opens-the-command-palette-on-k-and-navigates-to-the-chosen-view
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: App shell > opens the command palette on ⌘K and navigates to the chosen view
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: client/src/App.test.tsx
+        symbol: App shell > opens the command palette on ⌘K and navigates to the chosen view
+  metadata:
+    created_at: 2026-12-02T11:00:42.499Z
+    updated_at: 2026-12-02T11:00:42.499Z
+    version: 1
+testing.testcasesketch.app-shell-persists-the-sidebar-collapse-toggle:
+  id: 115953b4-477a-4419-bf04-dc4b8bc25a41
+  path: testing.testcasesketch.app-shell-persists-the-sidebar-collapse-toggle
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: App shell > persists the sidebar collapse toggle
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: client/src/App.test.tsx
+        symbol: App shell > persists the sidebar collapse toggle
+  accepted_gaps:
+    - direction: outgoing
+      predicate: tests
+      other_spec_node_id: ux.view
+      reason: It tests the shell's sidebar (Heimdall's ShellLayout, part of ux.uxapplication.homelab-dashboard), not a view; the catalog has no tests link to a uxapplication.
+      decided_by: agent
+      decided_at: 2026-12-02T11:00:53.016Z
+      changeset: changeset-1796209182817-vugavlq8y
+  metadata:
+    created_at: 2026-12-02T11:00:42.499Z
+    updated_at: 2026-12-02T11:00:42.499Z
+    version: 1
+testing.testcasesketch.to-lan-graph-gives-each-wi-fi-network-ssid-its-own-body-whatever-the-lan-is-called:
+  id: c6cab6ae-13c8-4a2f-9392-5f766f21b5f1
+  path: testing.testcasesketch.to-lan-graph-gives-each-wi-fi-network-ssid-its-own-body-whatever-the-lan-is-called
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: toLanGraph gives each Wi-Fi network (SSID) its own body, whatever the LAN is called
+  description: Given Wi-Fi clients on hoth and tatooine, both on the Default LAN, the graph has one network node per SSID under the UDM, each client under its SSID, and wired clients under the LAN.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/network/lanGraph.test.ts
+        symbol: toLanGraph > gives each Wi-Fi network (SSID) its own body, whatever the LAN is called
+  metadata:
+    created_at: 2026-12-02T11:26:11.914Z
+    updated_at: 2026-12-02T11:26:11.914Z
+    version: 1
