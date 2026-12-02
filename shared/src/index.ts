@@ -158,19 +158,19 @@ export interface DOCKER_DATA {
 // the tailnet) joined with live data (UDM, Metricbeat, Docker, ElastiFlow).
 
 // The layers traffic crosses, outside in. Every node sits on one.
-export type TopologyLayer = 'internet' | 'edge' | 'gateway' | 'interface' | 'host' | 'app' | 'external';
+export type TopologyLayer = 'internet' | 'edge' | 'gateway' | 'interface' | 'host' | 'container' | 'application' | 'external';
 
-export const TOPOLOGY_LAYERS: TopologyLayer[] = ['internet', 'edge', 'gateway', 'interface', 'host', 'app', 'external'];
+export const TOPOLOGY_LAYERS: TopologyLayer[] = ['internet', 'edge', 'gateway', 'interface', 'host', 'container', 'application', 'external'];
 
 export type TopologyStatus = 'ok' | 'warn' | 'err' | 'offline' | 'unknown';
 
 export interface TopologyNode {
   id: string;
   label: string;
-  kind: 'internet' | 'cloudflare' | 'tailscale' | 'gateway' | 'interface' | 'host' | 'app' | 'destination';
+  kind: 'internet' | 'cloudflare' | 'tailscale' | 'gateway' | 'interface' | 'host' | 'container' | 'application' | 'destination';
   layer: TopologyLayer;
   status: TopologyStatus;
-  host?: string; // the host it belongs to (interfaces, apps)
+  host?: string; // the host it belongs to (interfaces, containers, applications)
   description?: string;
   metadata: Record<string, string>;
 }
@@ -180,10 +180,11 @@ export interface TopologyEdge {
   source: string;
   target: string;
   // wan: internet ↔ gateway; tunnel: Cloudflare → its connector; tailnet:
-  // Tailscale → a host; route: a public hostname or vhost → the app it reaches;
-  // link: gateway → a host NIC; attach: interface → host; runs: host → app;
-  // traffic: a host → an external network it talks to
-  kind: 'wan' | 'tunnel' | 'tailnet' | 'route' | 'link' | 'attach' | 'runs' | 'traffic';
+  // Tailscale → a host; link: gateway → a host NIC; attach: interface → host;
+  // runs: host → container; proxies: Caddy or the tunnel connector → an
+  // application; serves: a container (or a host, outside Docker) → an
+  // application; traffic: a host → an external network it talks to
+  kind: 'wan' | 'tunnel' | 'tailnet' | 'link' | 'attach' | 'runs' | 'proxies' | 'serves' | 'traffic';
   label?: string;
   mbps?: number; // current throughput, both directions
   bytes?: number; // volume over the last 24 h (traffic edges)

@@ -2,7 +2,8 @@ import type {
   Application, ApplicationAccess, Container, DOCKER_DATA, LAB_DATA, TopologyStatus,
 } from '@homelab/shared';
 import { containerState } from './metrics-transformer.js';
-import { containerFor, containerStatus, type EdgeManifest } from './topology.js';
+import { containerFor, containerStatus } from './services.js';
+import type { EdgeManifest } from './topology.js';
 
 // Applications are what people reach: every hostname in the edge manifest
 // (Caddy's virtual hosts and the Cloudflare tunnel's routes), resolved to the

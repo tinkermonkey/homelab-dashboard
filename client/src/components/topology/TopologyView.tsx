@@ -91,7 +91,7 @@ export const TopologyView: React.FC = () => {
         )}
         idChip={`/cluster/${(clusterData?.cluster?.name ?? 'cluster').toLowerCase()}/topology`}
         title="Topology"
-        subtitle="How traffic reaches the homelab, lane by lane: the internet, the Cloudflare tunnel and the tailnet, the UDM, each host's interfaces, the hosts, their apps, and where they send traffic. Line width is current throughput; colour is health."
+        subtitle="How traffic reaches the homelab, lane by lane: the internet, the Cloudflare tunnel and the tailnet, the UDM, each host's interfaces, the hosts, the containers they run, the applications those containers serve (proxied by Caddy or the tunnel), and where hosts send traffic. Line width is current throughput; colour is health."
       />
 
       {data.degraded && data.degraded.length > 0 && (
