@@ -39,6 +39,7 @@ interface RawClient {
   bytes_rx?: number;
   uptime_s?: number;
   network?: string;
+  essid?: string;
   ap_mac?: string;
 }
 
@@ -193,6 +194,7 @@ function buildClients(raw: RawClient[]): NETWORK_DATA['clients'] {
       bytesRx: c.bytes_rx ?? 0,
       uptimeS: c.uptime_s ?? 0,
       network: c.network ?? undefined,
+      essid: c.essid ?? undefined,
       apMac: c.ap_mac ?? undefined,
     }))
     .sort((a, b) => (b.bytesTx + b.bytesRx) - (a.bytesTx + a.bytesRx));
