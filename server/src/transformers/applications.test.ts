@@ -80,7 +80,7 @@ describe('buildApplications', () => {
     expect(byName('maps-origin')).toMatchObject({ access: 'cloudflare', host: 't5610', upstream: '192.168.4.74:3232' });
   });
 
-  it('maps an application to its serving container and its Compose neighbours', () => {
+  it('maps an application to its serving container and, alone in its project, its Compose neighbours', () => {
     expect(byName('kibana')).toMatchObject({ host: 't5610', status: 'ok' });
     expect(byName('kibana').containers.map(c => c.name)).toEqual(['kibana', 'elasticsearch']);
     // The tunnel route lands on the maps server, which is unhealthy

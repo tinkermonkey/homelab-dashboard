@@ -102,14 +102,14 @@ describe('latest / fillGaps', () => {
 });
 
 describe('containerState / containersFromDocker', () => {
-  it('maps Docker state and health onto application state', () => {
+  it('maps Docker state and health onto a container state', () => {
     expect(containerState(container({}))).toBe('running');
     expect(containerState(container({ health: 'unhealthy' }))).toBe('failed');
     expect(containerState(container({ state: 'exited', health: 'stopped' }))).toBe('stopped');
     expect(containerState(container({ health: 'pulling' }))).toBe('updating');
   });
 
-  it('lists every container as an application on its host', () => {
+  it('lists every container on its host', () => {
     const apps = containersFromDocker(docker);
     expect(apps.map(a => `${a.host}/${a.id}`)).toEqual(['t5610/caddy', 't5610/kibana', 't5610/old', 'hp7052/unbound']);
     expect(apps[0]).toMatchObject({ image: 'caddy', version: '2.8', state: 'running', meta: 'Up 2 days' });
