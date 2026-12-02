@@ -1,31 +1,8 @@
 import type {
   DOCKER_DATA, InterfaceStat, LAB_DATA, TopologyEdge, TopologyNode, TOPOLOGY_DATA,
 } from '@homelab/shared';
-import { containerFor, containerStatus } from './services.js';
+import { containerFor, containerStatus, type EdgeManifest } from './services.js';
 import { buildApplications } from './applications.js';
-
-// The edge manifest the homelab's Ansible role writes (topology/edge.json):
-// what no live source reports — Caddy's virtual hosts, the Cloudflare tunnel's
-// routes, the tailnet and the service map.
-export interface EdgeManifest {
-  domain: string;
-  hosts: Record<string, { lan_ip: string; tailscale_ip: string | null }>;
-  services: Array<{ name: string; host: string; ports: Record<string, number> }>;
-  caddy: {
-    host: string;
-    container: string;
-    vhosts: Array<{ hostname: string; listen: 'tailscale' | 'lan'; service: string | null; upstream: string | null }>;
-  };
-  tunnels: Array<{
-    name: string;
-    provider: 'cloudflare';
-    host: string;
-    container: string;
-    gateway: string;
-    routes: Array<{ hostname: string; host: string; port: number | null }>;
-  }>;
-  tailnet: { hosts: string[] };
-}
 
 export interface TopologyInputs {
   manifest: EdgeManifest | null;

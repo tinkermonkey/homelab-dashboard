@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import type { Container, DOCKER_DATA, LAB_DATA } from '@homelab/shared';
-import { buildTopology, drawnInterfaces, type EdgeManifest } from './topology.js';
-import { containerFor } from './services.js';
+import { buildTopology, drawnInterfaces } from './topology.js';
+import { containerFor, type EdgeManifest } from './services.js';
 import { emptyLabData } from '../lab-data.js';
 
 const container = (name: string, over: Partial<Container> = {}): Container => ({

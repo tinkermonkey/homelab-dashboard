@@ -1,6 +1,29 @@
 import type { Container, DOCKER_DATA, TopologyStatus } from '@homelab/shared';
 import { containerState } from './metrics-transformer.js';
 
+// The edge manifest the homelab's Ansible role writes (topology/edge.json):
+// what no live source reports — Caddy's virtual hosts, the Cloudflare tunnel's
+// routes, the tailnet and the service map.
+export interface EdgeManifest {
+  domain: string;
+  hosts: Record<string, { lan_ip: string; tailscale_ip: string | null }>;
+  services: Array<{ name: string; host: string; ports: Record<string, number> }>;
+  caddy: {
+    host: string;
+    container: string;
+    vhosts: Array<{ hostname: string; listen: 'tailscale' | 'lan'; service: string | null; upstream: string | null }>;
+  };
+  tunnels: Array<{
+    name: string;
+    provider: 'cloudflare';
+    host: string;
+    container: string;
+    gateway: string;
+    routes: Array<{ hostname: string; host: string; port: number | null }>;
+  }>;
+  tailnet: { hosts: string[] };
+}
+
 // Resolving the edge manifest's services to the containers that run them,
 // shared by the topology and the applications list.
 

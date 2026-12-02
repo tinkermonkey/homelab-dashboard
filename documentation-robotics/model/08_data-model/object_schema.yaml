@@ -239,12 +239,12 @@ data-model.objectschema.edge-manifest:
   source_reference:
     provenance: extracted
     locations:
-      - file: server/src/transformers/topology.ts
+      - file: server/src/transformers/services.ts
         symbol: EdgeManifest
   metadata:
     created_at: 2026-12-01T18:43:24.061Z
-    updated_at: 2026-12-01T18:43:24.061Z
-    version: 1
+    updated_at: 2026-12-02T23:20:00.000Z
+    version: 2
 data-model.objectschema.container-summary:
   id: 4e0da1ef-a5a2-42f1-bb1b-b45fd99af128
   path: data-model.objectschema.container-summary
