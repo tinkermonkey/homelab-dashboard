@@ -311,7 +311,7 @@ application.applicationfunction.to-lan-graph:
   type: applicationfunction
   layer_id: application
   name: toLanGraph
-  description: "Client function that turns NETWORK_DATA into the LAN map's nodes and edges: structural edges UDM → network → client, client weight from traffic, and IPS edges from source to target."
+  description: "Client function that turns NETWORK_DATA into the LAN map's nodes and edges: structural edges UDM → network → client, where a Wi-Fi client's network is its SSID (essid) and a wired client's is the LAN; client weight from traffic; IPS edges from source to target."
   source_reference:
     provenance: extracted
     locations:

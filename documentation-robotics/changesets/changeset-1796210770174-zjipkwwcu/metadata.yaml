@@ -1,0 +1,20 @@
+id: changeset-1796210770174-zjipkwwcu
+name: lan-wifi-networks
+description: |-
+  Record PR #110 (issue #105): the LAN map groups Wi-Fi clients by SSID (hoth, tatooine) from homelab-data-mcp's essid (phone-home #454); wired clients stay on the LAN.
+
+  **In scope:** ux.subview.lan-map and application.applicationfunction.to-lan-graph descriptions; a test case sketch for the SSID grouping.
+
+  **Done when:** the model describes the map's networks as built.
+created: 2026-12-02T11:26:10.182Z
+modified: 2026-12-02T11:26:23.061Z
+status: committed
+baseSnapshot: v2:sha256:3604e25baae12419a68e922595762bea2b469f89ea7451f47df953e764b19a46
+origin:
+  kind: cli
+purpose: plan
+stats:
+  additions: 2
+  modifications: 2
+  deletions: 0
+lastSequence: 3

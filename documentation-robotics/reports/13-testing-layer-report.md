@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 200   |
+| Elements                  | 201   |
 | Intra-Layer Relationships | 0     |
-| Inter-Layer Relationships | 199   |
+| Inter-Layer Relationships | 200   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 199   |
+| Outbound Relationships    | 200   |
 
 **Cross-Layer References**:
 
@@ -159,6 +159,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.to-iso-reads-epoch-milliseconds-epoch-seconds-and-iso-strings`                                              | `testcasesketch` | 0             |
 | `testing.testcasesketch.to-lan-graph-draws-a-detection-a-client-sent-from-the-client-to-the-outside-address`                        | `testcasesketch` | 0             |
 | `testing.testcasesketch.to-lan-graph-draws-an-ips-detection-to-the-client-it-hit`                                                   | `testcasesketch` | 0             |
+| `testing.testcasesketch.to-lan-graph-gives-each-wi-fi-network-ssid-its-own-body-whatever-the-lan-is-called`                         | `testcasesketch` | 0             |
 | `testing.testcasesketch.to-lan-graph-gives-every-node-and-edge-a-unique-id`                                                         | `testcasesketch` | 0             |
 | `testing.testcasesketch.to-lan-graph-groups-clients-by-network-under-the-udm-and-weights-them-by-traffic`                           | `testcasesketch` | 0             |
 | `testing.testcasesketch.to-lan-graph-keeps-the-layout-key-when-only-byte-counters-move-a-little`                                    | `testcasesketch` | 0             |
@@ -388,6 +389,7 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.to-iso-reads-epoch-milliseconds-epoch-seconds-and-iso-strings`                                              | `application.applicationfunction.transform-network-data` | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.to-lan-graph-draws-a-detection-a-client-sent-from-the-client-to-the-outside-address`                        | `application.applicationfunction.to-lan-graph`           | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.to-lan-graph-draws-an-ips-detection-to-the-client-it-hit`                                                   | `application.applicationfunction.to-lan-graph`           | `application` | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.to-lan-graph-gives-each-wi-fi-network-ssid-its-own-body-whatever-the-lan-is-called`                         | `application.applicationfunction.to-lan-graph`           | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.to-lan-graph-gives-every-node-and-edge-a-unique-id`                                                         | `application.applicationfunction.to-lan-graph`           | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.to-lan-graph-groups-clients-by-network-under-the-udm-and-weights-them-by-traffic`                           | `application.applicationfunction.to-lan-graph`           | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.to-lan-graph-keeps-the-layout-key-when-only-byte-counters-move-a-little`                                    | `application.applicationfunction.to-lan-graph`           | `application` | `tests`   | many-to-many | medium   |
@@ -2746,6 +2748,26 @@ An IPS event whose destination IP is a known client adds a source node and an ed
 | ----------- | ---------------------------------------------- | --------- | --------- |
 | inter-layer | `application.applicationfunction.to-lan-graph` | `tests`   | outbound  |
 
+### toLanGraph gives each Wi-Fi network (SSID) its own body, whatever the LAN is called {#tolangraph-gives-each-wi-fi-network-ssid-its-own-body-whatever-the-lan-is-called}
+
+**ID**: `testing.testcasesketch.to-lan-graph-gives-each-wi-fi-network-ssid-its-own-body-whatever-the-lan-is-called`
+
+**Type**: `testcasesketch`
+
+Given Wi-Fi clients on hoth and tatooine, both on the Default LAN, the graph has one network node per SSID under the UDM, each client under its SSID, and wired clients under the LAN.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                | Predicate | Direction |
+| ----------- | ---------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationfunction.to-lan-graph` | `tests`   | outbound  |
+
 ### toLanGraph &gt; gives every node and edge a unique id {#tolangraph-gives-every-node-and-edge-a-unique-id}
 
 **ID**: `testing.testcasesketch.to-lan-graph-gives-every-node-and-edge-a-unique-id`
@@ -4064,4 +4086,4 @@ Given clients on two networks, one wired and one Wi-Fi, the graph has the UDM, o
 
 ---
 
-Generated: 2026-12-02T11:02:06.089Z | Model Version: 0.1.0
+Generated: 2026-12-02T11:26:23.064Z | Model Version: 0.1.0

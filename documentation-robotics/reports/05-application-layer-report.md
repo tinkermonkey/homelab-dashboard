@@ -18,8 +18,8 @@ Application components, services, and interactions.
 | ------------------------- | ----- |
 | Elements                  | 32    |
 | Intra-Layer Relationships | 44    |
-| Inter-Layer Relationships | 233   |
-| Inbound Relationships     | 187   |
+| Inter-Layer Relationships | 234   |
+| Inbound Relationships     | 188   |
 | Outbound Relationships    | 46    |
 
 **Cross-Layer References**:
@@ -258,6 +258,7 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.to-iso-reads-epoch-milliseconds-epoch-seconds-and-iso-strings`                                              | `application.applicationfunction.transform-network-data`  | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.to-lan-graph-draws-a-detection-a-client-sent-from-the-client-to-the-outside-address`                        | `application.applicationfunction.to-lan-graph`            | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.to-lan-graph-draws-an-ips-detection-to-the-client-it-hit`                                                   | `application.applicationfunction.to-lan-graph`            | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.to-lan-graph-gives-each-wi-fi-network-ssid-its-own-body-whatever-the-lan-is-called`                         | `application.applicationfunction.to-lan-graph`            | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.to-lan-graph-gives-every-node-and-edge-a-unique-id`                                                         | `application.applicationfunction.to-lan-graph`            | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.to-lan-graph-groups-clients-by-network-under-the-udm-and-weights-them-by-traffic`                           | `application.applicationfunction.to-lan-graph`            | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.to-lan-graph-keeps-the-layout-key-when-only-byte-counters-move-a-little`                                    | `application.applicationfunction.to-lan-graph`            | `application` | `tests`      | many-to-many | medium   |
@@ -732,7 +733,7 @@ Maps the topology model onto Heimdall GraphCanvas nodes and edges: layer attribu
 
 **Type**: `applicationfunction`
 
-Client function that turns NETWORK_DATA into the LAN map's nodes and edges: structural edges UDM → network → client, client weight from traffic, and IPS edges from source to target.
+Client function that turns NETWORK_DATA into the LAN map's nodes and edges: structural edges UDM → network → client, where a Wi-Fi client's network is its SSID (essid) and a wired client's is the LAN; client weight from traffic; IPS edges from source to target.
 
 #### Relationships
 
@@ -741,6 +742,7 @@ Client function that turns NETWORK_DATA into the LAN map's nodes and edges: stru
 | inter-layer | `data-model.objectschema.network-data`                                                                       | `accesses`    | outbound  |
 | inter-layer | `testing.testcasesketch.to-lan-graph-draws-a-detection-a-client-sent-from-the-client-to-the-outside-address` | `tests`       | inbound   |
 | inter-layer | `testing.testcasesketch.to-lan-graph-draws-an-ips-detection-to-the-client-it-hit`                            | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.to-lan-graph-gives-each-wi-fi-network-ssid-its-own-body-whatever-the-lan-is-called`  | `tests`       | inbound   |
 | inter-layer | `testing.testcasesketch.to-lan-graph-gives-every-node-and-edge-a-unique-id`                                  | `tests`       | inbound   |
 | inter-layer | `testing.testcasesketch.to-lan-graph-groups-clients-by-network-under-the-udm-and-weights-them-by-traffic`    | `tests`       | inbound   |
 | inter-layer | `testing.testcasesketch.to-lan-graph-keeps-the-layout-key-when-only-byte-counters-move-a-little`             | `tests`       | inbound   |
@@ -1151,4 +1153,4 @@ The topology model: nodes, edges, health and traffic.
 
 ---
 
-Generated: 2026-12-01T21:25:56.899Z | Model Version: 0.1.0
+Generated: 2026-12-02T11:26:23.064Z | Model Version: 0.1.0
