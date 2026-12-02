@@ -25,7 +25,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ data, onRefresh }) =
         eyebrow={asEyebrow(
           <span className="eyebrow-row">
             <Chip variant="amber">cluster · {cluster.name}</Chip>
-            <span className="mono-meta">{cluster.location} · last sync {timeAgo(cluster.lastSync)}</span>
+            <span className="mono-meta">{cluster.location ? `${cluster.location} · ` : ''}last sync {timeAgo(cluster.lastSync)}</span>
           </span>
         )}
         idChip={`/cluster/${cluster.name.toLowerCase()}`}

@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useMemo, useRef } from 'react';
 import {
   GraphCanvas, GraphInspector, TopologyNode, PageHeader, Chip, AlertStrip,
   type GraphNodeData, type TopologyNodeStatus,
@@ -25,6 +25,8 @@ export const TopologyView: React.FC = () => {
   const [selectedId, setSelectedId] = usePersistedState<string>('selectedTopologyHost', '');
   const { data, isLoading, error } = useTopology();
   const { data: clusterData } = useCluster();
+  // Fullscreen takes the map and its inspector together, not the canvas alone
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const byId = useMemo(() => new Map((data?.nodes ?? []).map(n => [n.id, n])), [data]);
   const graph = useMemo(() => (data ? toGraph(data) : { nodes: [], edges: [] }), [data]);
@@ -103,7 +105,7 @@ export const TopologyView: React.FC = () => {
         />
       )}
 
-      <div className="topology-container">
+      <div className="topology-container" ref={containerRef}>
         <GraphCanvas
           nodes={graph.nodes}
           edges={graph.edges}
@@ -115,6 +117,7 @@ export const TopologyView: React.FC = () => {
           onBackgroundClick={() => setSelectedId('')}
           renderNode={renderNode}
           fitView
+          fullscreenContainerRef={containerRef}
           className="graph-canvas-topology"
         />
         <GraphInspector

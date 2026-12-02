@@ -26,7 +26,8 @@ All nine sidebar routes are fully implemented. The design reference (`design/app
 
 ```
 Browser SPA
-  ├── App shell: titlebar / sidebar (256px) / topbar / statusbar
+  ├── App shell: Heimdall ShellLayout (AppTitle + Sidebar, Topbar, Statusbar;
+  │   a drawer below 768px), Heimdall CommandPalette on ⌘K
   └── Canvas area: routed views (Overview, Containers, Topology, + 7 more)
 
 Server (Fastify, server/src)
@@ -55,9 +56,9 @@ Layer 2 — Globals:   client/src/styles/globals.css
                      shadow-toast, h1 type scale) and real host-ID → tint colour mappings.
 
 Layer 3 — Lab:       client/src/styles/lab.css
-                     Project-specific chrome: shell frame classes (.desktop, .app-shell,
-                     .workspace, .canvas-area), boot splash, statusbar/topbar widgets,
-                     and all bespoke composite layouts (see allowlist below).
+                     Statusbar slot content and the bespoke composite layouts
+                     (see allowlist below). The shell (sidebar, topbar, statusbar,
+                     mobile drawer) is Heimdall's ShellLayout; don't restyle it here.
 ```
 
 ### Bespoke Composite Allowlist
