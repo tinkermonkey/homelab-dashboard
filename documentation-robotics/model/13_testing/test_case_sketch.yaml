@@ -3608,3 +3608,22 @@ testing.testcasesketch.app-shell-persists-the-sidebar-collapse-toggle:
     created_at: 2026-12-02T11:00:42.499Z
     updated_at: 2026-12-02T11:00:42.499Z
     version: 1
+testing.testcasesketch.to-lan-graph-gives-each-wi-fi-network-ssid-its-own-body-whatever-the-lan-is-called:
+  id: c6cab6ae-13c8-4a2f-9392-5f766f21b5f1
+  path: testing.testcasesketch.to-lan-graph-gives-each-wi-fi-network-ssid-its-own-body-whatever-the-lan-is-called
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: toLanGraph gives each Wi-Fi network (SSID) its own body, whatever the LAN is called
+  description: Given Wi-Fi clients on hoth and tatooine, both on the Default LAN, the graph has one network node per SSID under the UDM, each client under its SSID, and wired clients under the LAN.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: client/src/components/network/lanGraph.test.ts
+        symbol: toLanGraph > gives each Wi-Fi network (SSID) its own body, whatever the LAN is called
+  metadata:
+    created_at: 2026-12-02T11:26:11.914Z
+    updated_at: 2026-12-02T11:26:11.914Z
+    version: 1

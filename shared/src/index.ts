@@ -260,6 +260,7 @@ export interface NetworkClient {
   bytesRx: number;
   uptimeS: number;
   network?: string; // the UniFi network (VLAN) it is on, e.g. "Default"
+  essid?: string; // the Wi-Fi network (SSID) a wireless client is on, e.g. "tatooine"
   apMac?: string; // the access point a wireless client is on
 }
 

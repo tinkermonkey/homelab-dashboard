@@ -3,8 +3,8 @@ import type { GraphEdgeData, GraphNodeData, RelationshipLink } from '@tinkermonk
 import { timeAgo } from '../../utils/time';
 
 // The LAN as the UDM Pro sees it, for the galaxy layout: the UDM at the
-// centre, a body per wired or Wi-Fi network, each client orbiting its network
-// sized by traffic. IPS detections add a second system, the internet, whose
+// centre, a body for the wired LAN and one per Wi-Fi network (SSID: hoth,
+// tatooine), each client orbiting its network sized by traffic. IPS detections add a second system, the internet, whose
 // satellites are the sources, with an edge to the client (or the UDM) each hit.
 
 export type LanNodeKind = 'gateway' | 'network' | 'client' | 'internet' | 'source';
@@ -62,7 +62,10 @@ export function layoutKey(graph: Pick<LanGraph, 'nodes' | 'edges'>): string {
   ].join('\n');
 }
 
-const networkId = (c: NetworkClient) => `net:${c.isWired ? 'wired' : 'wifi'}:${c.network || 'unknown'}`;
+// A wireless client's network is its SSID; the UDM's own network field is the
+// LAN (VLAN) and is "Default" for every client on a flat LAN.
+const networkName = (c: NetworkClient) => (c.isWired ? c.network : c.essid || c.network) || 'unknown';
+const networkId = (c: NetworkClient) => `net:${c.isWired ? 'wired' : 'wifi'}:${networkName(c)}`;
 const clientId = (c: NetworkClient) => `client:${c.mac || c.ip || c.hostname}`;
 
 export function toLanGraph(data: Pick<NETWORK_DATA, 'clients' | 'ipsEvents' | 'gateway' | 'subsystems'>): LanGraph {
@@ -115,8 +118,10 @@ export function toLanGraph(data: Pick<NETWORK_DATA, 'clients' | 'ipsEvents' | 'g
       add({
         id: netId,
         kind: 'network',
-        label: `${c.isWired ? 'Wired' : 'Wi-Fi'} · ${c.network || 'unknown'}`,
-        description: `The ${c.network || 'unknown'} network, ${c.isWired ? 'wired' : 'Wi-Fi'} clients.`,
+        label: `${c.isWired ? 'Wired' : 'Wi-Fi'} · ${networkName(c)}`,
+        description: c.isWired
+          ? `Wired clients on the ${networkName(c)} network.`
+          : `Clients on the ${networkName(c)} Wi-Fi network.`,
         metadata: {
           clients: String(members.length),
           traffic: fmtBytes(members.reduce((sum, o) => sum + o.bytesTx + o.bytesRx, 0)),
@@ -134,7 +139,9 @@ export function toLanGraph(data: Pick<NETWORK_DATA, 'clients' | 'ipsEvents' | 'g
       label: c.hostname,
       description: clientHits > 0
         ? `In ${clientHits} IPS detection${clientHits > 1 ? 's' : ''}.`
-        : `${c.isWired ? 'Wired' : 'Wi-Fi'} client on ${c.network || 'an unknown network'}.`,
+        : c.isWired
+          ? `Wired client on ${networkName(c)}.`
+          : `Wi-Fi client on ${networkName(c)}.`,
       metadata: {
         ip: c.ip || '—',
         mac: c.mac || '—',

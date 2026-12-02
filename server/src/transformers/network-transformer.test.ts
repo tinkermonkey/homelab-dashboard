@@ -62,7 +62,7 @@ describe('transformNetworkData', () => {
     result: [
       { hostname: 't5610', ip: '192.168.0.117', mac: 'aa:bb:cc:dd:ee:01', network: 'Default', is_wired: true, bytes_tx: 1000000, bytes_rx: 500000, uptime_s: 148314, ap_mac: null },
       { hostname: 'petit-cochon', ip: '192.168.0.245', mac: 'aa:bb:cc:dd:ee:02', network: 'Default', is_wired: true, bytes_tx: 500000, bytes_rx: 250000, uptime_s: 86400, ap_mac: null },
-      { hostname: 'iphone', ip: '192.168.0.55', mac: 'aa:bb:cc:dd:ee:03', network: 'IoT', is_wired: false, signal_dbm: -62, bytes_tx: 2000000, bytes_rx: 1000000, uptime_s: 3600, ap_mac: 'f0:9f:c2:00:00:01' },
+      { hostname: 'iphone', ip: '192.168.0.55', mac: 'aa:bb:cc:dd:ee:03', network: 'IoT', is_wired: false, signal_dbm: -62, bytes_tx: 2000000, bytes_rx: 1000000, uptime_s: 3600, essid: 'tatooine', ap_mac: 'f0:9f:c2:00:00:01' },
     ],
   };
 
@@ -175,8 +175,9 @@ describe('transformNetworkData', () => {
     setupAllMocks();
     const result = await transformNetworkData(mockLogger);
     expect(result.data.clients.list.map(c => c.hostname)).toEqual(['iphone', 't5610', 'petit-cochon']);
-    expect(result.data.clients.list[0]).toMatchObject({ network: 'IoT', apMac: 'f0:9f:c2:00:00:01', isWired: false });
+    expect(result.data.clients.list[0]).toMatchObject({ network: 'IoT', essid: 'tatooine', apMac: 'f0:9f:c2:00:00:01', isWired: false });
     expect(result.data.clients.list[1].apMac).toBeUndefined();
+    expect(result.data.clients.list[1].essid).toBeUndefined();
   });
 
   it('reads IPS detections as the tool returns them', async () => {

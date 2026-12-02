@@ -254,7 +254,7 @@ One host's containers table.
 
 **Type**: `subview`
 
-Network view panel: a galaxy graph of the LAN from the UDM Pro. The UDM at the centre, a body per wired or Wi-Fi network, each client sized by its traffic and coloured by signal; IPS detections drawn from their source to the client they hit. A GraphInspector shows the selected node (#100).
+Network view panel: a galaxy graph of the LAN from the UDM Pro. The UDM at the centre, a body for the wired LAN and one per Wi-Fi network (SSID: hoth for utility devices, tatooine for user devices), each client sized by its traffic and coloured by signal; IPS detections drawn from their source to the client they hit. A GraphInspector shows the selected node; fullscreen takes the map and its inspector (#100, #105, #106).
 
 #### Relationships
 
@@ -597,4 +597,4 @@ Layer-lanes graph from the internet through the edge, gateway, interfaces and ho
 
 ---
 
-Generated: 2026-12-02T11:02:06.089Z | Model Version: 0.1.0
+Generated: 2026-12-02T11:26:23.064Z | Model Version: 0.1.0

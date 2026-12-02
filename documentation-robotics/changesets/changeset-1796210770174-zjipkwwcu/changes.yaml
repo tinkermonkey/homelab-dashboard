@@ -1,0 +1,100 @@
+- type: update
+  elementId: ux.subview.lan-map
+  layerName: ux
+  before:
+    id: fd51f855-d5ac-48ab-a337-a5f33f94538b
+    path: ux.subview.lan-map
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: LAN map
+    description: "Network view panel: a galaxy graph of the LAN from the UDM Pro. The UDM at the centre, a body per wired or Wi-Fi network, each client sized by its traffic and coloured by signal; IPS detections drawn from their source to the client they hit. A GraphInspector shows the selected node (#100)."
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: client/src/components/network/LanMapPanel.tsx
+          symbol: LanMapPanel
+    metadata: &a2
+      created_at: 2026-12-01T20:51:35.876Z
+      updated_at: 2026-12-01T20:51:35.876Z
+      version: 1
+  after:
+    id: fd51f855-d5ac-48ab-a337-a5f33f94538b
+    path: ux.subview.lan-map
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: LAN map
+    description: "Network view panel: a galaxy graph of the LAN from the UDM Pro. The UDM at the centre, a body for the wired LAN and one per Wi-Fi network (SSID: hoth for utility devices, tatooine for user devices), each client sized by its traffic and coloured by signal; IPS detections drawn from their source to the client they hit. A GraphInspector shows the selected node; fullscreen takes the map and its inspector (#100, #105, #106)."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-02T11:26:10.768Z
+  sequenceNumber: 0
+- type: update
+  elementId: application.applicationfunction.to-lan-graph
+  layerName: application
+  before:
+    id: bc5748cb-d1c4-43c7-b4be-c3283b3d3b38
+    path: application.applicationfunction.to-lan-graph
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: toLanGraph
+    description: "Client function that turns NETWORK_DATA into the LAN map's nodes and edges: structural edges UDM → network → client, client weight from traffic, and IPS edges from source to target."
+    source_reference: &a3
+      provenance: extracted
+      locations:
+        - file: client/src/components/network/lanGraph.ts
+          symbol: toLanGraph
+    metadata: &a4
+      created_at: 2026-12-01T20:51:35.877Z
+      updated_at: 2026-12-01T20:51:35.877Z
+      version: 1
+  after:
+    id: bc5748cb-d1c4-43c7-b4be-c3283b3d3b38
+    path: application.applicationfunction.to-lan-graph
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: toLanGraph
+    description: "Client function that turns NETWORK_DATA into the LAN map's nodes and edges: structural edges UDM → network → client, where a Wi-Fi client's network is its SSID (essid) and a wired client's is the LAN; client weight from traffic; IPS edges from source to target."
+    source_reference: *a3
+    metadata: *a4
+  timestamp: 2026-12-02T11:26:11.346Z
+  sequenceNumber: 1
+- type: add
+  elementId: testing.testcasesketch.to-lan-graph-gives-each-wi-fi-network-ssid-its-own-body-whatever-the-lan-is-called
+  layerName: testing
+  after:
+    id: c6cab6ae-13c8-4a2f-9392-5f766f21b5f1
+    path: testing.testcasesketch.to-lan-graph-gives-each-wi-fi-network-ssid-its-own-body-whatever-the-lan-is-called
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: toLanGraph gives each Wi-Fi network (SSID) its own body, whatever the LAN is called
+    description: Given Wi-Fi clients on hoth and tatooine, both on the Default LAN, the graph has one network node per SSID under the UDM, each client under its SSID, and wired clients under the LAN.
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: client/src/components/network/lanGraph.test.ts
+          symbol: toLanGraph > gives each Wi-Fi network (SSID) its own body, whatever the LAN is called
+    metadata:
+      created_at: 2026-12-02T11:26:11.914Z
+      updated_at: 2026-12-02T11:26:11.914Z
+      version: 1
+  timestamp: 2026-12-02T11:26:11.925Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: testing.testcasesketch.to-lan-graph-gives-each-wi-fi-network-ssid-its-own-body-whatever-the-lan-is-called::tests::application.applicationfunction.to-lan-graph
+  layerName: testing
+  after:
+    source: testing.testcasesketch.to-lan-graph-gives-each-wi-fi-network-ssid-its-own-body-whatever-the-lan-is-called
+    target: application.applicationfunction.to-lan-graph
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-02T11:26:17.523Z
+  sequenceNumber: 3
