@@ -16,11 +16,11 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 32    |
-| Intra-Layer Relationships | 44    |
-| Inter-Layer Relationships | 234   |
-| Inbound Relationships     | 188   |
-| Outbound Relationships    | 46    |
+| Elements                  | 35    |
+| Intra-Layer Relationships | 51    |
+| Inter-Layer Relationships | 248   |
+| Inbound Relationships     | 195   |
+| Outbound Relationships    | 53    |
 
 **Cross-Layer References**:
 
@@ -33,24 +33,26 @@ Application components, services, and interactions.
 
 | Element                                                   | Type                   | Relationships |
 | --------------------------------------------------------- | ---------------------- | ------------- |
-| `application.applicationcomponent.dashboard-client`       | `applicationcomponent` | 12            |
-| `application.applicationcomponent.dashboard-server`       | `applicationcomponent` | 15            |
+| `application.applicationcomponent.dashboard-client`       | `applicationcomponent` | 13            |
+| `application.applicationcomponent.dashboard-server`       | `applicationcomponent` | 16            |
 | `application.applicationcomponent.elasti-flow-client`     | `applicationcomponent` | 2             |
 | `application.applicationcomponent.homelab-data-mcp`       | `applicationcomponent` | 1             |
 | `application.applicationcomponent.mcp-client`             | `applicationcomponent` | 3             |
 | `application.applicationcomponent.metricbeat-client`      | `applicationcomponent` | 2             |
-| `application.applicationfunction.build-topology`          | `applicationfunction`  | 3             |
+| `application.applicationfunction.build-applications`      | `applicationfunction`  | 4             |
+| `application.applicationfunction.build-topology`          | `applicationfunction`  | 4             |
 | `application.applicationfunction.fetch-json`              | `applicationfunction`  | 1             |
 | `application.applicationfunction.get-cached-data`         | `applicationfunction`  | 1             |
-| `application.applicationfunction.load-manifest`           | `applicationfunction`  | 2             |
+| `application.applicationfunction.load-manifest`           | `applicationfunction`  | 3             |
 | `application.applicationfunction.record-wan-sample`       | `applicationfunction`  | 3             |
 | `application.applicationfunction.relationships-of`        | `applicationfunction`  | 1             |
 | `application.applicationfunction.to-graph`                | `applicationfunction`  | 1             |
 | `application.applicationfunction.to-lan-graph`            | `applicationfunction`  | 2             |
 | `application.applicationfunction.transform-docker-data`   | `applicationfunction`  | 2             |
 | `application.applicationfunction.transform-log-records`   | `applicationfunction`  | 2             |
-| `application.applicationfunction.transform-metrics`       | `applicationfunction`  | 4             |
+| `application.applicationfunction.transform-metrics`       | `applicationfunction`  | 5             |
 | `application.applicationfunction.transform-network-data`  | `applicationfunction`  | 2             |
+| `application.applicationfunction.use-applications`        | `applicationfunction`  | 2             |
 | `application.applicationfunction.use-cluster`             | `applicationfunction`  | 2             |
 | `application.applicationfunction.use-docker`              | `applicationfunction`  | 2             |
 | `application.applicationfunction.use-logs`                | `applicationfunction`  | 2             |
@@ -58,6 +60,7 @@ Application components, services, and interactions.
 | `application.applicationfunction.use-status`              | `applicationfunction`  | 2             |
 | `application.applicationfunction.use-storage`             | `applicationfunction`  | 2             |
 | `application.applicationfunction.use-topology`            | `applicationfunction`  | 2             |
+| `application.applicationservice.applications-service`     | `applicationservice`   | 3             |
 | `application.applicationservice.cluster-service`          | `applicationservice`   | 2             |
 | `application.applicationservice.docker-inventory-service` | `applicationservice`   | 2             |
 | `application.applicationservice.logs-service`             | `applicationservice`   | 2             |
@@ -98,6 +101,8 @@ flowchart TB
 
 | Relationship ID                                                     | Source Node                                                                                                                         | Dest Node                                                 | Dest Layer    | Predicate    | Cardinality  | Strength |
 | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ------------- | ------------ | ------------ | -------- |
+| `api.operation.references.application.applicationservice`           | `api.operation.get-api-applications`                                                                                                | `application.applicationservice.applications-service`     | `application` | `references` | many-to-many | medium   |
+| `api.operation.serves.application.applicationcomponent`             | `api.operation.get-api-applications`                                                                                                | `application.applicationcomponent.dashboard-client`       | `application` | `serves`     | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`           | `api.operation.get-api-cluster`                                                                                                     | `application.applicationservice.cluster-service`          | `application` | `references` | many-to-many | medium   |
 | `api.operation.serves.application.applicationcomponent`             | `api.operation.get-api-cluster`                                                                                                     | `application.applicationcomponent.dashboard-client`       | `application` | `serves`     | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`           | `api.operation.get-api-docker`                                                                                                      | `application.applicationservice.docker-inventory-service` | `application` | `references` | many-to-many | medium   |
@@ -118,6 +123,11 @@ flowchart TB
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.dashboard-server`                                                                                 | `data-model.objectschema.status-data`                     | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-store.collection`   | `application.applicationcomponent.elasti-flow-client`                                                                               | `data-store.collection.elastiflow-flow-ecs`               | `data-store`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-store.collection`   | `application.applicationcomponent.metricbeat-client`                                                                                | `data-store.collection.metricbeat`                        | `data-store`  | `accesses`   | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-applications`                                                                                | `data-model.objectschema.application`                     | `data-model`  | `accesses`   | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-applications`                                                                                | `data-model.objectschema.applications-data`               | `data-model`  | `accesses`   | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-applications`                                                                                | `data-model.objectschema.docker-data`                     | `data-model`  | `accesses`   | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-applications`                                                                                | `data-model.objectschema.edge-manifest`                   | `data-model`  | `accesses`   | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-applications`                                                                                | `data-model.objectschema.lab-data`                        | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-topology`                                                                                    | `data-model.objectschema.container`                       | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-topology`                                                                                    | `data-model.objectschema.docker-data`                     | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.build-topology`                                                                                    | `data-model.objectschema.edge-manifest`                   | `data-model`  | `accesses`   | many-to-many | medium   |
@@ -129,14 +139,16 @@ flowchart TB
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.to-lan-graph`                                                                                      | `data-model.objectschema.network-data`                    | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-docker-data`                                                                             | `data-model.objectschema.docker-data`                     | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-log-records`                                                                             | `data-model.objectschema.logs-data`                       | `data-model`  | `accesses`   | many-to-many | medium   |
-| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-metrics`                                                                                 | `data-model.objectschema.app`                             | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-metrics`                                                                                 | `data-model.objectschema.container`                       | `data-model`  | `accesses`   | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-metrics`                                                                                 | `data-model.objectschema.container-summary`               | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-metrics`                                                                                 | `data-model.objectschema.docker-data`                     | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-metrics`                                                                                 | `data-model.objectschema.lab-data`                        | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-metrics`                                                                                 | `data-model.objectschema.server`                          | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.transform-network-data`                                                                            | `data-model.objectschema.network-data`                    | `data-model`  | `accesses`   | many-to-many | medium   |
+| `application.applicationservice.realizes.motivation.goal`           | `application.applicationservice.applications-service`                                                                               | `motivation.goal.see-homelab-health-from-real-data`       | `motivation`  | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view`                     | `application.applicationservice.applications-service`                                                                               | `ux.view.applications-view`                               | `ux`          | `serves`     | many-to-many | medium   |
+| `application.applicationservice.serves.ux.view`                     | `application.applicationservice.applications-service`                                                                               | `ux.view.overview-view`                                   | `ux`          | `serves`     | many-to-many | medium   |
 | `application.applicationservice.realizes.motivation.goal`           | `application.applicationservice.cluster-service`                                                                                    | `motivation.goal.see-homelab-health-from-real-data`       | `motivation`  | `realizes`   | many-to-many | medium   |
-| `application.applicationservice.serves.ux.view`                     | `application.applicationservice.cluster-service`                                                                                    | `ux.view.applications-view`                               | `ux`          | `serves`     | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view`                     | `application.applicationservice.cluster-service`                                                                                    | `ux.view.configuration-view`                              | `ux`          | `serves`     | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view`                     | `application.applicationservice.cluster-service`                                                                                    | `ux.view.containers-view`                                 | `ux`          | `serves`     | many-to-many | medium   |
 | `application.applicationservice.serves.ux.view`                     | `application.applicationservice.cluster-service`                                                                                    | `ux.view.logs-view`                                       | `ux`          | `serves`     | many-to-many | medium   |
@@ -165,6 +177,11 @@ flowchart TB
 | `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.fastify`                                                                                                 | `application.applicationcomponent.dashboard-server`       | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.heimdall-ui`                                                                                             | `application.applicationcomponent.dashboard-client`       | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.node-js`                                                                                                 | `application.applicationcomponent.dashboard-server`       | `application` | `serves`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.build-applications-falls-back-to-the-host-when-no-container-serves-it`                                      | `application.applicationfunction.build-applications`      | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.build-applications-has-no-applications-without-a-manifest`                                                  | `application.applicationfunction.build-applications`      | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.build-applications-lists-every-hostname-once-by-name`                                                       | `application.applicationfunction.build-applications`      | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.build-applications-maps-an-application-to-its-serving-container-and-alone-in-its-project-its-e11fae92`      | `application.applicationfunction.build-applications`      | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.build-applications-says-how-each-is-reached`                                                                | `application.applicationfunction.build-applications`      | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.build-topology-carries-the-wan-from-the-internet-to-the-gateway-with-its-throughput`                        | `application.applicationfunction.build-topology`          | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.build-topology-draws-each-host-nic-off-the-gateway-and-the-tailnet-interface-off-tailscale`                 | `application.applicationfunction.build-topology`          | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.build-topology-puts-every-node-on-a-layer-and-every-edge-between-known-nodes`                               | `application.applicationfunction.build-topology`          | `application` | `tests`      | many-to-many | medium   |
@@ -353,6 +370,7 @@ React SPA built with Vite; polls the server's /api endpoints with React Query.
 
 | Type        | Related Element                                                                                           | Predicate     | Direction |
 | ----------- | --------------------------------------------------------------------------------------------------------- | ------------- | --------- |
+| inter-layer | `api.operation.get-api-applications`                                                                      | `serves`      | inbound   |
 | inter-layer | `api.operation.get-api-cluster`                                                                           | `serves`      | inbound   |
 | inter-layer | `api.operation.get-api-docker`                                                                            | `serves`      | inbound   |
 | inter-layer | `api.operation.get-api-logs`                                                                              | `serves`      | inbound   |
@@ -378,6 +396,7 @@ React SPA built with Vite; polls the server's /api endpoints with React Query.
 | intra-layer | `application.applicationfunction.relationships-of`                                                        | `assigned-to` | outbound  |
 | intra-layer | `application.applicationfunction.to-graph`                                                                | `assigned-to` | outbound  |
 | intra-layer | `application.applicationfunction.to-lan-graph`                                                            | `assigned-to` | outbound  |
+| intra-layer | `application.applicationfunction.use-applications`                                                        | `assigned-to` | outbound  |
 | intra-layer | `application.applicationfunction.use-cluster`                                                             | `assigned-to` | outbound  |
 | intra-layer | `application.applicationfunction.use-docker`                                                              | `assigned-to` | outbound  |
 | intra-layer | `application.applicationfunction.use-logs`                                                                | `assigned-to` | outbound  |
@@ -427,6 +446,7 @@ Fastify backend-for-frontend: joins Elasticsearch, homelab-data-mcp and the edge
 | inter-layer | `testing.testcasesketch.server-routes-get-api-alerts-is-gone-the-homelab-has-no-alert-source-since-sig-noz-was-retired` | `tests`       | inbound   |
 | inter-layer | `testing.testcasesketch.server-routes-retired-chat-routes-s-s-is-gone-404`                                              | `tests`       | inbound   |
 | intra-layer | `application.applicationcomponent.dashboard-client`                                                                     | `uses`        | inbound   |
+| intra-layer | `application.applicationfunction.build-applications`                                                                    | `assigned-to` | outbound  |
 | intra-layer | `application.applicationfunction.build-topology`                                                                        | `assigned-to` | outbound  |
 | intra-layer | `application.applicationfunction.get-cached-data`                                                                       | `assigned-to` | outbound  |
 | intra-layer | `application.applicationfunction.load-manifest`                                                                         | `assigned-to` | outbound  |
@@ -567,6 +587,33 @@ Queries Metricbeat data in Elasticsearch: CPU, memory, disk histories, host snap
 | intra-layer | `application.applicationcomponent.dashboard-server`                                                                                 | `composes` | inbound   |
 | intra-layer | `application.applicationcomponent.dashboard-server`                                                                                 | `uses`     | inbound   |
 
+### buildApplications {#buildapplications}
+
+**ID**: `application.applicationfunction.build-applications`
+
+**Type**: `applicationfunction`
+
+Builds the applications from the edge manifest's hostnames, resolving each to its host and serving container; a Compose project that serves only that application adds its other containers. Health is the serving container's, else the host's.
+
+#### Relationships
+
+| Type        | Related Element                                                                                                                | Predicate     | Direction |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------- | --------- |
+| inter-layer | `data-model.objectschema.application`                                                                                          | `accesses`    | outbound  |
+| inter-layer | `data-model.objectschema.applications-data`                                                                                    | `accesses`    | outbound  |
+| inter-layer | `data-model.objectschema.docker-data`                                                                                          | `accesses`    | outbound  |
+| inter-layer | `data-model.objectschema.edge-manifest`                                                                                        | `accesses`    | outbound  |
+| inter-layer | `data-model.objectschema.lab-data`                                                                                             | `accesses`    | outbound  |
+| inter-layer | `testing.testcasesketch.build-applications-falls-back-to-the-host-when-no-container-serves-it`                                 | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.build-applications-has-no-applications-without-a-manifest`                                             | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.build-applications-lists-every-hostname-once-by-name`                                                  | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.build-applications-maps-an-application-to-its-serving-container-and-alone-in-its-project-its-e11fae92` | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.build-applications-says-how-each-is-reached`                                                           | `tests`       | inbound   |
+| intra-layer | `application.applicationcomponent.dashboard-server`                                                                            | `assigned-to` | inbound   |
+| intra-layer | `application.applicationfunction.build-topology`                                                                               | `depends-on`  | outbound  |
+| intra-layer | `application.applicationfunction.transform-metrics`                                                                            | `depends-on`  | outbound  |
+| intra-layer | `application.applicationservice.applications-service`                                                                          | `realizes`    | outbound  |
+
 ### buildTopology {#buildtopology}
 
 **ID**: `application.applicationfunction.build-topology`
@@ -598,6 +645,7 @@ Builds the topology model's nodes and edges on seven layers from the edge manife
 | inter-layer | `testing.testcasesketch.drawn-interfaces-keeps-busy-nics-and-the-tailnet-interface-and-drops-docker-bridges`        | `tests`       | inbound   |
 | inter-layer | `testing.testcasesketch.drawn-interfaces-keeps-the-busiest-nic-when-every-nic-is-idle`                              | `tests`       | inbound   |
 | intra-layer | `application.applicationcomponent.dashboard-server`                                                                 | `assigned-to` | inbound   |
+| intra-layer | `application.applicationfunction.build-applications`                                                                | `depends-on`  | inbound   |
 | intra-layer | `application.applicationfunction.transform-metrics`                                                                 | `depends-on`  | outbound  |
 | intra-layer | `application.applicationservice.topology-service`                                                                   | `realizes`    | outbound  |
 
@@ -670,11 +718,12 @@ Reads the edge manifest at TOPOLOGY_MANIFEST on each topology rebuild.
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate     | Direction |
-| ----------- | --------------------------------------------------- | ------------- | --------- |
-| inter-layer | `data-model.objectschema.edge-manifest`             | `accesses`    | outbound  |
-| intra-layer | `application.applicationcomponent.dashboard-server` | `assigned-to` | inbound   |
-| intra-layer | `application.applicationservice.topology-service`   | `realizes`    | outbound  |
+| Type        | Related Element                                       | Predicate     | Direction |
+| ----------- | ----------------------------------------------------- | ------------- | --------- |
+| inter-layer | `data-model.objectschema.edge-manifest`               | `accesses`    | outbound  |
+| intra-layer | `application.applicationcomponent.dashboard-server`   | `assigned-to` | inbound   |
+| intra-layer | `application.applicationservice.applications-service` | `realizes`    | outbound  |
+| intra-layer | `application.applicationservice.topology-service`     | `realizes`    | outbound  |
 
 ### recordWanSample {#recordwansample}
 
@@ -802,14 +851,14 @@ Maps apm_query_logs records onto log entries.
 
 **Type**: `applicationfunction`
 
-Builds the cluster payload: host metrics and offline state from Metricbeat, gateway and WAN from the UDM, apps and container counts from Docker.
+Builds the cluster payload: host metrics and offline state from Metricbeat, gateway and WAN from the UDM, container summaries and counts from Docker.
 
 #### Relationships
 
 | Type        | Related Element                                                                                                                   | Predicate     | Direction |
 | ----------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------- | --------- |
-| inter-layer | `data-model.objectschema.app`                                                                                                     | `accesses`    | outbound  |
 | inter-layer | `data-model.objectschema.container`                                                                                               | `accesses`    | outbound  |
+| inter-layer | `data-model.objectschema.container-summary`                                                                                       | `accesses`    | outbound  |
 | inter-layer | `data-model.objectschema.docker-data`                                                                                             | `accesses`    | outbound  |
 | inter-layer | `data-model.objectschema.lab-data`                                                                                                | `accesses`    | outbound  |
 | inter-layer | `data-model.objectschema.server`                                                                                                  | `accesses`    | outbound  |
@@ -827,6 +876,7 @@ Builds the cluster payload: host metrics and offline state from Metricbeat, gate
 | inter-layer | `testing.testcasesketch.transform-metrics-reports-the-shortest-uptime-among-online-hosts`                                         | `tests`       | inbound   |
 | inter-layer | `testing.testcasesketch.transform-metrics-shows-a-host-whose-last-metricbeat-sample-is-stale-as-offline-with-no-current-d46a301c` | `tests`       | inbound   |
 | intra-layer | `application.applicationcomponent.dashboard-server`                                                                               | `assigned-to` | inbound   |
+| intra-layer | `application.applicationfunction.build-applications`                                                                              | `depends-on`  | inbound   |
 | intra-layer | `application.applicationfunction.build-topology`                                                                                  | `depends-on`  | inbound   |
 | intra-layer | `application.applicationfunction.record-wan-sample`                                                                               | `depends-on`  | outbound  |
 | intra-layer | `application.applicationservice.cluster-service`                                                                                  | `realizes`    | outbound  |
@@ -865,6 +915,21 @@ Builds the network payload from the UDM tools' real output: subsystems, gateway 
 | inter-layer | `testing.testcasesketch.transform-network-data-sorts-top-talkers-by-total-bytes-descending`                                 | `tests`       | inbound   |
 | intra-layer | `application.applicationcomponent.dashboard-server`                                                                         | `assigned-to` | inbound   |
 | intra-layer | `application.applicationservice.network-service`                                                                            | `realizes`    | outbound  |
+
+### useApplications {#useapplications}
+
+**ID**: `application.applicationfunction.use-applications`
+
+**Type**: `applicationfunction`
+
+React Query hook polling the Applications service.
+
+#### Relationships
+
+| Type        | Related Element                                       | Predicate     | Direction |
+| ----------- | ----------------------------------------------------- | ------------- | --------- |
+| intra-layer | `application.applicationcomponent.dashboard-client`   | `assigned-to` | inbound   |
+| intra-layer | `application.applicationservice.applications-service` | `serves`      | inbound   |
 
 ### useCluster {#usecluster}
 
@@ -972,6 +1037,32 @@ React Query hook polling the Topology service.
 | intra-layer | `application.applicationcomponent.dashboard-client` | `assigned-to` | inbound   |
 | intra-layer | `application.applicationservice.topology-service`   | `serves`      | inbound   |
 
+### Applications service {#applications-service}
+
+**ID**: `application.applicationservice.applications-service`
+
+**Type**: `applicationservice`
+
+What people reach at a hostname, with the host and containers that serve it and their health.
+
+#### Attributes
+
+| Name        | Value       |
+| ----------- | ----------- |
+| serviceType | synchronous |
+
+#### Relationships
+
+| Type        | Related Element                                      | Predicate    | Direction |
+| ----------- | ---------------------------------------------------- | ------------ | --------- |
+| inter-layer | `api.operation.get-api-applications`                 | `references` | inbound   |
+| inter-layer | `motivation.goal.see-homelab-health-from-real-data`  | `realizes`   | outbound  |
+| inter-layer | `ux.view.applications-view`                          | `serves`     | outbound  |
+| inter-layer | `ux.view.overview-view`                              | `serves`     | outbound  |
+| intra-layer | `application.applicationfunction.build-applications` | `realizes`   | inbound   |
+| intra-layer | `application.applicationfunction.load-manifest`      | `realizes`   | inbound   |
+| intra-layer | `application.applicationfunction.use-applications`   | `serves`     | outbound  |
+
 ### Cluster service {#cluster-service}
 
 **ID**: `application.applicationservice.cluster-service`
@@ -992,7 +1083,6 @@ Hosts, gateway, WAN, apps and cluster summary.
 | ----------- | --------------------------------------------------- | ------------ | --------- |
 | inter-layer | `api.operation.get-api-cluster`                     | `references` | inbound   |
 | inter-layer | `motivation.goal.see-homelab-health-from-real-data` | `realizes`   | outbound  |
-| inter-layer | `ux.view.applications-view`                         | `serves`     | outbound  |
 | inter-layer | `ux.view.configuration-view`                        | `serves`     | outbound  |
 | inter-layer | `ux.view.containers-view`                           | `serves`     | outbound  |
 | inter-layer | `ux.view.logs-view`                                 | `serves`     | outbound  |
@@ -1153,4 +1243,4 @@ The topology model: nodes, edges, health and traffic.
 
 ---
 
-Generated: 2026-12-02T11:26:23.064Z | Model Version: 0.1.0
+Generated: 2026-12-02T11:29:10.627Z | Model Version: 0.1.0

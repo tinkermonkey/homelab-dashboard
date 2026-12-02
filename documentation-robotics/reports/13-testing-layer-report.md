@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 201   |
+| Elements                  | 209   |
 | Intra-Layer Relationships | 0     |
-| Inter-Layer Relationships | 200   |
+| Inter-Layer Relationships | 208   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 200   |
+| Outbound Relationships    | 208   |
 
 **Cross-Layer References**:
 
@@ -35,6 +35,11 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.app-shell-opens-the-command-palette-on-k-and-navigates-to-the-chosen-view`                                  | `testcasesketch` | 0             |
 | `testing.testcasesketch.app-shell-persists-the-sidebar-collapse-toggle`                                                             | `testcasesketch` | 0             |
 | `testing.testcasesketch.app-shell-renders-the-routed-view-inside-the-shell-with-the-cluster-as-its-title`                           | `testcasesketch` | 0             |
+| `testing.testcasesketch.build-applications-falls-back-to-the-host-when-no-container-serves-it`                                      | `testcasesketch` | 0             |
+| `testing.testcasesketch.build-applications-has-no-applications-without-a-manifest`                                                  | `testcasesketch` | 0             |
+| `testing.testcasesketch.build-applications-lists-every-hostname-once-by-name`                                                       | `testcasesketch` | 0             |
+| `testing.testcasesketch.build-applications-maps-an-application-to-its-serving-container-and-alone-in-its-project-its-e11fae92`      | `testcasesketch` | 0             |
+| `testing.testcasesketch.build-applications-says-how-each-is-reached`                                                                | `testcasesketch` | 0             |
 | `testing.testcasesketch.build-topology-carries-the-wan-from-the-internet-to-the-gateway-with-its-throughput`                        | `testcasesketch` | 0             |
 | `testing.testcasesketch.build-topology-draws-each-host-nic-off-the-gateway-and-the-tailnet-interface-off-tailscale`                 | `testcasesketch` | 0             |
 | `testing.testcasesketch.build-topology-puts-every-node-on-a-layer-and-every-edge-between-known-nodes`                               | `testcasesketch` | 0             |
@@ -127,6 +132,9 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.server-routes-degradation-signaling-returns-200-when-no-services-are-degraded`                              | `testcasesketch` | 0             |
 | `testing.testcasesketch.server-routes-degradation-signaling-returns-206-when-multiple-services-are-degraded`                        | `testcasesketch` | 0             |
 | `testing.testcasesketch.server-routes-get-api-alerts-is-gone-the-homelab-has-no-alert-source-since-sig-noz-was-retired`             | `testcasesketch` | 0             |
+| `testing.testcasesketch.server-routes-get-api-applications-returns-206-when-the-manifest-is-missing`                                | `testcasesketch` | 0             |
+| `testing.testcasesketch.server-routes-get-api-applications-returns-500-when-cache-fails`                                            | `testcasesketch` | 0             |
+| `testing.testcasesketch.server-routes-get-api-applications-returns-applications-with-status-200-when-no-degradation`                | `testcasesketch` | 0             |
 | `testing.testcasesketch.server-routes-get-api-cluster-returns-500-when-cache-fails`                                                 | `testcasesketch` | 0             |
 | `testing.testcasesketch.server-routes-get-api-cluster-returns-cluster-data-with-status-200-when-no-degradation`                     | `testcasesketch` | 0             |
 | `testing.testcasesketch.server-routes-get-api-cluster-returns-cluster-data-with-status-206-when-degraded`                           | `testcasesketch` | 0             |
@@ -265,6 +273,11 @@ flowchart TB
 | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ------------- | --------- | ------------ | -------- |
 | `testing.testcasesketch.tests.navigation.route`                 | `testing.testcasesketch.app-shell-opens-the-command-palette-on-k-and-navigates-to-the-chosen-view`                                  | `navigation.route.cluster-topology`                      | `navigation`  | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.navigation.route`                 | `testing.testcasesketch.app-shell-renders-the-routed-view-inside-the-shell-with-the-cluster-as-its-title`                           | `navigation.route.cluster-overview`                      | `navigation`  | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.build-applications-falls-back-to-the-host-when-no-container-serves-it`                                      | `application.applicationfunction.build-applications`     | `application` | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.build-applications-has-no-applications-without-a-manifest`                                                  | `application.applicationfunction.build-applications`     | `application` | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.build-applications-lists-every-hostname-once-by-name`                                                       | `application.applicationfunction.build-applications`     | `application` | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.build-applications-maps-an-application-to-its-serving-container-and-alone-in-its-project-its-e11fae92`      | `application.applicationfunction.build-applications`     | `application` | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.build-applications-says-how-each-is-reached`                                                                | `application.applicationfunction.build-applications`     | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.build-topology-carries-the-wan-from-the-internet-to-the-gateway-with-its-throughput`                        | `application.applicationfunction.build-topology`         | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.build-topology-draws-each-host-nic-off-the-gateway-and-the-tailnet-interface-off-tailscale`                 | `application.applicationfunction.build-topology`         | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.build-topology-puts-every-node-on-a-layer-and-every-edge-between-known-nodes`                               | `application.applicationfunction.build-topology`         | `application` | `tests`   | many-to-many | medium   |
@@ -357,6 +370,9 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationcomponent` | `testing.testcasesketch.server-routes-degradation-signaling-returns-200-when-no-services-are-degraded`                              | `application.applicationcomponent.dashboard-server`      | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationcomponent` | `testing.testcasesketch.server-routes-degradation-signaling-returns-206-when-multiple-services-are-degraded`                        | `application.applicationcomponent.dashboard-server`      | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationcomponent` | `testing.testcasesketch.server-routes-get-api-alerts-is-gone-the-homelab-has-no-alert-source-since-sig-noz-was-retired`             | `application.applicationcomponent.dashboard-server`      | `application` | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`                    | `testing.testcasesketch.server-routes-get-api-applications-returns-206-when-the-manifest-is-missing`                                | `api.operation.get-api-applications`                     | `api`         | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`                    | `testing.testcasesketch.server-routes-get-api-applications-returns-500-when-cache-fails`                                            | `api.operation.get-api-applications`                     | `api`         | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`                    | `testing.testcasesketch.server-routes-get-api-applications-returns-applications-with-status-200-when-no-degradation`                | `api.operation.get-api-applications`                     | `api`         | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`                    | `testing.testcasesketch.server-routes-get-api-cluster-returns-500-when-cache-fails`                                                 | `api.operation.get-api-cluster`                          | `api`         | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`                    | `testing.testcasesketch.server-routes-get-api-cluster-returns-cluster-data-with-status-200-when-no-degradation`                     | `api.operation.get-api-cluster`                          | `api`         | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`                    | `testing.testcasesketch.server-routes-get-api-cluster-returns-cluster-data-with-status-206-when-degraded`                           | `api.operation.get-api-cluster`                          | `api`         | `tests`   | many-to-many | medium   |
@@ -513,6 +529,106 @@ flowchart TB
 | Type        | Related Element                     | Predicate | Direction |
 | ----------- | ----------------------------------- | --------- | --------- |
 | inter-layer | `navigation.route.cluster-overview` | `tests`   | outbound  |
+
+### buildApplications &gt; falls back to the host when no container serves it {#buildapplications-falls-back-to-the-host-when-no-container-serves-it}
+
+**ID**: `testing.testcasesketch.build-applications-falls-back-to-the-host-when-no-container-serves-it`
+
+**Type**: `testcasesketch`
+
+An application outside Docker takes its host's state: offline for an offline host, unknown otherwise or for an unknown address.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                      | Predicate | Direction |
+| ----------- | ---------------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationfunction.build-applications` | `tests`   | outbound  |
+
+### buildApplications &gt; has no applications without a manifest {#buildapplications-has-no-applications-without-a-manifest}
+
+**ID**: `testing.testcasesketch.build-applications-has-no-applications-without-a-manifest`
+
+**Type**: `testcasesketch`
+
+Without the edge manifest the list is empty.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                      | Predicate | Direction |
+| ----------- | ---------------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationfunction.build-applications` | `tests`   | outbound  |
+
+### buildApplications &gt; lists every hostname once, by name {#buildapplications-lists-every-hostname-once-by-name}
+
+**ID**: `testing.testcasesketch.build-applications-lists-every-hostname-once-by-name`
+
+**Type**: `testcasesketch`
+
+Caddy virtual hosts and tunnel routes become one application per hostname, sorted by name.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                      | Predicate | Direction |
+| ----------- | ---------------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationfunction.build-applications` | `tests`   | outbound  |
+
+### buildApplications &gt; maps an application to its serving container and, alone in its project, its Compose neighbours {#buildapplications-maps-an-application-to-its-serving-container-and-alone-in-its-project-its-compose-neighbours}
+
+**ID**: `testing.testcasesketch.build-applications-maps-an-application-to-its-serving-container-and-alone-in-its-project-its-e11fae92`
+
+**Type**: `testcasesketch`
+
+kibana brings elasticsearch from its project; phone-home's routes each show only their own MCP server; an unhealthy server makes the application err.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                      | Predicate | Direction |
+| ----------- | ---------------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationfunction.build-applications` | `tests`   | outbound  |
+
+### buildApplications &gt; says how each is reached {#buildapplications-says-how-each-is-reached}
+
+**ID**: `testing.testcasesketch.build-applications-says-how-each-is-reached`
+
+**Type**: `testcasesketch`
+
+Tailnet and LAN virtual hosts and Cloudflare routes carry their access, host and upstream.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                      | Predicate | Direction |
+| ----------- | ---------------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationfunction.build-applications` | `tests`   | outbound  |
 
 ### buildTopology &gt; carries the WAN from the internet to the gateway with its throughput {#buildtopology-carries-the-wan-from-the-internet-to-the-gateway-with-its-throughput}
 
@@ -874,7 +990,7 @@ flowchart TB
 | ----------- | ------------------------------------------------ | --------- | --------- |
 | inter-layer | `application.applicationfunction.build-topology` | `tests`   | outbound  |
 
-### containerState / appsFromDocker &gt; lists every container as an application on its host {#containerstate-appsfromdocker-lists-every-container-as-an-application-on-its-host}
+### containerState / containersFromDocker &gt; lists every container on its host {#containerstate-containersfromdocker-lists-every-container-on-its-host}
 
 **ID**: `testing.testcasesketch.container-state-apps-from-docker-lists-every-container-as-an-application-on-its-host`
 
@@ -892,7 +1008,7 @@ flowchart TB
 | ----------- | --------------------------------------------------- | --------- | --------- |
 | inter-layer | `application.applicationfunction.transform-metrics` | `tests`   | outbound  |
 
-### containerState / appsFromDocker &gt; maps Docker state and health onto application state {#containerstate-appsfromdocker-maps-docker-state-and-health-onto-application-state}
+### containerState / containersFromDocker &gt; maps Docker state and health onto a container state {#containerstate-containersfromdocker-maps-docker-state-and-health-onto-a-container-state}
 
 **ID**: `testing.testcasesketch.container-state-apps-from-docker-maps-docker-state-and-health-onto-application-state`
 
@@ -2170,6 +2286,66 @@ flowchart TB
 | ----------- | --------------------------------------------------- | --------- | --------- |
 | inter-layer | `application.applicationcomponent.dashboard-server` | `tests`   | outbound  |
 
+### Server Routes &gt; GET /api/applications &gt; returns 206 when the manifest is missing {#server-routes-get-api-applications-returns-206-when-the-manifest-is-missing}
+
+**ID**: `testing.testcasesketch.server-routes-get-api-applications-returns-206-when-the-manifest-is-missing`
+
+**Type**: `testcasesketch`
+
+A missing manifest is a degraded response.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                      | Predicate | Direction |
+| ----------- | ------------------------------------ | --------- | --------- |
+| inter-layer | `api.operation.get-api-applications` | `tests`   | outbound  |
+
+### Server Routes &gt; GET /api/applications &gt; returns 500 when cache fails {#server-routes-get-api-applications-returns-500-when-cache-fails}
+
+**ID**: `testing.testcasesketch.server-routes-get-api-applications-returns-500-when-cache-fails`
+
+**Type**: `testcasesketch`
+
+A failed build is a 500.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                      | Predicate | Direction |
+| ----------- | ------------------------------------ | --------- | --------- |
+| inter-layer | `api.operation.get-api-applications` | `tests`   | outbound  |
+
+### Server Routes &gt; GET /api/applications &gt; returns applications with status 200 when no degradation {#server-routes-get-api-applications-returns-applications-with-status-200-when-no-degradation}
+
+**ID**: `testing.testcasesketch.server-routes-get-api-applications-returns-applications-with-status-200-when-no-degradation`
+
+**Type**: `testcasesketch`
+
+With every source answering, 200 and source real.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                      | Predicate | Direction |
+| ----------- | ------------------------------------ | --------- | --------- |
+| inter-layer | `api.operation.get-api-applications` | `tests`   | outbound  |
+
 ### Server Routes &gt; GET /api/cluster &gt; returns 500 when cache fails {#server-routes-get-api-cluster-returns-500-when-cache-fails}
 
 **ID**: `testing.testcasesketch.server-routes-get-api-cluster-returns-500-when-cache-fails`
@@ -2968,7 +3144,7 @@ Given clients on two networks, one wired and one Wi-Fi, the graph has the UDM, o
 | ----------- | ------------------------------------------------------- | --------- | --------- |
 | inter-layer | `application.applicationfunction.transform-log-records` | `tests`   | outbound  |
 
-### transformMetrics &gt; counts running containers per host and lists apps from Docker {#transformmetrics-counts-running-containers-per-host-and-lists-apps-from-docker}
+### transformMetrics &gt; counts running containers per host and lists containers from Docker {#transformmetrics-counts-running-containers-per-host-and-lists-containers-from-docker}
 
 **ID**: `testing.testcasesketch.transform-metrics-counts-running-containers-per-host-and-lists-apps-from-docker`
 
@@ -4086,4 +4262,4 @@ Given clients on two networks, one wired and one Wi-Fi, the graph has the UDM, o
 
 ---
 
-Generated: 2026-12-02T11:26:23.064Z | Model Version: 0.1.0
+Generated: 2026-12-02T11:29:10.627Z | Model Version: 0.1.0

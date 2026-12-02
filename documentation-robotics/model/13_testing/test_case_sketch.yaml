@@ -2560,14 +2560,14 @@ testing.testcasesketch.container-state-apps-from-docker-lists-every-container-as
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: containerState / appsFromDocker > lists every container as an application on its host
+  name: containerState / containersFromDocker > lists every container on its host
   attributes:
     status: automated
   source_reference:
     provenance: extracted
     locations:
       - file: server/src/transformers/metrics-transformer.test.ts
-        symbol: containerState / appsFromDocker > lists every container as an application on its host
+        symbol: containerState / containersFromDocker > lists every container on its host
   metadata:
     created_at: 2026-12-01T18:42:03.718Z
     updated_at: 2026-12-01T18:42:03.718Z
@@ -2578,14 +2578,14 @@ testing.testcasesketch.container-state-apps-from-docker-maps-docker-state-and-he
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: containerState / appsFromDocker > maps Docker state and health onto application state
+  name: containerState / containersFromDocker > maps Docker state and health onto a container state
   attributes:
     status: automated
   source_reference:
     provenance: extracted
     locations:
       - file: server/src/transformers/metrics-transformer.test.ts
-        symbol: containerState / appsFromDocker > maps Docker state and health onto application state
+        symbol: containerState / containersFromDocker > maps Docker state and health onto a container state
   metadata:
     created_at: 2026-12-01T18:42:03.718Z
     updated_at: 2026-12-01T18:42:03.718Z
@@ -2632,14 +2632,14 @@ testing.testcasesketch.transform-metrics-counts-running-containers-per-host-and-
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: transformMetrics > counts running containers per host and lists apps from Docker
+  name: transformMetrics > counts running containers per host and lists containers from Docker
   attributes:
     status: automated
   source_reference:
     provenance: extracted
     locations:
       - file: server/src/transformers/metrics-transformer.test.ts
-        symbol: transformMetrics > counts running containers per host and lists apps from Docker
+        symbol: transformMetrics > counts running containers per host and lists containers from Docker
   metadata:
     created_at: 2026-12-01T18:42:03.718Z
     updated_at: 2026-12-01T18:42:03.718Z
@@ -3626,4 +3626,156 @@ testing.testcasesketch.to-lan-graph-gives-each-wi-fi-network-ssid-its-own-body-w
   metadata:
     created_at: 2026-12-02T11:26:11.914Z
     updated_at: 2026-12-02T11:26:11.914Z
+    version: 1
+testing.testcasesketch.build-applications-lists-every-hostname-once-by-name:
+  id: d5315348-4238-4e11-94c2-3b44bb81bdd8
+  path: testing.testcasesketch.build-applications-lists-every-hostname-once-by-name
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: buildApplications > lists every hostname once, by name
+  description: Caddy virtual hosts and tunnel routes become one application per hostname, sorted by name.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/applications.test.ts
+        symbol: buildApplications > lists every hostname once, by name
+  metadata:
+    created_at: 2026-12-02T11:28:42.144Z
+    updated_at: 2026-12-02T11:28:42.144Z
+    version: 1
+testing.testcasesketch.build-applications-says-how-each-is-reached:
+  id: 2aa931bd-7c37-41ad-8656-8bb83b3679fb
+  path: testing.testcasesketch.build-applications-says-how-each-is-reached
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: buildApplications > says how each is reached
+  description: Tailnet and LAN virtual hosts and Cloudflare routes carry their access, host and upstream.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/applications.test.ts
+        symbol: buildApplications > says how each is reached
+  metadata:
+    created_at: 2026-12-02T11:28:43.393Z
+    updated_at: 2026-12-02T11:28:43.393Z
+    version: 1
+testing.testcasesketch.build-applications-maps-an-application-to-its-serving-container-and-alone-in-its-project-its-e11fae92:
+  id: e9abaa82-c936-4d70-986c-62fa4a742c13
+  path: testing.testcasesketch.build-applications-maps-an-application-to-its-serving-container-and-alone-in-its-project-its-e11fae92
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: buildApplications > maps an application to its serving container and, alone in its project, its Compose neighbours
+  description: kibana brings elasticsearch from its project; phone-home's routes each show only their own MCP server; an unhealthy server makes the application err.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/applications.test.ts
+        symbol: buildApplications > maps an application to its serving container and, alone in its project, its Compose neighbours
+  metadata:
+    created_at: 2026-12-02T11:28:44.663Z
+    updated_at: 2026-12-02T11:28:44.663Z
+    version: 1
+testing.testcasesketch.build-applications-falls-back-to-the-host-when-no-container-serves-it:
+  id: 52151abd-e41b-427b-bfaa-626f4e9209cd
+  path: testing.testcasesketch.build-applications-falls-back-to-the-host-when-no-container-serves-it
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: buildApplications > falls back to the host when no container serves it
+  description: "An application outside Docker takes its host's state: offline for an offline host, unknown otherwise or for an unknown address."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/applications.test.ts
+        symbol: buildApplications > falls back to the host when no container serves it
+  metadata:
+    created_at: 2026-12-02T11:28:45.923Z
+    updated_at: 2026-12-02T11:28:45.923Z
+    version: 1
+testing.testcasesketch.build-applications-has-no-applications-without-a-manifest:
+  id: 757e026f-f27c-40b5-9b10-c7e01358b853
+  path: testing.testcasesketch.build-applications-has-no-applications-without-a-manifest
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: buildApplications > has no applications without a manifest
+  description: Without the edge manifest the list is empty.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/transformers/applications.test.ts
+        symbol: buildApplications > has no applications without a manifest
+  metadata:
+    created_at: 2026-12-02T11:28:47.192Z
+    updated_at: 2026-12-02T11:28:47.192Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-applications-returns-applications-with-status-200-when-no-degradation:
+  id: e2da157f-f688-4b42-8bd0-5059b61fd1c5
+  path: testing.testcasesketch.server-routes-get-api-applications-returns-applications-with-status-200-when-no-degradation
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/applications > returns applications with status 200 when no degradation
+  description: With every source answering, 200 and source real.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/applications > returns applications with status 200 when no degradation
+  metadata:
+    created_at: 2026-12-02T11:28:48.475Z
+    updated_at: 2026-12-02T11:28:48.475Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-applications-returns-206-when-the-manifest-is-missing:
+  id: 6545a0d3-3ac5-430a-aaa5-a56af8051f59
+  path: testing.testcasesketch.server-routes-get-api-applications-returns-206-when-the-manifest-is-missing
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/applications > returns 206 when the manifest is missing
+  description: A missing manifest is a degraded response.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/applications > returns 206 when the manifest is missing
+  metadata:
+    created_at: 2026-12-02T11:28:49.746Z
+    updated_at: 2026-12-02T11:28:49.746Z
+    version: 1
+testing.testcasesketch.server-routes-get-api-applications-returns-500-when-cache-fails:
+  id: b639a364-0df9-4c50-96f9-ca00f92693e5
+  path: testing.testcasesketch.server-routes-get-api-applications-returns-500-when-cache-fails
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Server Routes > GET /api/applications > returns 500 when cache fails
+  description: A failed build is a 500.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.test.ts
+        symbol: Server Routes > GET /api/applications > returns 500 when cache fails
+  metadata:
+    created_at: 2026-12-02T11:28:51.004Z
+    updated_at: 2026-12-02T11:28:51.004Z
     version: 1

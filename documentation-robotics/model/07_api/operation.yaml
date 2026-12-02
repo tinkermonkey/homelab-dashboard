@@ -182,3 +182,26 @@ api.operation.get-health:
     created_at: 2026-12-01T18:43:24.061Z
     updated_at: 2026-12-01T18:43:24.061Z
     version: 1
+api.operation.get-api-applications:
+  id: c7c23a3a-2e68-4e5d-a6e4-01698ebd182e
+  path: api.operation.get-api-applications
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: GET /api/applications
+  description: "The applications: hostnames from the edge manifest with how each is reached, its host, containers and health."
+  attributes:
+    operationId: getApplications
+    summary: The applications reached at a hostname.
+    tags: dashboard
+    http_method: GET
+    http_path: /api/applications
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: server/src/index.ts
+        symbol: registerRoutes
+  metadata:
+    created_at: 2026-12-02T11:28:01.061Z
+    updated_at: 2026-12-02T11:28:01.061Z
+    version: 1

@@ -1,0 +1,20 @@
+id: changeset-1796210875348-ozuya1pm3
+name: applications-as-hostnames
+description: |-
+  Record PR #111 (issue #104): an application is a service reached at a hostname (Caddy virtual hosts, Cloudflare tunnel routes in the edge manifest), with how it is reached, its host, the containers behind it and their health. LAB_DATA.apps becomes containers (ContainerSummary).
+
+  **In scope:** GET /api/applications, buildApplications, the Applications service, useApplications, Application and APPLICATIONS_DATA schemas, ContainerSummary replacing App, ApplicationsPanel replacing AppsPanel, the Applications view's description, and the tests.
+
+  **Done when:** the model names no deleted symbol and describes applications as built.
+created: 2026-12-02T11:27:55.357Z
+modified: 2026-12-02T11:29:10.621Z
+status: committed
+baseSnapshot: v2:sha256:e50505896c1364f83f9c6ee53b806f9dd410f49931dac5e3bb54c77bb2b4302a
+origin:
+  kind: cli
+purpose: plan
+stats:
+  additions: 46
+  modifications: 6
+  deletions: 7
+lastSequence: 58

@@ -18,8 +18,8 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | ------------------------- | ----- |
 | Elements                  | 2     |
 | Intra-Layer Relationships | 1     |
-| Inter-Layer Relationships | 16    |
-| Inbound Relationships     | 16    |
+| Inter-Layer Relationships | 17    |
+| Inbound Relationships     | 17    |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -64,6 +64,7 @@ flowchart TB
 
 | Relationship ID                                           | Source Node                                               | Dest Node                                                    | Dest Layer   | Predicate   | Cardinality  | Strength |
 | --------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------ | ------------ | ----------- | ------------ | -------- |
+| `application.applicationservice.realizes.motivation.goal` | `application.applicationservice.applications-service`     | `motivation.goal.see-homelab-health-from-real-data`          | `motivation` | `realizes`  | many-to-many | medium   |
 | `application.applicationservice.realizes.motivation.goal` | `application.applicationservice.cluster-service`          | `motivation.goal.see-homelab-health-from-real-data`          | `motivation` | `realizes`  | many-to-many | medium   |
 | `application.applicationservice.realizes.motivation.goal` | `application.applicationservice.docker-inventory-service` | `motivation.goal.see-homelab-health-from-real-data`          | `motivation` | `realizes`  | many-to-many | medium   |
 | `application.applicationservice.realizes.motivation.goal` | `application.applicationservice.logs-service`             | `motivation.goal.see-homelab-health-from-real-data`          | `motivation` | `realizes`  | many-to-many | medium   |
@@ -101,6 +102,7 @@ Show the homelab's hosts, network, apps and traffic in one place, from live moni
 
 | Type        | Related Element                                              | Predicate  | Direction |
 | ----------- | ------------------------------------------------------------ | ---------- | --------- |
+| inter-layer | `application.applicationservice.applications-service`        | `realizes` | inbound   |
 | inter-layer | `application.applicationservice.cluster-service`             | `realizes` | inbound   |
 | inter-layer | `application.applicationservice.docker-inventory-service`    | `realizes` | inbound   |
 | inter-layer | `application.applicationservice.logs-service`                | `realizes` | inbound   |
@@ -142,4 +144,4 @@ Every value the dashboard shows comes from a live source (Metricbeat, ElastiFlow
 
 ---
 
-Generated: 2026-12-01T18:48:49.078Z | Model Version: 0.1.0
+Generated: 2026-12-02T11:29:10.627Z | Model Version: 0.1.0

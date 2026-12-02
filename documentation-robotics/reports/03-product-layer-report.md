@@ -108,7 +108,7 @@ flowchart TB
 
 **Type**: `feature`
 
-Every container as an application, by host.
+Applications as people reach them: one row per hostname with how it is reached, the host and containers that serve it, and their health (#104).
 
 #### Attributes
 
@@ -340,4 +340,4 @@ The person who runs the homelab and checks its health, network and apps.
 
 ---
 
-Generated: 2026-12-01T21:25:56.899Z | Model Version: 0.1.0
+Generated: 2026-12-02T11:29:30.866Z | Model Version: 0.1.0

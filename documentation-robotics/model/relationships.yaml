@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-02T11:26:23.054Z
+# Last updated: 2026-12-02T11:29:10.614Z
 
 - source: motivation.requirement.show-only-fields-with-a-real-source
   target: motivation.goal.see-homelab-health-from-real-data
@@ -329,12 +329,6 @@
   targetLayer: ux
   category: structural
 - source: application.applicationservice.cluster-service
-  target: ux.view.applications-view
-  predicate: serves
-  layer: application
-  targetLayer: ux
-  category: structural
-- source: application.applicationservice.cluster-service
   target: motivation.goal.see-homelab-health-from-real-data
   predicate: realizes
   layer: application
@@ -515,11 +509,6 @@
   category: structural
 - source: data-model.objectschema.lab-data
   target: data-model.objectschema.gateway
-  predicate: references
-  layer: data-model
-  category: structural
-- source: data-model.objectschema.lab-data
-  target: data-model.objectschema.app
   predicate: references
   layer: data-model
   category: structural
@@ -728,12 +717,6 @@
   target: application.applicationfunction.transform-metrics
   predicate: depends-on
   layer: application
-  category: structural
-- source: application.applicationfunction.transform-metrics
-  target: data-model.objectschema.app
-  predicate: accesses
-  layer: application
-  targetLayer: data-model
   category: structural
 - source: application.applicationfunction.transform-metrics
   target: data-model.objectschema.container
@@ -1447,11 +1430,6 @@
   predicate: composes
   layer: ux
   category: structural
-- source: ux.view.overview-view
-  target: ux.subview.apps-panel
-  predicate: composes
-  layer: ux
-  category: structural
 - source: ux.view.containers-view
   target: ux.subview.host-containers-panel
   predicate: composes
@@ -1469,11 +1447,6 @@
   category: structural
 - source: ux.view.containers-view
   target: ux.subview.volumes-tab
-  predicate: composes
-  layer: ux
-  category: structural
-- source: ux.view.applications-view
-  target: ux.subview.apps-panel
   predicate: composes
   layer: ux
   category: structural
@@ -2240,4 +2213,173 @@
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: data-model.objectschema.lab-data
+  target: data-model.objectschema.container-summary
+  predicate: references
+  layer: data-model
+  category: structural
+- source: data-model.objectschema.applications-data
+  target: data-model.objectschema.application
+  predicate: references
+  layer: data-model
+  category: structural
+- source: application.applicationfunction.transform-metrics
+  target: data-model.objectschema.container-summary
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.build-applications
+  target: application.applicationservice.applications-service
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.build-applications
+  target: data-model.objectschema.applications-data
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.build-applications
+  target: data-model.objectschema.application
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.build-applications
+  target: data-model.objectschema.edge-manifest
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.build-applications
+  target: data-model.objectschema.docker-data
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.build-applications
+  target: data-model.objectschema.lab-data
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationfunction.build-applications
+  target: application.applicationfunction.build-topology
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.build-applications
+  target: application.applicationfunction.transform-metrics
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationcomponent.dashboard-server
+  target: application.applicationfunction.build-applications
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationcomponent.dashboard-client
+  target: application.applicationfunction.use-applications
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationfunction.load-manifest
+  target: application.applicationservice.applications-service
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationservice.applications-service
+  target: ux.view.applications-view
+  predicate: serves
+  layer: application
+  targetLayer: ux
+  category: structural
+- source: application.applicationservice.applications-service
+  target: ux.view.overview-view
+  predicate: serves
+  layer: application
+  targetLayer: ux
+  category: structural
+- source: application.applicationservice.applications-service
+  target: application.applicationfunction.use-applications
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.applications-service
+  target: motivation.goal.see-homelab-health-from-real-data
+  predicate: realizes
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: api.operation.get-api-applications
+  target: application.applicationservice.applications-service
+  predicate: references
+  layer: api
+  targetLayer: application
+  category: structural
+- source: api.operation.get-api-applications
+  target: application.applicationcomponent.dashboard-client
+  predicate: serves
+  layer: api
+  targetLayer: application
+  category: structural
+- source: ux.view.applications-view
+  target: ux.subview.applications-panel
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.overview-view
+  target: ux.subview.applications-panel
+  predicate: composes
+  layer: ux
+  category: structural
+- source: testing.testcasesketch.build-applications-lists-every-hostname-once-by-name
+  target: application.applicationfunction.build-applications
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.build-applications-says-how-each-is-reached
+  target: application.applicationfunction.build-applications
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.build-applications-maps-an-application-to-its-serving-container-and-alone-in-its-project-its-e11fae92
+  target: application.applicationfunction.build-applications
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.build-applications-falls-back-to-the-host-when-no-container-serves-it
+  target: application.applicationfunction.build-applications
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.build-applications-has-no-applications-without-a-manifest
+  target: application.applicationfunction.build-applications
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.server-routes-get-api-applications-returns-applications-with-status-200-when-no-degradation
+  target: api.operation.get-api-applications
+  predicate: tests
+  layer: testing
+  targetLayer: api
+  category: structural
+- source: testing.testcasesketch.server-routes-get-api-applications-returns-206-when-the-manifest-is-missing
+  target: api.operation.get-api-applications
+  predicate: tests
+  layer: testing
+  targetLayer: api
+  category: structural
+- source: testing.testcasesketch.server-routes-get-api-applications-returns-500-when-cache-fails
+  target: api.operation.get-api-applications
+  predicate: tests
+  layer: testing
+  targetLayer: api
   category: structural
