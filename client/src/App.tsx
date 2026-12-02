@@ -56,7 +56,6 @@ function resolveNavPath(id: string): string {
   return '/cluster/overview';
 }
 
-
 const AppContent: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
