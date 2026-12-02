@@ -5,7 +5,7 @@ ux.uxapplication.homelab-dashboard:
   type: uxapplication
   layer_id: ux
   name: Homelab Dashboard
-  description: "The web client: a Heimdall shell (sidebar, topbar, statusbar) around nine routed views."
+  description: "The web client: Heimdall's ShellLayout (app title and collapsible sidebar, topbar, statusbar; the sidebar is a drawer below 768px) and Heimdall's command palette on ⌘K, around nine routed views."
   attributes:
     channel: web
   source_reference:

@@ -16,8 +16,8 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 24    |
-| Intra-Layer Relationships | 23    |
+| Elements                  | 23    |
+| Intra-Layer Relationships | 22    |
 | Inter-Layer Relationships | 37    |
 | Inbound Relationships     | 28    |
 | Outbound Relationships    | 9     |
@@ -32,7 +32,6 @@ User interface components, screens, and user experience elements.
 ```mermaid
 flowchart LR
   subgraph ux
-    ux_librarysubview_command_palette["CommandPalette"]
     ux_librarysubview_error_boundary["ErrorBoundary"]
     ux_librarysubview_error_view["ErrorView"]
     ux_subview_apps_panel["AppsPanel"]
@@ -57,7 +56,6 @@ flowchart LR
     ux_view_storage_view["Storage view"]
     ux_view_topology_view["Topology view"]
     ux_uxapplication_homelab_dashboard -->|aggregates| ux_uxspec_homelab_monitoring
-    ux_uxlibrary_dashboard_shared_components -->|aggregates| ux_librarysubview_command_palette
     ux_uxlibrary_dashboard_shared_components -->|aggregates| ux_librarysubview_error_boundary
     ux_uxlibrary_dashboard_shared_components -->|aggregates| ux_librarysubview_error_view
     ux_uxspec_homelab_monitoring -->|aggregates| ux_view_applications_view
@@ -150,20 +148,6 @@ flowchart TB
 | `ux.view.realizes.product.feature`              | `ux.view.topology-view`                                                                                                    | `product.feature.topology-page`      | `product`  | `realizes` | many-to-many | medium   |
 
 ## Element Reference
-
-### CommandPalette {#commandpalette}
-
-**ID**: `ux.librarysubview.command-palette`
-
-**Type**: `librarysubview`
-
-Cmd-K palette for jumping between views.
-
-#### Relationships
-
-| Type        | Related Element                            | Predicate    | Direction |
-| ----------- | ------------------------------------------ | ------------ | --------- |
-| intra-layer | `ux.uxlibrary.dashboard-shared-components` | `aggregates` | inbound   |
 
 ### ErrorBoundary {#errorboundary}
 
@@ -329,7 +313,7 @@ Docker volumes per host.
 
 **Type**: `uxapplication`
 
-The web client: a Heimdall shell (sidebar, topbar, statusbar) around nine routed views.
+The web client: Heimdall's ShellLayout (app title and collapsible sidebar, topbar, statusbar; the sidebar is a drawer below 768px) and Heimdall's command palette on ⌘K, around nine routed views.
 
 #### Attributes
 
@@ -349,7 +333,7 @@ The web client: a Heimdall shell (sidebar, topbar, statusbar) around nine routed
 
 **Type**: `uxlibrary`
 
-The client's own shared building blocks: the command palette, the error view and the error boundary.
+The client's own shared building blocks: the error view and the error boundary.
 
 #### Attributes
 
@@ -359,11 +343,10 @@ The client's own shared building blocks: the command palette, the error view and
 
 #### Relationships
 
-| Type        | Related Element                     | Predicate    | Direction |
-| ----------- | ----------------------------------- | ------------ | --------- |
-| intra-layer | `ux.librarysubview.command-palette` | `aggregates` | outbound  |
-| intra-layer | `ux.librarysubview.error-boundary`  | `aggregates` | outbound  |
-| intra-layer | `ux.librarysubview.error-view`      | `aggregates` | outbound  |
+| Type        | Related Element                    | Predicate    | Direction |
+| ----------- | ---------------------------------- | ------------ | --------- |
+| intra-layer | `ux.librarysubview.error-boundary` | `aggregates` | outbound  |
+| intra-layer | `ux.librarysubview.error-view`     | `aggregates` | outbound  |
 
 ### Homelab monitoring {#homelab-monitoring}
 
@@ -614,4 +597,4 @@ Layer-lanes graph from the internet through the edge, gateway, interfaces and ho
 
 ---
 
-Generated: 2026-12-01T21:25:56.899Z | Model Version: 0.1.0
+Generated: 2026-12-02T11:02:06.089Z | Model Version: 0.1.0

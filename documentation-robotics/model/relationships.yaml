@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-01T21:25:56.881Z
+# Last updated: 2026-12-02T11:02:06.081Z
 
 - source: motivation.requirement.show-only-fields-with-a-real-source
   target: motivation.goal.see-homelab-health-from-real-data
@@ -1988,11 +1988,6 @@
   targetLayer: application
   category: structural
 - source: ux.uxlibrary.dashboard-shared-components
-  target: ux.librarysubview.command-palette
-  predicate: aggregates
-  layer: ux
-  category: structural
-- source: ux.uxlibrary.dashboard-shared-components
   target: ux.librarysubview.error-view
   predicate: aggregates
   layer: ux
@@ -2227,4 +2222,16 @@
   predicate: tests
   layer: testing
   targetLayer: application
+  category: structural
+- source: testing.testcasesketch.app-shell-renders-the-routed-view-inside-the-shell-with-the-cluster-as-its-title
+  target: navigation.route.cluster-overview
+  predicate: tests
+  layer: testing
+  targetLayer: navigation
+  category: structural
+- source: testing.testcasesketch.app-shell-opens-the-command-palette-on-k-and-navigates-to-the-chosen-view
+  target: navigation.route.cluster-topology
+  predicate: tests
+  layer: testing
+  targetLayer: navigation
   category: structural
