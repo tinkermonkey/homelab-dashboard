@@ -65,7 +65,7 @@ product.feature.applications-page:
   type: feature
   layer_id: product
   name: Applications page
-  description: "Applications as people reach them: one row per hostname with how it is reached, the host and containers that serve it, and their health (#104)."
+  description: "The homelab's applications: the services it declares as applications and every hostname it serves, LAN-only ones included, with how each is reached, the host and containers that run it, and their health (#104)."
   attributes:
     priority: high
     status: delivered

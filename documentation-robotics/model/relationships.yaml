@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-02T15:57:12.023Z
+# Last updated: 2026-12-03T15:06:30.115Z
 
 - source: motivation.requirement.show-only-fields-with-a-real-source
   target: motivation.goal.see-homelab-health-from-real-data
@@ -2378,6 +2378,18 @@
   layer: application
   category: structural
 - source: testing.testcasesketch.build-topology-puts-each-application-on-its-own-lane-proxied-by-caddy-and-served-by-its-containers-e986dd90
+  target: application.applicationfunction.build-topology
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.build-applications-reaches-a-declared-application-without-a-hostname-on-the-lan-with-its-compose-ce6515b1
+  target: application.applicationfunction.build-applications
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.build-topology-runs-a-lan-only-application-on-its-host-with-no-proxy-in-front
   target: application.applicationfunction.build-topology
   predicate: tests
   layer: testing

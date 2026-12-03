@@ -189,10 +189,10 @@ api.operation.get-api-applications:
   type: operation
   layer_id: api
   name: GET /api/applications
-  description: "The applications: hostnames from the edge manifest with how each is reached, its host, containers and health."
+  description: "The applications: the edge manifest's declared applications and hostnames, with how each is reached, its host, containers and health."
   attributes:
     operationId: getApplications
-    summary: The applications reached at a hostname.
+    summary: The homelab's applications, with or without a hostname.
     tags: dashboard
     http_method: GET
     http_path: /api/applications

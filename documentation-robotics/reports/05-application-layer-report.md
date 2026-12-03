@@ -18,8 +18,8 @@ Application components, services, and interactions.
 | ------------------------- | ----- |
 | Elements                  | 35    |
 | Intra-Layer Relationships | 51    |
-| Inter-Layer Relationships | 248   |
-| Inbound Relationships     | 195   |
+| Inter-Layer Relationships | 250   |
+| Inbound Relationships     | 197   |
 | Outbound Relationships    | 53    |
 
 **Cross-Layer References**:
@@ -181,12 +181,14 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.build-applications-has-no-applications-without-a-manifest`                                                   | `application.applicationfunction.build-applications`      | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.build-applications-lists-every-hostname-once-by-name`                                                        | `application.applicationfunction.build-applications`      | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.build-applications-maps-an-application-to-its-serving-container-and-alone-in-its-project-its-e11fae92`       | `application.applicationfunction.build-applications`      | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.build-applications-reaches-a-declared-application-without-a-hostname-on-the-lan-with-its-compose-ce6515b1`   | `application.applicationfunction.build-applications`      | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.build-applications-says-how-each-is-reached`                                                                 | `application.applicationfunction.build-applications`      | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.build-topology-carries-the-wan-from-the-internet-to-the-gateway-with-its-throughput`                         | `application.applicationfunction.build-topology`          | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.build-topology-draws-each-host-nic-off-the-gateway-and-the-tailnet-interface-off-tailscale`                  | `application.applicationfunction.build-topology`          | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.build-topology-puts-each-application-on-its-own-lane-proxied-by-caddy-and-served-by-its-containers-e986dd90` | `application.applicationfunction.build-topology`          | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.build-topology-puts-every-node-on-a-layer-and-every-edge-between-known-nodes`                                | `application.applicationfunction.build-topology`          | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.build-topology-routes-the-cloudflare-tunnel-through-its-connector-to-the-mcp-servers`                        | `application.applicationfunction.build-topology`          | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.build-topology-runs-a-lan-only-application-on-its-host-with-no-proxy-in-front`                               | `application.applicationfunction.build-topology`          | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.build-topology-shows-what-each-host-reaches-outside-the-homelab`                                             | `application.applicationfunction.build-topology`          | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.build-topology-still-draws-the-live-parts-without-a-manifest`                                                | `application.applicationfunction.build-topology`          | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`      | `testing.testcasesketch.build-topology-takes-app-health-from-docker-and-host-status-from-metrics`                                    | `application.applicationfunction.build-topology`          | `application` | `tests`      | many-to-many | medium   |
@@ -593,26 +595,27 @@ Queries Metricbeat data in Elasticsearch: CPU, memory, disk histories, host snap
 
 **Type**: `applicationfunction`
 
-Builds the applications from the edge manifest's hostnames, resolving each to its host and serving container; a Compose project that serves only that application adds its other containers. Health is the serving container's, else the host's.
+Builds the applications from the edge manifest: every hostname (Caddy vhosts, tunnel routes) and every declared application, merged by service, resolving each to its host and serving container; a declared application no hostname reaches is reached on the LAN at its host's address. A Compose project that serves only that application contributes its other containers too.
 
 #### Relationships
 
-| Type        | Related Element                                                                                                                | Predicate     | Direction |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------- | --------- |
-| inter-layer | `data-model.objectschema.application`                                                                                          | `accesses`    | outbound  |
-| inter-layer | `data-model.objectschema.applications-data`                                                                                    | `accesses`    | outbound  |
-| inter-layer | `data-model.objectschema.docker-data`                                                                                          | `accesses`    | outbound  |
-| inter-layer | `data-model.objectschema.edge-manifest`                                                                                        | `accesses`    | outbound  |
-| inter-layer | `data-model.objectschema.lab-data`                                                                                             | `accesses`    | outbound  |
-| inter-layer | `testing.testcasesketch.build-applications-falls-back-to-the-host-when-no-container-serves-it`                                 | `tests`       | inbound   |
-| inter-layer | `testing.testcasesketch.build-applications-has-no-applications-without-a-manifest`                                             | `tests`       | inbound   |
-| inter-layer | `testing.testcasesketch.build-applications-lists-every-hostname-once-by-name`                                                  | `tests`       | inbound   |
-| inter-layer | `testing.testcasesketch.build-applications-maps-an-application-to-its-serving-container-and-alone-in-its-project-its-e11fae92` | `tests`       | inbound   |
-| inter-layer | `testing.testcasesketch.build-applications-says-how-each-is-reached`                                                           | `tests`       | inbound   |
-| intra-layer | `application.applicationcomponent.dashboard-server`                                                                            | `assigned-to` | inbound   |
-| intra-layer | `application.applicationfunction.transform-metrics`                                                                            | `depends-on`  | outbound  |
-| intra-layer | `application.applicationservice.applications-service`                                                                          | `realizes`    | outbound  |
-| intra-layer | `application.applicationfunction.build-topology`                                                                               | `depends-on`  | inbound   |
+| Type        | Related Element                                                                                                                    | Predicate     | Direction |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------- | --------- |
+| inter-layer | `data-model.objectschema.application`                                                                                              | `accesses`    | outbound  |
+| inter-layer | `data-model.objectschema.applications-data`                                                                                        | `accesses`    | outbound  |
+| inter-layer | `data-model.objectschema.docker-data`                                                                                              | `accesses`    | outbound  |
+| inter-layer | `data-model.objectschema.edge-manifest`                                                                                            | `accesses`    | outbound  |
+| inter-layer | `data-model.objectschema.lab-data`                                                                                                 | `accesses`    | outbound  |
+| inter-layer | `testing.testcasesketch.build-applications-falls-back-to-the-host-when-no-container-serves-it`                                     | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.build-applications-has-no-applications-without-a-manifest`                                                 | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.build-applications-lists-every-hostname-once-by-name`                                                      | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.build-applications-maps-an-application-to-its-serving-container-and-alone-in-its-project-its-e11fae92`     | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.build-applications-reaches-a-declared-application-without-a-hostname-on-the-lan-with-its-compose-ce6515b1` | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.build-applications-says-how-each-is-reached`                                                               | `tests`       | inbound   |
+| intra-layer | `application.applicationcomponent.dashboard-server`                                                                                | `assigned-to` | inbound   |
+| intra-layer | `application.applicationfunction.transform-metrics`                                                                                | `depends-on`  | outbound  |
+| intra-layer | `application.applicationservice.applications-service`                                                                              | `realizes`    | outbound  |
+| intra-layer | `application.applicationfunction.build-topology`                                                                                   | `depends-on`  | inbound   |
 
 ### buildTopology {#buildtopology}
 
@@ -620,7 +623,7 @@ Builds the applications from the edge manifest's hostnames, resolving each to it
 
 **Type**: `applicationfunction`
 
-Builds the topology model's nodes and edges on eight layers from the edge manifest and live data: containers on the hosts that run them, and the applications (buildApplications) proxied by Caddy or the tunnel connector and served by their containers or host.
+Builds the topology model's nodes and edges on eight layers from the edge manifest and live data: each host runs its applications (buildApplications), proxied by Caddy or the tunnel connector, and each application contains its containers; a container that belongs to no application is run straight off its host.
 
 #### Relationships
 
@@ -638,6 +641,7 @@ Builds the topology model's nodes and edges on eight layers from the edge manife
 | inter-layer | `testing.testcasesketch.build-topology-puts-each-application-on-its-own-lane-proxied-by-caddy-and-served-by-its-containers-e986dd90` | `tests`       | inbound   |
 | inter-layer | `testing.testcasesketch.build-topology-puts-every-node-on-a-layer-and-every-edge-between-known-nodes`                                | `tests`       | inbound   |
 | inter-layer | `testing.testcasesketch.build-topology-routes-the-cloudflare-tunnel-through-its-connector-to-the-mcp-servers`                        | `tests`       | inbound   |
+| inter-layer | `testing.testcasesketch.build-topology-runs-a-lan-only-application-on-its-host-with-no-proxy-in-front`                               | `tests`       | inbound   |
 | inter-layer | `testing.testcasesketch.build-topology-shows-what-each-host-reaches-outside-the-homelab`                                             | `tests`       | inbound   |
 | inter-layer | `testing.testcasesketch.build-topology-still-draws-the-live-parts-without-a-manifest`                                                | `tests`       | inbound   |
 | inter-layer | `testing.testcasesketch.build-topology-takes-app-health-from-docker-and-host-status-from-metrics`                                    | `tests`       | inbound   |
@@ -1043,7 +1047,7 @@ React Query hook polling the Topology service.
 
 **Type**: `applicationservice`
 
-What people reach at a hostname, with the host and containers that serve it and their health.
+The applications people use, declared in the edge manifest or reached at a hostname (LAN-only ones at their host's address), with the host and containers that run each and their health.
 
 #### Attributes
 
@@ -1243,4 +1247,4 @@ The topology model: nodes, edges, health and traffic.
 
 ---
 
-Generated: 2026-12-02T15:57:12.035Z | Model Version: 0.1.0
+Generated: 2026-12-03T15:06:30.126Z | Model Version: 0.1.0

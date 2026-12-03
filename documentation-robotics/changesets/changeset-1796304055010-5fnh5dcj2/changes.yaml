@@ -523,3 +523,117 @@
     category: structural
   timestamp: 2026-12-03T13:27:22.609Z
   sequenceNumber: 16
+- type: update
+  elementId: api.operation.get-api-applications
+  layerName: api
+  before:
+    id: c7c23a3a-2e68-4e5d-a6e4-01698ebd182e
+    path: api.operation.get-api-applications
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: GET /api/applications
+    description: "The applications: the edge manifest's declared applications and hostnames, with how each is reached, its host, containers and health."
+    attributes:
+      operationId: getApplications
+      summary: The applications reached at a hostname.
+      tags: dashboard
+      http_method: GET
+      http_path: /api/applications
+    source_reference: &a34
+      provenance: extracted
+      locations:
+        - file: server/src/index.ts
+          symbol: registerRoutes
+    metadata: &a35
+      created_at: 2026-12-02T11:28:01.061Z
+      updated_at: 2026-12-02T11:28:01.061Z
+      version: 1
+  after:
+    id: c7c23a3a-2e68-4e5d-a6e4-01698ebd182e
+    path: api.operation.get-api-applications
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: GET /api/applications
+    description: "The applications: the edge manifest's declared applications and hostnames, with how each is reached, its host, containers and health."
+    attributes:
+      operationId: getApplications
+      summary: The homelab's applications, with or without a hostname.
+      tags: dashboard
+      http_method: GET
+      http_path: /api/applications
+    source_reference: *a34
+    metadata: *a35
+  timestamp: 2026-12-03T14:55:50.364Z
+  sequenceNumber: 17
+- type: update
+  elementId: application.applicationservice.applications-service
+  layerName: application
+  before:
+    id: b9f9791b-dd5c-473b-9de5-04ebc233d00f
+    path: application.applicationservice.applications-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Applications service
+    description: What people reach at a hostname, with the host and containers that serve it and their health.
+    attributes: &a36
+      serviceType: synchronous
+    source_reference: &a37
+      provenance: manual
+      locations:
+        - file: server/src/transformers/applications.ts
+          symbol: buildApplications
+    metadata: &a38
+      created_at: 2026-12-02T11:27:59.347Z
+      updated_at: 2026-12-02T11:27:59.347Z
+      version: 1
+  after:
+    id: b9f9791b-dd5c-473b-9de5-04ebc233d00f
+    path: application.applicationservice.applications-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Applications service
+    description: The applications people use, declared in the edge manifest or reached at a hostname (LAN-only ones at their host's address), with the host and containers that run each and their health.
+    attributes: *a36
+    source_reference: *a37
+    metadata: *a38
+  timestamp: 2026-12-03T14:55:50.393Z
+  sequenceNumber: 18
+- type: update
+  elementId: testing.testcasesketch.build-applications-lists-every-hostname-once-by-name
+  layerName: testing
+  before:
+    id: d5315348-4238-4e11-94c2-3b44bb81bdd8
+    path: testing.testcasesketch.build-applications-lists-every-hostname-once-by-name
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: buildApplications > lists every hostname and declared application once, by name
+    description: Caddy virtual hosts and tunnel routes become one application per hostname, sorted by name.
+    attributes: &a39
+      status: automated
+    source_reference: &a40
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/applications.test.ts
+          symbol: buildApplications > lists every hostname and declared application once, by name
+    metadata: &a41
+      created_at: 2026-12-02T11:28:42.144Z
+      updated_at: 2026-12-02T11:28:42.144Z
+      version: 1
+  after:
+    id: d5315348-4238-4e11-94c2-3b44bb81bdd8
+    path: testing.testcasesketch.build-applications-lists-every-hostname-once-by-name
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: buildApplications > lists every hostname and declared application once, by name
+    description: Caddy virtual hosts, tunnel routes and declared applications become one application each, sorted by name; a declared application reached at a hostname (kibana) stays one entry, keyed by its hostname.
+    attributes: *a39
+    source_reference: *a40
+    metadata: *a41
+  timestamp: 2026-12-03T14:55:50.464Z
+  sequenceNumber: 19

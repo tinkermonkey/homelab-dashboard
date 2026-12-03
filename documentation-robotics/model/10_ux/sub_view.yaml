@@ -141,7 +141,7 @@ ux.subview.applications-panel:
   type: subview
   layer_id: ux
   name: ApplicationsPanel
-  description: "Applications as hostnames: how each is reached (tabs), host, containers and health."
+  description: "One row per application: its hostname or LAN address, how it is reached (tabs), host, containers and health."
   source_reference:
     provenance: extracted
     locations:

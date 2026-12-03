@@ -9,14 +9,14 @@ description: |-
 
   **Done when:** /api/topology emits host → application `runs`, application → container `contains`, and host → container `runs` only for containers in no application; /api/applications lists declared LAN-only applications with their LAN address.
 created: 2026-12-03T13:20:55.012Z
-modified: 2026-12-03T14:55:04.419Z
-status: staged
+modified: 2026-12-03T15:06:30.122Z
+status: committed
 baseSnapshot: v2:sha256:56671e28f13cc1c58b4631b9c87850c7da1cb8018980d1448fa3c480d8d3b343
 origin:
   kind: plan
 purpose: plan
 stats:
   additions: 4
-  modifications: 13
+  modifications: 16
   deletions: 0
-lastSequence: 16
+lastSequence: 19
