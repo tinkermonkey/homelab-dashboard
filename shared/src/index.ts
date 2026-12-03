@@ -158,9 +158,9 @@ export interface DOCKER_DATA {
 // the tailnet) joined with live data (UDM, Metricbeat, Docker, ElastiFlow).
 
 // The layers traffic crosses, outside in. Every node sits on one.
-export type TopologyLayer = 'internet' | 'edge' | 'gateway' | 'interface' | 'host' | 'container' | 'application' | 'external';
+export type TopologyLayer = 'internet' | 'edge' | 'gateway' | 'interface' | 'host' | 'application' | 'container' | 'external';
 
-export const TOPOLOGY_LAYERS: TopologyLayer[] = ['internet', 'edge', 'gateway', 'interface', 'host', 'container', 'application', 'external'];
+export const TOPOLOGY_LAYERS: TopologyLayer[] = ['internet', 'edge', 'gateway', 'interface', 'host', 'application', 'container', 'external'];
 
 export type TopologyStatus = 'ok' | 'warn' | 'err' | 'offline' | 'unknown';
 
@@ -181,10 +181,10 @@ export interface TopologyEdge {
   target: string;
   // wan: internet ↔ gateway; tunnel: Cloudflare → its connector; tailnet:
   // Tailscale → a host; link: gateway → a host NIC; attach: interface → host;
-  // runs: host → container; proxies: Caddy or the tunnel connector → an
-  // application; serves: a container (or a host, outside Docker) → an
-  // application; traffic: a host → an external network it talks to
-  kind: 'wan' | 'tunnel' | 'tailnet' | 'link' | 'attach' | 'runs' | 'proxies' | 'serves' | 'traffic';
+  // runs: host → an application, or a container that belongs to none;
+  // proxies: Caddy or the tunnel connector → an application; contains: an
+  // application → its containers; traffic: a host → an external network
+  kind: 'wan' | 'tunnel' | 'tailnet' | 'link' | 'attach' | 'runs' | 'proxies' | 'contains' | 'traffic';
   label?: string;
   mbps?: number; // current throughput, both directions
   bytes?: number; // volume over the last 24 h (traffic edges)

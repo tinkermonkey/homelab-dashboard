@@ -47,6 +47,11 @@ export function buildTopology({ manifest, cluster, docker, peers, now = Date.now
     edges.push({ id: `${e.kind}:${e.source}->${e.target}`, ...e });
   };
 
+  // Applications hang off their host and their containers off them, so a
+  // container that belongs to an application isn't drawn on its host as well
+  const applications = manifest ? buildApplications({ manifest, cluster, docker }) : [];
+  const inApplication = new Set(applications.flatMap(a => a.containers.map(c => containerId(c.host, c.name))));
+
   // Internet and the UDM gateway
   const gw = cluster?.gateway;
   addNode({ id: 'internet', label: 'Internet', kind: 'internet', layer: 'internet', status: 'unknown', metadata: {} });
@@ -128,7 +133,8 @@ export function buildTopology({ manifest, cluster, docker, peers, now = Date.now
         description: `${c.image}:${c.tag}`,
         metadata: { state: c.uptime, health: c.health, ...(c.ports.length ? { ports: c.ports.join(', ') } : {}) },
       });
-      addEdge({ source: hostId, target: containerId(server.id, c.name), kind: 'runs' });
+      const id = containerId(server.id, c.name);
+      if (!inApplication.has(id)) addEdge({ source: hostId, target: id, kind: 'runs' });
     }
 
     for (const p of peers[server.id] ?? []) {
@@ -180,15 +186,15 @@ export function buildTopology({ manifest, cluster, docker, peers, now = Date.now
       });
     }
 
-    // Applications: each hostname, proxied by Caddy or the tunnel's connector
-    // and served by its containers (or its host, outside Docker)
+    // Applications: each hostname, run on its host, proxied by Caddy or the
+    // tunnel's connector, and made of its containers (none, outside Docker)
     const caddy = containerFor(docker, manifest.caddy.host, 'caddy');
     const proxyOf = (hostname: string): string | null => {
       const t = manifest.tunnels.find(x => x.routes.some(r => r.hostname === hostname));
       if (t) return containerId(t.host, t.container);
       return caddy ? containerId(manifest.caddy.host, caddy.name) : null;
     };
-    for (const a of buildApplications({ manifest, cluster, docker })) {
+    for (const a of applications) {
       const id = applicationId(a.hostname);
       addNode({
         id,
@@ -207,8 +213,8 @@ export function buildTopology({ manifest, cluster, docker, peers, now = Date.now
       });
       const proxy = proxyOf(a.hostname);
       if (proxy) addEdge({ source: proxy, target: id, kind: 'proxies', label: ACCESS[a.access] });
-      for (const c of a.containers) addEdge({ source: containerId(c.host, c.name), target: id, kind: 'serves' });
-      if (a.containers.length === 0 && a.host) addEdge({ source: `host:${a.host}`, target: id, kind: 'serves' });
+      if (a.host) addEdge({ source: `host:${a.host}`, target: id, kind: 'runs' });
+      for (const c of a.containers) addEdge({ source: id, target: containerId(c.host, c.name), kind: 'contains' });
     }
   }
 

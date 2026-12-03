@@ -11,8 +11,8 @@ export const LAYER_LABELS: Record<string, string> = {
   gateway: 'Gateway · UDM Pro',
   interface: 'Interfaces',
   host: 'Hosts',
-  container: 'Containers',
   application: 'Applications',
+  container: 'Containers',
   external: 'Reaches · last 24 h',
 };
 
@@ -20,7 +20,7 @@ export const LAYERING: BuildLayeredIndexOptions = {
   layerBy: 'layer',
   layers: TOPOLOGY_LAYERS.map(id => ({ id, label: LAYER_LABELS[id] })),
   linkCategoryBy: 'category',
-  categoryOrder: ['wan', 'tunnel', 'tailnet', 'link', 'attach', 'runs', 'proxies', 'serves', 'traffic'],
+  categoryOrder: ['wan', 'tunnel', 'tailnet', 'link', 'attach', 'runs', 'proxies', 'contains', 'traffic'],
 };
 
 const KIND_BADGE: Record<TopologyNode['kind'], string> = {
@@ -71,7 +71,7 @@ const PREDICATE: Record<TopologyEdge['kind'], [string, string]> = {
   attach: ['interface of', 'interface'],
   runs: ['runs', 'runs on'],
   proxies: ['proxies', 'proxied by'],
-  serves: ['serves', 'served by'],
+  contains: ['contains', 'part of'],
   traffic: ['sends to', 'traffic from'],
 };
 
