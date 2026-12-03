@@ -19,6 +19,7 @@ const docker: DOCKER_DATA = {
       container('phone-home-homelab-data-mcp-1'),
       container('phone-home-maps-mcp-1', { health: 'unhealthy' }),
       container('phone-home-ansible-executor-1'),
+      container('ntopng'),
     ] },
     { id: 'hp7052', engine: '29', compose: '2', networks: [], volumes: [], containers: [container('homelab-dashboard')] },
   ],
@@ -37,7 +38,9 @@ const manifest: EdgeManifest = {
     { name: 'homelab-dashboard', host: 'hp7052', ports: { port: 8080 } },
     { name: 'phone-home', host: 't5610', ports: { homelab_data_port: 3220, maps_port: 3232 } },
     { name: 'ansible-executor', host: 't5610', ports: { port: 3223 } },
+    { name: 'ntopng', host: 't5610', ports: { port: 3000 } },
   ],
+  applications: [{ name: 'ntopng', host: 't5610', port: 3000 }],
   caddy: {
     host: 't5610',
     container: 'caddy-caddy-1',
@@ -162,6 +165,15 @@ describe('buildTopology', () => {
     // An upstream no host has is still an application, with nothing serving it
     expect(topo.nodes.some(n => n.id === 'application:matrix.austinsand.com')).toBe(true);
     expect(topo.edges.some(e => e.target === 'application:matrix.austinsand.com' && e.kind !== 'proxies')).toBe(false);
+  });
+
+  it('runs a LAN-only application on its host, with no proxy in front', () => {
+    const app = topo.nodes.find(n => n.id === 'application:t5610/ntopng');
+    expect(app).toMatchObject({ label: 'ntopng', layer: 'application', host: 't5610', description: 'Reached on the LAN at 192.168.4.74:3000, with no hostname.' });
+    expect(app?.metadata.hostname).toBeUndefined();
+    expect(edge(topo, 'runs', 'host:t5610', 'application:t5610/ntopng')).toBeDefined();
+    expect(edge(topo, 'contains', 'application:t5610/ntopng', 'container:t5610/ntopng')).toBeDefined();
+    expect(topo.edges.some(e => e.kind === 'proxies' && e.target === 'application:t5610/ntopng')).toBe(false);
   });
 
   it('takes container health from Docker and host status from metrics', () => {

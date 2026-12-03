@@ -21,6 +21,9 @@ const docker: DOCKER_DATA = {
     ] },
     { id: 'hp7052', engine: '29', compose: '2', networks: [], volumes: [], containers: [
       container('homelab-dashboard', ['homelab-dashboard']),
+      container('infisical-infisical-1', ['infisical_default']),
+      container('infisical-db-1', ['infisical_default']),
+      container('infisical-redis-1', ['infisical_default']),
     ] },
   ],
 };
@@ -37,6 +40,13 @@ const manifest: EdgeManifest = {
     { name: 'homelab-dashboard', host: 'hp7052', ports: { port: 8080 } },
     { name: 'switchyard', host: 'petit-cochon', ports: { port: 8000 } },
     { name: 'phone-home', host: 't5610', ports: { homelab_data_port: 3220, maps_port: 3232 } },
+    { name: 'infisical', host: 'hp7052', ports: { port: 8888 } },
+  ],
+  applications: [
+    // Declared and reached at a hostname: still one application
+    { name: 'kibana', host: 't5610', port: 5601 },
+    // Declared with no hostname: LAN-only
+    { name: 'infisical', host: 'hp7052', port: 8888 },
   ],
   caddy: {
     host: 't5610',
@@ -70,8 +80,16 @@ describe('buildApplications', () => {
   const apps = buildApplications({ manifest, cluster: cluster(), docker });
   const byName = (name: string) => apps.find(a => a.name === name)!;
 
-  it('lists every hostname once, by name', () => {
-    expect(apps.map(a => a.name)).toEqual(['context-helpers', 'dashboard', 'homelab-data-origin', 'kibana', 'maps-origin', 'matrix', 'switchyard']);
+  it('lists every hostname and declared application once, by name', () => {
+    expect(apps.map(a => a.name)).toEqual(['context-helpers', 'dashboard', 'homelab-data-origin', 'infisical', 'kibana', 'maps-origin', 'matrix', 'switchyard']);
+    expect(byName('kibana')).toMatchObject({ id: 'kibana.austinsand.com', hostname: 'kibana.austinsand.com' });
+  });
+
+  it('reaches a declared application without a hostname on the LAN, with its Compose project', () => {
+    expect(byName('infisical')).toMatchObject({
+      id: 'hp7052/infisical', hostname: null, access: 'lan', host: 'hp7052', upstream: '192.168.0.72:8888', status: 'ok',
+    });
+    expect(byName('infisical').containers.map(c => c.name)).toEqual(['infisical-infisical-1', 'infisical-db-1', 'infisical-redis-1']);
   });
 
   it('says how each is reached', () => {

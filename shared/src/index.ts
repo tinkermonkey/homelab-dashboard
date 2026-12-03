@@ -190,9 +190,10 @@ export interface TopologyEdge {
   bytes?: number; // volume over the last 24 h (traffic edges)
 }
 
-// An application is a service reached at a hostname: a Caddy virtual host or
-// a Cloudflare tunnel route from the edge manifest, with the containers
-// behind it (/api/applications).
+// An application is a service people use: one the edge manifest declares, or
+// one reached at a hostname (a Caddy virtual host or a Cloudflare tunnel
+// route). A hostname is optional: a LAN-only application has none. Each comes
+// with the containers behind it (/api/applications).
 export type ApplicationAccess = 'cloudflare' | 'tailscale' | 'lan';
 
 export interface ApplicationContainer {
@@ -202,11 +203,12 @@ export interface ApplicationContainer {
 }
 
 export interface Application {
-  hostname: string; // e.g. dashboard.austinsand.com
-  name: string; // the hostname's first label, e.g. dashboard
-  access: ApplicationAccess; // Cloudflare tunnel, or Caddy on the tailnet or the LAN
-  host: string | null; // the host serving it, when the manifest says
-  upstream: string | null; // where Caddy or the tunnel forwards, e.g. 192.168.0.72:8080
+  id: string; // its hostname, or host/name for one without
+  hostname: string | null; // e.g. dashboard.austinsand.com; null when reached at its address only
+  name: string; // the hostname's first label (dashboard), else the service's name (infisical)
+  access: ApplicationAccess; // Cloudflare tunnel, Caddy on the tailnet, or the LAN (through Caddy or directly)
+  host: string | null; // the host running it, when the manifest says
+  upstream: string | null; // where Caddy or the tunnel forwards, or its LAN address, e.g. 192.168.0.72:8080
   status: TopologyStatus; // the serving container's health, else its host's
   containers: ApplicationContainer[]; // the serving container first, then its Compose neighbours
 }

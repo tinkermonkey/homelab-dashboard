@@ -30,11 +30,11 @@ export const ApplicationsView: React.FC = () => {
         )}
         idChip={`/cluster/${(clusterData?.cluster?.name ?? 'cluster').toLowerCase()}/applications`}
         title="Applications"
-        subtitle="What you reach at a hostname: Caddy's virtual hosts on the tailnet and the LAN, and the Cloudflare tunnel's routes, each with the host and containers that serve it. Health is the serving container's."
+        subtitle="The services the homelab declares as applications, and every hostname it serves: Caddy's virtual hosts on the tailnet and the LAN, and the Cloudflare tunnel's routes. An application without a hostname is reached on the LAN at its host's address. Each comes with the host and containers that run it; health is the serving container's."
       />
       {data.degraded?.includes('manifest') ? (
         <AlertStrip
-          alerts={[{ id: 'manifest', severity: 'warn', message: 'The edge manifest (TOPOLOGY_MANIFEST) is missing, so there are no hostnames to list. The homelab-dashboard Ansible role writes it.' }]}
+          alerts={[{ id: 'manifest', severity: 'warn', message: 'The edge manifest (TOPOLOGY_MANIFEST) is missing, so there are no applications to list. The homelab-dashboard Ansible role writes it.' }]}
         />
       ) : data.degraded && data.degraded.length > 0 ? (
         <AlertStrip

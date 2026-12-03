@@ -14,7 +14,7 @@ export interface TopologyInputs {
 }
 
 const containerId = (host: string, name: string) => `container:${host}/${name}`;
-const applicationId = (hostname: string) => `application:${hostname}`;
+const applicationId = (id: string) => `application:${id}`;
 const mbps = (v: number) => Math.round(v * 100) / 100;
 const fmtMbps = (v: number) => `${mbps(v)} Mbps`;
 const fmtBytes = (b: number) =>
@@ -195,7 +195,7 @@ export function buildTopology({ manifest, cluster, docker, peers, now = Date.now
       return caddy ? containerId(manifest.caddy.host, caddy.name) : null;
     };
     for (const a of applications) {
-      const id = applicationId(a.hostname);
+      const id = applicationId(a.id);
       addNode({
         id,
         label: a.name,
@@ -203,15 +203,17 @@ export function buildTopology({ manifest, cluster, docker, peers, now = Date.now
         layer: 'application',
         status: a.status,
         ...(a.host ? { host: a.host } : {}),
-        description: `${a.hostname}, reached through ${ACCESS[a.access]}.`,
+        description: a.hostname
+          ? `${a.hostname}, reached through ${ACCESS[a.access]}.`
+          : `Reached on the LAN${a.upstream ? ` at ${a.upstream}` : ''}, with no hostname.`,
         metadata: {
-          hostname: a.hostname,
+          ...(a.hostname ? { hostname: a.hostname } : {}),
           'reached through': ACCESS[a.access],
           ...(a.upstream ? { upstream: a.upstream } : {}),
           containers: a.containers.length ? a.containers.map(c => c.name).join(', ') : 'not in Docker',
         },
       });
-      const proxy = proxyOf(a.hostname);
+      const proxy = a.hostname ? proxyOf(a.hostname) : null;
       if (proxy) addEdge({ source: proxy, target: id, kind: 'proxies', label: ACCESS[a.access] });
       if (a.host) addEdge({ source: `host:${a.host}`, target: id, kind: 'runs' });
       for (const c of a.containers) addEdge({ source: id, target: containerId(c.host, c.name), kind: 'contains' });

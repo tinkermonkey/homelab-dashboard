@@ -28,7 +28,11 @@ const COLUMNS: Column<Row>[] = [
     render: (_v, row) => (
       <div>
         <div className="cell-name">{row.name}</div>
-        <a className="cell-sub" href={`https://${row.hostname}`} target="_blank" rel="noreferrer">{row.hostname}</a>
+        {row.hostname
+          ? <a className="cell-sub" href={`https://${row.hostname}`} target="_blank" rel="noreferrer">{row.hostname}</a>
+          : row.upstream
+            ? <a className="cell-sub" href={`http://${row.upstream}`} target="_blank" rel="noreferrer">{row.upstream}</a>
+            : <span className="cell-sub">no address</span>}
       </div>
     ),
   },
@@ -76,8 +80,8 @@ interface Props {
   applications: Application[];
 }
 
-// The applications people reach, one row per hostname, filterable by how
-// they are reached.
+// The homelab's applications, one row each, filterable by how they are
+// reached.
 export const ApplicationsPanel: React.FC<Props> = ({ applications }) => {
   const [access, setAccess] = useState<string>('all');
 
@@ -90,7 +94,7 @@ export const ApplicationsPanel: React.FC<Props> = ({ applications }) => {
   }, [applications]);
 
   const rows = useMemo((): Row[] => (access === 'all' ? applications : applications.filter(a => a.access === access))
-    .map(a => ({ ...a, _key: a.hostname })), [applications, access]);
+    .map(a => ({ ...a, _key: a.id })), [applications, access]);
 
   const healthy = applications.filter(a => a.status === 'ok').length;
 
@@ -98,7 +102,7 @@ export const ApplicationsPanel: React.FC<Props> = ({ applications }) => {
     <Panel
       className="panel-flush"
       title="Applications"
-      subtitle={`${applications.length} hostnames · ${healthy} healthy`}
+      subtitle={`${applications.length} applications · ${healthy} healthy`}
     >
       <div style={{ padding: '8px 14px 0' }}>
         <TabBar tabs={tabs} activeTabId={access} onSelectTab={setAccess} />

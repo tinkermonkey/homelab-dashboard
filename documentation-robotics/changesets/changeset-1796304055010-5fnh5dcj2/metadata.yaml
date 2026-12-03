@@ -1,20 +1,22 @@
 id: changeset-1796304055010-5fnh5dcj2
-name: topology-apps-on-hosts
+name: topology-apps-on-hosts-lan-applications
 description: |-
   Applications hang off the host that runs them, and each application's containers hang off the application (#116). Only containers that belong to no application are drawn straight off their host. The Applications lane moves ahead of the Containers lane.
 
-  **In scope:** `application.applicationfunction.build-topology`, `data-model.objectschema.topology-node`, `data-model.objectschema.topology-edge` (serves → contains), `ux.view.topology-view`, the renamed topology test.
+  An application is defined by need, not by having a hostname: the edge manifest's new `applications` list (homelab#95) declares them, and a declared application with no hostname is reached on the LAN at its host's address (Infisical, ntopng). Hostnames still count as applications, merged with a declared one by service.
 
-  **Done when:** /api/topology emits host → application `runs` edges, application → container `contains` edges, and host → container `runs` edges only for containers outside every application.
+  **In scope:** `application.applicationfunction.build-topology`, `application.applicationfunction.build-applications`, `data-model.objectschema.topology-node`, `data-model.objectschema.topology-edge` (serves → contains), `data-model.objectschema.application`, `data-model.objectschema.edge-manifest`, the Topology and Applications views and features, their tests.
+
+  **Done when:** /api/topology emits host → application `runs`, application → container `contains`, and host → container `runs` only for containers in no application; /api/applications lists declared LAN-only applications with their LAN address.
 created: 2026-12-03T13:20:55.012Z
-modified: 2026-12-03T13:21:00.699Z
+modified: 2026-12-03T13:27:22.828Z
 status: staged
 baseSnapshot: v2:sha256:56671e28f13cc1c58b4631b9c87850c7da1cb8018980d1448fa3c480d8d3b343
 origin:
   kind: plan
 purpose: plan
 stats:
-  additions: 0
-  modifications: 5
+  additions: 4
+  modifications: 13
   deletions: 0
-lastSequence: 4
+lastSequence: 16
