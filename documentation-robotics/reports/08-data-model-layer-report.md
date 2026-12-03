@@ -118,7 +118,7 @@ flowchart TB
 
 **Type**: `objectschema`
 
-A service reached at a hostname: how it is reached (Cloudflare tunnel, tailnet, LAN), its host and upstream, the containers behind it and its health.
+A service people use, defined by need, not by having a hostname: its id, its hostname if it has one, how it is reached (Cloudflare tunnel, tailnet, LAN), its host and upstream or LAN address, the containers behind it and its health.
 
 #### Attributes
 
@@ -227,7 +227,7 @@ Docker inventory per host.
 
 **Type**: `objectschema`
 
-The edge manifest Ansible writes: hosts, services, Caddy vhosts, tunnels, tailnet.
+The edge manifest Ansible writes: hosts, services, declared applications (with or without a hostname), Caddy vhosts, tunnels, tailnet.
 
 #### Attributes
 
@@ -420,7 +420,7 @@ Topology nodes and edges with health and traffic.
 
 **Type**: `objectschema`
 
-A wan, tunnel, tailnet, link, attach, runs, proxies, serves or traffic edge.
+A wan, tunnel, tailnet, link, attach, runs (host to an application, or to a container in none), proxies, contains (application to its containers) or traffic edge.
 
 #### Attributes
 
@@ -441,7 +441,7 @@ A wan, tunnel, tailnet, link, attach, runs, proxies, serves or traffic edge.
 
 **Type**: `objectschema`
 
-A node on one of the eight layers: internet, edge, gateway, interface, host, container, application, external.
+A node on one of the eight layers: internet, edge, gateway, interface, host, application, container, external.
 
 #### Attributes
 
@@ -458,4 +458,4 @@ A node on one of the eight layers: internet, edge, gateway, interface, host, con
 
 ---
 
-Generated: 2026-12-02T15:57:03.454Z | Model Version: 0.1.0
+Generated: 2026-12-03T15:06:30.126Z | Model Version: 0.1.0

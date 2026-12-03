@@ -19,6 +19,7 @@ const docker: DOCKER_DATA = {
       container('phone-home-homelab-data-mcp-1'),
       container('phone-home-maps-mcp-1', { health: 'unhealthy' }),
       container('phone-home-ansible-executor-1'),
+      container('ntopng'),
     ] },
     { id: 'hp7052', engine: '29', compose: '2', networks: [], volumes: [], containers: [container('homelab-dashboard')] },
   ],
@@ -37,7 +38,9 @@ const manifest: EdgeManifest = {
     { name: 'homelab-dashboard', host: 'hp7052', ports: { port: 8080 } },
     { name: 'phone-home', host: 't5610', ports: { homelab_data_port: 3220, maps_port: 3232 } },
     { name: 'ansible-executor', host: 't5610', ports: { port: 3223 } },
+    { name: 'ntopng', host: 't5610', ports: { port: 3000 } },
   ],
+  applications: [{ name: 'ntopng', host: 't5610', port: 3000 }],
   caddy: {
     host: 't5610',
     container: 'caddy-caddy-1',
@@ -137,29 +140,45 @@ describe('buildTopology', () => {
     const connector = 'container:t5610/phone-home-tunnel-1';
     expect(edge(topo, 'tunnel', 'cloudflare:phone-home', connector)).toBeDefined();
     expect(edge(topo, 'proxies', connector, 'application:homelab-data-origin.austinsand.com')).toMatchObject({ label: 'Cloudflare tunnel' });
-    expect(edge(topo, 'serves', 'container:t5610/phone-home-homelab-data-mcp-1', 'application:homelab-data-origin.austinsand.com')).toBeDefined();
-    expect(edge(topo, 'serves', 'container:t5610/phone-home-maps-mcp-1', 'application:maps-origin.austinsand.com')).toBeDefined();
+    expect(edge(topo, 'contains', 'application:homelab-data-origin.austinsand.com', 'container:t5610/phone-home-homelab-data-mcp-1')).toBeDefined();
+    expect(edge(topo, 'contains', 'application:maps-origin.austinsand.com', 'container:t5610/phone-home-maps-mcp-1')).toBeDefined();
+    // The connector belongs to no application, so its host runs it
+    expect(edge(topo, 'runs', 'host:t5610', connector)).toBeDefined();
   });
 
-  it('puts each application on its own lane, proxied by Caddy and served by its containers or host', () => {
+  it('runs each application on its host, proxied by Caddy, with its containers under it', () => {
     const app = topo.nodes.find(n => n.id === 'application:kibana.austinsand.com');
     expect(app).toMatchObject({ label: 'kibana', kind: 'application', layer: 'application', status: 'ok', host: 't5610' });
     const caddy = 'container:t5610/caddy-caddy-1';
     expect(edge(topo, 'proxies', caddy, 'application:kibana.austinsand.com')).toMatchObject({ label: 'tailnet' });
-    expect(edge(topo, 'serves', 'container:t5610/kibana', 'application:kibana.austinsand.com')).toBeDefined();
-    expect(edge(topo, 'serves', 'container:hp7052/homelab-dashboard', 'application:dashboard.austinsand.com')).toBeDefined();
-    // Outside Docker, the host serves it; a LAN virtual host is proxied by Caddy too
-    expect(edge(topo, 'serves', 'host:austins-mac-mini', 'application:context-helpers.austinsand.com')).toBeDefined();
+    expect(edge(topo, 'runs', 'host:t5610', 'application:kibana.austinsand.com')).toBeDefined();
+    expect(edge(topo, 'contains', 'application:kibana.austinsand.com', 'container:t5610/kibana')).toBeDefined();
+    expect(edge(topo, 'runs', 'host:hp7052', 'application:dashboard.austinsand.com')).toBeDefined();
+    expect(edge(topo, 'contains', 'application:dashboard.austinsand.com', 'container:hp7052/homelab-dashboard')).toBeDefined();
+    // A container in an application hangs off the application only, not its host too
+    expect(edge(topo, 'runs', 'host:t5610', 'container:t5610/kibana')).toBeUndefined();
+    expect(edge(topo, 'runs', 'host:hp7052', 'container:hp7052/homelab-dashboard')).toBeUndefined();
+    // Outside Docker, the host runs it with no containers; a LAN virtual host is proxied by Caddy too
+    expect(edge(topo, 'runs', 'host:austins-mac-mini', 'application:context-helpers.austinsand.com')).toBeDefined();
+    expect(topo.edges.some(e => e.kind === 'contains' && e.source === 'application:context-helpers.austinsand.com')).toBe(false);
     expect(edge(topo, 'proxies', caddy, 'application:context-helpers.austinsand.com')).toMatchObject({ label: 'LAN' });
     // An upstream no host has is still an application, with nothing serving it
     expect(topo.nodes.some(n => n.id === 'application:matrix.austinsand.com')).toBe(true);
-    expect(topo.edges.some(e => e.kind === 'serves' && e.target === 'application:matrix.austinsand.com')).toBe(false);
+    expect(topo.edges.some(e => e.target === 'application:matrix.austinsand.com' && e.kind !== 'proxies')).toBe(false);
+  });
+
+  it('runs a LAN-only application on its host, with no proxy in front', () => {
+    const app = topo.nodes.find(n => n.id === 'application:t5610/ntopng');
+    expect(app).toMatchObject({ label: 'ntopng', layer: 'application', host: 't5610', description: 'Reached on the LAN at 192.168.4.74:3000, with no hostname.' });
+    expect(app?.metadata.hostname).toBeUndefined();
+    expect(edge(topo, 'runs', 'host:t5610', 'application:t5610/ntopng')).toBeDefined();
+    expect(edge(topo, 'contains', 'application:t5610/ntopng', 'container:t5610/ntopng')).toBeDefined();
+    expect(topo.edges.some(e => e.kind === 'proxies' && e.target === 'application:t5610/ntopng')).toBe(false);
   });
 
   it('takes container health from Docker and host status from metrics', () => {
     expect(topo.nodes.find(n => n.id === 'container:t5610/phone-home-maps-mcp-1')?.status).toBe('err');
     expect(topo.nodes.find(n => n.id === 'host:petit-cochon')?.status).toBe('offline');
-    expect(edge(topo, 'runs', 'host:t5610', 'container:t5610/kibana')).toBeDefined();
   });
 
   it('shows what each host reaches outside the homelab', () => {
@@ -173,5 +192,7 @@ describe('buildTopology', () => {
     expect(live.nodes.some(n => n.id === 'host:t5610')).toBe(true);
     expect(live.nodes.some(n => n.id === 'container:t5610/kibana')).toBe(true);
     expect(live.nodes.some(n => n.kind === 'application')).toBe(false);
+    // With no applications, every container hangs off its host
+    expect(edge(live, 'runs', 'host:t5610', 'container:t5610/kibana')).toBeDefined();
   });
 });

@@ -14,7 +14,7 @@ export interface TopologyInputs {
 }
 
 const containerId = (host: string, name: string) => `container:${host}/${name}`;
-const applicationId = (hostname: string) => `application:${hostname}`;
+const applicationId = (id: string) => `application:${id}`;
 const mbps = (v: number) => Math.round(v * 100) / 100;
 const fmtMbps = (v: number) => `${mbps(v)} Mbps`;
 const fmtBytes = (b: number) =>
@@ -46,6 +46,11 @@ export function buildTopology({ manifest, cluster, docker, peers, now = Date.now
     if (!ids.has(e.source) || !ids.has(e.target)) return;
     edges.push({ id: `${e.kind}:${e.source}->${e.target}`, ...e });
   };
+
+  // Applications hang off their host and their containers off them, so a
+  // container that belongs to an application isn't drawn on its host as well
+  const applications = manifest ? buildApplications({ manifest, cluster, docker }) : [];
+  const inApplication = new Set(applications.flatMap(a => a.containers.map(c => containerId(c.host, c.name))));
 
   // Internet and the UDM gateway
   const gw = cluster?.gateway;
@@ -128,7 +133,8 @@ export function buildTopology({ manifest, cluster, docker, peers, now = Date.now
         description: `${c.image}:${c.tag}`,
         metadata: { state: c.uptime, health: c.health, ...(c.ports.length ? { ports: c.ports.join(', ') } : {}) },
       });
-      addEdge({ source: hostId, target: containerId(server.id, c.name), kind: 'runs' });
+      const id = containerId(server.id, c.name);
+      if (!inApplication.has(id)) addEdge({ source: hostId, target: id, kind: 'runs' });
     }
 
     for (const p of peers[server.id] ?? []) {
@@ -180,16 +186,16 @@ export function buildTopology({ manifest, cluster, docker, peers, now = Date.now
       });
     }
 
-    // Applications: each hostname, proxied by Caddy or the tunnel's connector
-    // and served by its containers (or its host, outside Docker)
+    // Applications: each hostname, run on its host, proxied by Caddy or the
+    // tunnel's connector, and made of its containers (none, outside Docker)
     const caddy = containerFor(docker, manifest.caddy.host, 'caddy');
     const proxyOf = (hostname: string): string | null => {
       const t = manifest.tunnels.find(x => x.routes.some(r => r.hostname === hostname));
       if (t) return containerId(t.host, t.container);
       return caddy ? containerId(manifest.caddy.host, caddy.name) : null;
     };
-    for (const a of buildApplications({ manifest, cluster, docker })) {
-      const id = applicationId(a.hostname);
+    for (const a of applications) {
+      const id = applicationId(a.id);
       addNode({
         id,
         label: a.name,
@@ -197,18 +203,20 @@ export function buildTopology({ manifest, cluster, docker, peers, now = Date.now
         layer: 'application',
         status: a.status,
         ...(a.host ? { host: a.host } : {}),
-        description: `${a.hostname}, reached through ${ACCESS[a.access]}.`,
+        description: a.hostname
+          ? `${a.hostname}, reached through ${ACCESS[a.access]}.`
+          : `Reached on the LAN${a.upstream ? ` at ${a.upstream}` : ''}, with no hostname.`,
         metadata: {
-          hostname: a.hostname,
+          ...(a.hostname ? { hostname: a.hostname } : {}),
           'reached through': ACCESS[a.access],
           ...(a.upstream ? { upstream: a.upstream } : {}),
           containers: a.containers.length ? a.containers.map(c => c.name).join(', ') : 'not in Docker',
         },
       });
-      const proxy = proxyOf(a.hostname);
+      const proxy = a.hostname ? proxyOf(a.hostname) : null;
       if (proxy) addEdge({ source: proxy, target: id, kind: 'proxies', label: ACCESS[a.access] });
-      for (const c of a.containers) addEdge({ source: containerId(c.host, c.name), target: id, kind: 'serves' });
-      if (a.containers.length === 0 && a.host) addEdge({ source: `host:${a.host}`, target: id, kind: 'serves' });
+      if (a.host) addEdge({ source: `host:${a.host}`, target: id, kind: 'runs' });
+      for (const c of a.containers) addEdge({ source: id, target: containerId(c.host, c.name), kind: 'contains' });
     }
   }
 

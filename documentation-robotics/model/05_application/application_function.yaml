@@ -22,7 +22,7 @@ application.applicationfunction.build-topology:
   type: applicationfunction
   layer_id: application
   name: buildTopology
-  description: "Builds the topology model's nodes and edges on eight layers from the edge manifest and live data: containers on the hosts that run them, and the applications (buildApplications) proxied by Caddy or the tunnel connector and served by their containers or host."
+  description: "Builds the topology model's nodes and edges on eight layers from the edge manifest and live data: each host runs its applications (buildApplications), proxied by Caddy or the tunnel connector, and each application contains its containers; a container that belongs to no application is run straight off its host."
   source_reference:
     provenance: extracted
     locations:
@@ -328,7 +328,7 @@ application.applicationfunction.build-applications:
   type: applicationfunction
   layer_id: application
   name: buildApplications
-  description: Builds the applications from the edge manifest's hostnames, resolving each to its host and serving container; a Compose project that serves only that application adds its other containers. Health is the serving container's, else the host's.
+  description: "Builds the applications from the edge manifest: every hostname (Caddy vhosts, tunnel routes) and every declared application, merged by service, resolving each to its host and serving container; a declared application no hostname reaches is reached on the LAN at its host's address. A Compose project that serves only that application contributes its other containers too."
   source_reference:
     provenance: extracted
     locations:

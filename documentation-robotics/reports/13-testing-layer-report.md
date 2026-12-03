@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 209   |
+| Elements                  | 211   |
 | Intra-Layer Relationships | 0     |
-| Inter-Layer Relationships | 208   |
+| Inter-Layer Relationships | 210   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 208   |
+| Outbound Relationships    | 210   |
 
 **Cross-Layer References**:
 
@@ -39,12 +39,14 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.build-applications-has-no-applications-without-a-manifest`                                                   | `testcasesketch` | 0             |
 | `testing.testcasesketch.build-applications-lists-every-hostname-once-by-name`                                                        | `testcasesketch` | 0             |
 | `testing.testcasesketch.build-applications-maps-an-application-to-its-serving-container-and-alone-in-its-project-its-e11fae92`       | `testcasesketch` | 0             |
+| `testing.testcasesketch.build-applications-reaches-a-declared-application-without-a-hostname-on-the-lan-with-its-compose-ce6515b1`   | `testcasesketch` | 0             |
 | `testing.testcasesketch.build-applications-says-how-each-is-reached`                                                                 | `testcasesketch` | 0             |
 | `testing.testcasesketch.build-topology-carries-the-wan-from-the-internet-to-the-gateway-with-its-throughput`                         | `testcasesketch` | 0             |
 | `testing.testcasesketch.build-topology-draws-each-host-nic-off-the-gateway-and-the-tailnet-interface-off-tailscale`                  | `testcasesketch` | 0             |
 | `testing.testcasesketch.build-topology-puts-each-application-on-its-own-lane-proxied-by-caddy-and-served-by-its-containers-e986dd90` | `testcasesketch` | 0             |
 | `testing.testcasesketch.build-topology-puts-every-node-on-a-layer-and-every-edge-between-known-nodes`                                | `testcasesketch` | 0             |
 | `testing.testcasesketch.build-topology-routes-the-cloudflare-tunnel-through-its-connector-to-the-mcp-servers`                        | `testcasesketch` | 0             |
+| `testing.testcasesketch.build-topology-runs-a-lan-only-application-on-its-host-with-no-proxy-in-front`                               | `testcasesketch` | 0             |
 | `testing.testcasesketch.build-topology-shows-what-each-host-reaches-outside-the-homelab`                                             | `testcasesketch` | 0             |
 | `testing.testcasesketch.build-topology-still-draws-the-live-parts-without-a-manifest`                                                | `testcasesketch` | 0             |
 | `testing.testcasesketch.build-topology-takes-app-health-from-docker-and-host-status-from-metrics`                                    | `testcasesketch` | 0             |
@@ -277,12 +279,14 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.build-applications-has-no-applications-without-a-manifest`                                                   | `application.applicationfunction.build-applications`     | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.build-applications-lists-every-hostname-once-by-name`                                                        | `application.applicationfunction.build-applications`     | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.build-applications-maps-an-application-to-its-serving-container-and-alone-in-its-project-its-e11fae92`       | `application.applicationfunction.build-applications`     | `application` | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.build-applications-reaches-a-declared-application-without-a-hostname-on-the-lan-with-its-compose-ce6515b1`   | `application.applicationfunction.build-applications`     | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.build-applications-says-how-each-is-reached`                                                                 | `application.applicationfunction.build-applications`     | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.build-topology-carries-the-wan-from-the-internet-to-the-gateway-with-its-throughput`                         | `application.applicationfunction.build-topology`         | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.build-topology-draws-each-host-nic-off-the-gateway-and-the-tailnet-interface-off-tailscale`                  | `application.applicationfunction.build-topology`         | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.build-topology-puts-each-application-on-its-own-lane-proxied-by-caddy-and-served-by-its-containers-e986dd90` | `application.applicationfunction.build-topology`         | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.build-topology-puts-every-node-on-a-layer-and-every-edge-between-known-nodes`                                | `application.applicationfunction.build-topology`         | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.build-topology-routes-the-cloudflare-tunnel-through-its-connector-to-the-mcp-servers`                        | `application.applicationfunction.build-topology`         | `application` | `tests`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.build-topology-runs-a-lan-only-application-on-its-host-with-no-proxy-in-front`                               | `application.applicationfunction.build-topology`         | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.build-topology-shows-what-each-host-reaches-outside-the-homelab`                                             | `application.applicationfunction.build-topology`         | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.build-topology-still-draws-the-live-parts-without-a-manifest`                                                | `application.applicationfunction.build-topology`         | `application` | `tests`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`  | `testing.testcasesketch.build-topology-takes-app-health-from-docker-and-host-status-from-metrics`                                    | `application.applicationfunction.build-topology`         | `application` | `tests`   | many-to-many | medium   |
@@ -570,13 +574,13 @@ Without the edge manifest the list is empty.
 | ----------- | ---------------------------------------------------- | --------- | --------- |
 | inter-layer | `application.applicationfunction.build-applications` | `tests`   | outbound  |
 
-### buildApplications &gt; lists every hostname once, by name {#buildapplications-lists-every-hostname-once-by-name}
+### buildApplications &gt; lists every hostname and declared application once, by name {#buildapplications-lists-every-hostname-and-declared-application-once-by-name}
 
 **ID**: `testing.testcasesketch.build-applications-lists-every-hostname-once-by-name`
 
 **Type**: `testcasesketch`
 
-Caddy virtual hosts and tunnel routes become one application per hostname, sorted by name.
+Caddy virtual hosts, tunnel routes and declared applications become one application each, sorted by name; a declared application reached at a hostname (kibana) stays one entry, keyed by its hostname.
 
 #### Attributes
 
@@ -597,6 +601,26 @@ Caddy virtual hosts and tunnel routes become one application per hostname, sorte
 **Type**: `testcasesketch`
 
 kibana brings elasticsearch from its project; phone-home's routes each show only their own MCP server; an unhealthy server makes the application err.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                      | Predicate | Direction |
+| ----------- | ---------------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationfunction.build-applications` | `tests`   | outbound  |
+
+### buildApplications &gt; reaches a declared application without a hostname on the LAN, with its Compose project {#buildapplications-reaches-a-declared-application-without-a-hostname-on-the-lan-with-its-compose-project}
+
+**ID**: `testing.testcasesketch.build-applications-reaches-a-declared-application-without-a-hostname-on-the-lan-with-its-compose-ce6515b1`
+
+**Type**: `testcasesketch`
+
+infisical, declared with no hostname, is reached on the LAN at hp7052's address and port, with its db and redis containers.
 
 #### Attributes
 
@@ -666,13 +690,13 @@ Tailnet and LAN virtual hosts and Cloudflare routes carry their access, host and
 | ----------- | ------------------------------------------------ | --------- | --------- |
 | inter-layer | `application.applicationfunction.build-topology` | `tests`   | outbound  |
 
-### buildTopology &gt; puts each application on its own lane, proxied by Caddy and served by its containers or host {#buildtopology-puts-each-application-on-its-own-lane-proxied-by-caddy-and-served-by-its-containers-or-host}
+### buildTopology &gt; runs each application on its host, proxied by Caddy, with its containers under it {#buildtopology-runs-each-application-on-its-host-proxied-by-caddy-with-its-containers-under-it}
 
 **ID**: `testing.testcasesketch.build-topology-puts-each-application-on-its-own-lane-proxied-by-caddy-and-served-by-its-containers-e986dd90`
 
 **Type**: `testcasesketch`
 
-kibana is an application node proxied by caddy-caddy-1 over the tailnet and served by its container; context-helpers is served by its host and proxied as LAN; matrix has nothing serving it.
+kibana and dashboard run on their hosts and contain their containers, which no longer hang off the host; context-helpers runs on its host with no containers and is proxied as LAN; matrix has nothing running it.
 
 #### Attributes
 
@@ -709,6 +733,26 @@ kibana is an application node proxied by caddy-caddy-1 over the tailnet and serv
 **ID**: `testing.testcasesketch.build-topology-routes-the-cloudflare-tunnel-through-its-connector-to-the-mcp-servers`
 
 **Type**: `testcasesketch`
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                  | Predicate | Direction |
+| ----------- | ------------------------------------------------ | --------- | --------- |
+| inter-layer | `application.applicationfunction.build-topology` | `tests`   | outbound  |
+
+### buildTopology &gt; runs a LAN-only application on its host, with no proxy in front {#buildtopology-runs-a-lan-only-application-on-its-host-with-no-proxy-in-front}
+
+**ID**: `testing.testcasesketch.build-topology-runs-a-lan-only-application-on-its-host-with-no-proxy-in-front`
+
+**Type**: `testcasesketch`
+
+ntopng, declared with no hostname, runs on t5610 and contains its container, and nothing proxies it.
 
 #### Attributes
 
@@ -4264,4 +4308,4 @@ Given clients on two networks, one wired and one Wi-Fi, the graph has the UDM, o
 
 ---
 
-Generated: 2026-12-02T15:57:12.035Z | Model Version: 0.1.0
+Generated: 2026-12-03T15:06:30.126Z | Model Version: 0.1.0

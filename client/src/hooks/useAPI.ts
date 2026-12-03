@@ -104,7 +104,7 @@ export function useDocker() {
   });
 }
 
-// Applications: the hostnames in the edge manifest and what serves them
+// Applications: the edge manifest's declared applications and hostnames, and what runs them
 export function useApplications() {
   return useQuery({
     queryKey: ['applications'],

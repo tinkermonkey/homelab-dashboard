@@ -128,17 +128,17 @@ flowchart TB
 
 **Type**: `operation`
 
-The applications: hostnames from the edge manifest with how each is reached, its host, containers and health.
+The applications: the edge manifest's declared applications and hostnames, with how each is reached, its host, containers and health.
 
 #### Attributes
 
-| Name        | Value                                   |
-| ----------- | --------------------------------------- |
-| http_method | GET                                     |
-| http_path   | /api/applications                       |
-| operationId | getApplications                         |
-| summary     | The applications reached at a hostname. |
-| tags        | dashboard                               |
+| Name        | Value                                                   |
+| ----------- | ------------------------------------------------------- |
+| http_method | GET                                                     |
+| http_path   | /api/applications                                       |
+| operationId | getApplications                                         |
+| summary     | The homelab's applications, with or without a hostname. |
+| tags        | dashboard                                               |
 
 #### Relationships
 
@@ -379,4 +379,4 @@ Liveness check.
 
 ---
 
-Generated: 2026-12-02T11:29:10.627Z | Model Version: 0.1.0
+Generated: 2026-12-03T15:06:30.126Z | Model Version: 0.1.0

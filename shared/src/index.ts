@@ -158,9 +158,9 @@ export interface DOCKER_DATA {
 // the tailnet) joined with live data (UDM, Metricbeat, Docker, ElastiFlow).
 
 // The layers traffic crosses, outside in. Every node sits on one.
-export type TopologyLayer = 'internet' | 'edge' | 'gateway' | 'interface' | 'host' | 'container' | 'application' | 'external';
+export type TopologyLayer = 'internet' | 'edge' | 'gateway' | 'interface' | 'host' | 'application' | 'container' | 'external';
 
-export const TOPOLOGY_LAYERS: TopologyLayer[] = ['internet', 'edge', 'gateway', 'interface', 'host', 'container', 'application', 'external'];
+export const TOPOLOGY_LAYERS: TopologyLayer[] = ['internet', 'edge', 'gateway', 'interface', 'host', 'application', 'container', 'external'];
 
 export type TopologyStatus = 'ok' | 'warn' | 'err' | 'offline' | 'unknown';
 
@@ -181,18 +181,19 @@ export interface TopologyEdge {
   target: string;
   // wan: internet ↔ gateway; tunnel: Cloudflare → its connector; tailnet:
   // Tailscale → a host; link: gateway → a host NIC; attach: interface → host;
-  // runs: host → container; proxies: Caddy or the tunnel connector → an
-  // application; serves: a container (or a host, outside Docker) → an
-  // application; traffic: a host → an external network it talks to
-  kind: 'wan' | 'tunnel' | 'tailnet' | 'link' | 'attach' | 'runs' | 'proxies' | 'serves' | 'traffic';
+  // runs: host → an application, or a container that belongs to none;
+  // proxies: Caddy or the tunnel connector → an application; contains: an
+  // application → its containers; traffic: a host → an external network
+  kind: 'wan' | 'tunnel' | 'tailnet' | 'link' | 'attach' | 'runs' | 'proxies' | 'contains' | 'traffic';
   label?: string;
   mbps?: number; // current throughput, both directions
   bytes?: number; // volume over the last 24 h (traffic edges)
 }
 
-// An application is a service reached at a hostname: a Caddy virtual host or
-// a Cloudflare tunnel route from the edge manifest, with the containers
-// behind it (/api/applications).
+// An application is a service people use: one the edge manifest declares, or
+// one reached at a hostname (a Caddy virtual host or a Cloudflare tunnel
+// route). A hostname is optional: a LAN-only application has none. Each comes
+// with the containers behind it (/api/applications).
 export type ApplicationAccess = 'cloudflare' | 'tailscale' | 'lan';
 
 export interface ApplicationContainer {
@@ -202,11 +203,12 @@ export interface ApplicationContainer {
 }
 
 export interface Application {
-  hostname: string; // e.g. dashboard.austinsand.com
-  name: string; // the hostname's first label, e.g. dashboard
-  access: ApplicationAccess; // Cloudflare tunnel, or Caddy on the tailnet or the LAN
-  host: string | null; // the host serving it, when the manifest says
-  upstream: string | null; // where Caddy or the tunnel forwards, e.g. 192.168.0.72:8080
+  id: string; // its hostname, or host/name for one without
+  hostname: string | null; // e.g. dashboard.austinsand.com; null when reached at its address only
+  name: string; // the hostname's first label (dashboard), else the service's name (infisical)
+  access: ApplicationAccess; // Cloudflare tunnel, Caddy on the tailnet, or the LAN (through Caddy or directly)
+  host: string | null; // the host running it, when the manifest says
+  upstream: string | null; // where Caddy or the tunnel forwards, or its LAN address, e.g. 192.168.0.72:8080
   status: TopologyStatus; // the serving container's health, else its host's
   containers: ApplicationContainer[]; // the serving container first, then its Compose neighbours
 }

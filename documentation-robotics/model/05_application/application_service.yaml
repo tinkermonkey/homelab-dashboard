@@ -103,7 +103,7 @@ application.applicationservice.applications-service:
   type: applicationservice
   layer_id: application
   name: Applications service
-  description: What people reach at a hostname, with the host and containers that serve it and their health.
+  description: The applications people use, declared in the edge manifest or reached at a hostname (LAN-only ones at their host's address), with the host and containers that run each and their health.
   attributes:
     serviceType: synchronous
   source_reference:

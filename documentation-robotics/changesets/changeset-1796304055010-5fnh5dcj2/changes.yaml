@@ -1,0 +1,639 @@
+- type: update
+  elementId: application.applicationfunction.build-topology
+  layerName: application
+  before:
+    id: d6384996-1883-48ae-ba51-595954587edc
+    path: application.applicationfunction.build-topology
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: buildTopology
+    description: "Builds the topology model's nodes and edges on eight layers from the edge manifest and live data: containers on the hosts that run them, and the applications (buildApplications) proxied by Caddy or the tunnel connector and served by their containers or host."
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/topology.ts
+          symbol: buildTopology
+    metadata: &a2
+      created_at: 2026-12-01T18:43:24.060Z
+      updated_at: 2026-12-01T18:43:24.060Z
+      version: 1
+  after:
+    id: d6384996-1883-48ae-ba51-595954587edc
+    path: application.applicationfunction.build-topology
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: buildTopology
+    description: "Builds the topology model's nodes and edges on eight layers from the edge manifest and live data: each host runs its applications (buildApplications), proxied by Caddy or the tunnel connector, and each application contains its containers; a container that belongs to no application is run straight off its host."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-03T13:21:00.666Z
+  sequenceNumber: 0
+- type: update
+  elementId: data-model.objectschema.topology-node
+  layerName: data-model
+  before:
+    id: 5d557376-6a54-4ca8-b0d9-1269ca439bef
+    path: data-model.objectschema.topology-node
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: TopologyNode
+    description: "A node on one of the eight layers: internet, edge, gateway, interface, host, container, application, external."
+    attributes: &a3
+      type: object
+    source_reference: &a4
+      provenance: extracted
+      locations:
+        - file: shared/src/index.ts
+          symbol: TopologyNode
+    metadata: &a5
+      created_at: 2026-12-01T18:43:24.061Z
+      updated_at: 2026-12-01T18:43:24.061Z
+      version: 1
+  after:
+    id: 5d557376-6a54-4ca8-b0d9-1269ca439bef
+    path: data-model.objectschema.topology-node
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: TopologyNode
+    description: "A node on one of the eight layers: internet, edge, gateway, interface, host, application, container, external."
+    attributes: *a3
+    source_reference: *a4
+    metadata: *a5
+  timestamp: 2026-12-03T13:21:00.673Z
+  sequenceNumber: 1
+- type: update
+  elementId: data-model.objectschema.topology-edge
+  layerName: data-model
+  before:
+    id: 639ede48-430e-4d40-a1e6-b2552397237f
+    path: data-model.objectschema.topology-edge
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: TopologyEdge
+    description: A wan, tunnel, tailnet, link, attach, runs, proxies, serves or traffic edge.
+    attributes: &a6
+      type: object
+    source_reference: &a7
+      provenance: extracted
+      locations:
+        - file: shared/src/index.ts
+          symbol: TopologyEdge
+    metadata: &a8
+      created_at: 2026-12-01T18:43:24.061Z
+      updated_at: 2026-12-01T18:43:24.061Z
+      version: 1
+  after:
+    id: 639ede48-430e-4d40-a1e6-b2552397237f
+    path: data-model.objectschema.topology-edge
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: TopologyEdge
+    description: A wan, tunnel, tailnet, link, attach, runs (host to an application, or to a container in none), proxies, contains (application to its containers) or traffic edge.
+    attributes: *a6
+    source_reference: *a7
+    metadata: *a8
+  timestamp: 2026-12-03T13:21:00.678Z
+  sequenceNumber: 2
+- type: update
+  elementId: ux.view.topology-view
+  layerName: ux
+  before:
+    id: af9f6be6-f04e-482d-b7df-4221a8ceae7e
+    path: ux.view.topology-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Topology view
+    description: Layer-lanes graph from the internet through the edge, gateway, interfaces and hosts to the containers they run, the applications those containers serve, and what hosts reach. Clicking a node selects it and fills the inspector.
+    attributes: &a9
+      type: page
+    source_reference: &a10
+      provenance: extracted
+      locations:
+        - file: client/src/components/topology/TopologyView.tsx
+          symbol: TopologyView
+    metadata: &a11
+      created_at: 2026-12-01T18:43:24.059Z
+      updated_at: 2026-12-01T18:43:24.059Z
+      version: 1
+  after:
+    id: af9f6be6-f04e-482d-b7df-4221a8ceae7e
+    path: ux.view.topology-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Topology view
+    description: Layer-lanes graph from the internet through the edge, gateway, interfaces and hosts to the applications they run, the containers each application is made of (and those in none), and what hosts reach. Clicking a node selects it and fills the inspector.
+    attributes: *a9
+    source_reference: *a10
+    metadata: *a11
+  timestamp: 2026-12-03T13:21:00.687Z
+  sequenceNumber: 3
+- type: update
+  elementId: testing.testcasesketch.build-topology-puts-each-application-on-its-own-lane-proxied-by-caddy-and-served-by-its-containers-e986dd90
+  layerName: testing
+  before:
+    id: dbff2560-cde0-4d23-b487-6ed5fabe1549
+    path: testing.testcasesketch.build-topology-puts-each-application-on-its-own-lane-proxied-by-caddy-and-served-by-its-containers-e986dd90
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: buildTopology > puts each application on its own lane, proxied by Caddy and served by its containers or host
+    description: kibana is an application node proxied by caddy-caddy-1 over the tailnet and served by its container; context-helpers is served by its host and proxied as LAN; matrix has nothing serving it.
+    attributes: &a12
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/topology.test.ts
+          symbol: buildTopology > puts each application on its own lane, proxied by Caddy and served by its containers or host
+    metadata: &a13
+      created_at: 2026-12-02T15:57:01.974Z
+      updated_at: 2026-12-02T15:57:01.974Z
+      version: 1
+  after:
+    id: dbff2560-cde0-4d23-b487-6ed5fabe1549
+    path: testing.testcasesketch.build-topology-puts-each-application-on-its-own-lane-proxied-by-caddy-and-served-by-its-containers-e986dd90
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: buildTopology > runs each application on its host, proxied by Caddy, with its containers under it
+    description: kibana and dashboard run on their hosts and contain their containers, which no longer hang off the host; context-helpers runs on its host with no containers and is proxied as LAN; matrix has nothing running it.
+    attributes: *a12
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/topology.test.ts
+          symbol: buildTopology > runs each application on its host, proxied by Caddy, with its containers under it
+    metadata: *a13
+  timestamp: 2026-12-03T13:21:00.696Z
+  sequenceNumber: 4
+- type: update
+  elementId: data-model.objectschema.application
+  layerName: data-model
+  before:
+    id: 5e807c40-9615-4af5-bcd3-87fa2ed5308c
+    path: data-model.objectschema.application
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Application
+    description: "A service reached at a hostname: how it is reached (Cloudflare tunnel, tailnet, LAN), its host and upstream, the containers behind it and its health."
+    attributes: &a14
+      type: object
+    source_reference: &a15
+      provenance: extracted
+      locations:
+        - file: shared/src/index.ts
+          symbol: Application
+    metadata: &a16
+      created_at: 2026-12-02T11:27:56.474Z
+      updated_at: 2026-12-02T11:27:56.474Z
+      version: 1
+  after:
+    id: 5e807c40-9615-4af5-bcd3-87fa2ed5308c
+    path: data-model.objectschema.application
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Application
+    description: "A service people use, defined by need, not by having a hostname: its id, its hostname if it has one, how it is reached (Cloudflare tunnel, tailnet, LAN), its host and upstream or LAN address, the containers behind it and its health."
+    attributes: *a14
+    source_reference: *a15
+    metadata: *a16
+  timestamp: 2026-12-03T13:27:22.354Z
+  sequenceNumber: 5
+- type: update
+  elementId: product.feature.applications-page
+  layerName: product
+  before:
+    id: 6159e306-b0ed-468a-b408-b01d1413d708
+    path: product.feature.applications-page
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Applications page
+    description: "Applications as people reach them: one row per hostname with how it is reached, the host and containers that serve it, and their health (#104)."
+    attributes: &a17
+      priority: high
+      status: delivered
+    metadata: &a18
+      created_at: 2026-12-01T18:43:24.059Z
+      updated_at: 2026-12-01T18:43:24.059Z
+      version: 1
+  after:
+    id: 6159e306-b0ed-468a-b408-b01d1413d708
+    path: product.feature.applications-page
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Applications page
+    description: "The homelab's applications: the services it declares as applications and every hostname it serves, LAN-only ones included, with how each is reached, the host and containers that run it, and their health (#104)."
+    attributes: *a17
+    metadata: *a18
+  timestamp: 2026-12-03T13:27:22.374Z
+  sequenceNumber: 6
+- type: update
+  elementId: api.operation.get-api-applications
+  layerName: api
+  before:
+    id: c7c23a3a-2e68-4e5d-a6e4-01698ebd182e
+    path: api.operation.get-api-applications
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: GET /api/applications
+    description: "The applications: hostnames from the edge manifest with how each is reached, its host, containers and health."
+    attributes: &a19
+      operationId: getApplications
+      summary: The applications reached at a hostname.
+      tags: dashboard
+      http_method: GET
+      http_path: /api/applications
+    source_reference: &a20
+      provenance: extracted
+      locations:
+        - file: server/src/index.ts
+          symbol: registerRoutes
+    metadata: &a21
+      created_at: 2026-12-02T11:28:01.061Z
+      updated_at: 2026-12-02T11:28:01.061Z
+      version: 1
+  after:
+    id: c7c23a3a-2e68-4e5d-a6e4-01698ebd182e
+    path: api.operation.get-api-applications
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: GET /api/applications
+    description: "The applications: the edge manifest's declared applications and hostnames, with how each is reached, its host, containers and health."
+    attributes: *a19
+    source_reference: *a20
+    metadata: *a21
+  timestamp: 2026-12-03T13:27:22.390Z
+  sequenceNumber: 7
+- type: update
+  elementId: ux.subview.applications-panel
+  layerName: ux
+  before:
+    id: 1f7a6f39-d896-4b32-9c3b-e811428c7963
+    path: ux.subview.applications-panel
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: ApplicationsPanel
+    description: "Applications as hostnames: how each is reached (tabs), host, containers and health."
+    source_reference: &a22
+      provenance: extracted
+      locations:
+        - file: client/src/components/applications/ApplicationsPanel.tsx
+          symbol: ApplicationsPanel
+    metadata: &a23
+      created_at: 2026-12-02T11:28:01.631Z
+      updated_at: 2026-12-02T11:28:01.631Z
+      version: 1
+  after:
+    id: 1f7a6f39-d896-4b32-9c3b-e811428c7963
+    path: ux.subview.applications-panel
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: ApplicationsPanel
+    description: "One row per application: its hostname or LAN address, how it is reached (tabs), host, containers and health."
+    source_reference: *a22
+    metadata: *a23
+  timestamp: 2026-12-03T13:27:22.407Z
+  sequenceNumber: 8
+- type: update
+  elementId: ux.view.applications-view
+  layerName: ux
+  before:
+    id: f2390603-425b-45d4-a48e-55b9c8673bd4
+    path: ux.view.applications-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Applications view
+    description: "The applications people reach at a hostname: how each is reached, the host and containers that serve it, and their health."
+    attributes: &a24
+      type: page
+    source_reference: &a25
+      provenance: extracted
+      locations:
+        - file: client/src/components/applications/ApplicationsView.tsx
+          symbol: ApplicationsView
+    metadata: &a26
+      created_at: 2026-12-01T18:43:24.059Z
+      updated_at: 2026-12-01T18:43:24.059Z
+      version: 1
+  after:
+    id: f2390603-425b-45d4-a48e-55b9c8673bd4
+    path: ux.view.applications-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Applications view
+    description: "The homelab's applications, with or without a hostname: how each is reached, the host and containers that run it, and their health."
+    attributes: *a24
+    source_reference: *a25
+    metadata: *a26
+  timestamp: 2026-12-03T13:27:22.420Z
+  sequenceNumber: 9
+- type: update
+  elementId: application.applicationfunction.build-applications
+  layerName: application
+  before:
+    id: b9a1c9dc-d8fe-410e-ac68-f8852c8c5a87
+    path: application.applicationfunction.build-applications
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: buildApplications
+    description: Builds the applications from the edge manifest's hostnames, resolving each to its host and serving container; a Compose project that serves only that application adds its other containers. Health is the serving container's, else the host's.
+    source_reference: &a27
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/applications.ts
+          symbol: buildApplications
+    metadata: &a28
+      created_at: 2026-12-02T11:27:58.788Z
+      updated_at: 2026-12-02T11:27:58.788Z
+      version: 1
+  after:
+    id: b9a1c9dc-d8fe-410e-ac68-f8852c8c5a87
+    path: application.applicationfunction.build-applications
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: buildApplications
+    description: "Builds the applications from the edge manifest: every hostname (Caddy vhosts, tunnel routes) and every declared application, merged by service, resolving each to its host and serving container; a declared application no hostname reaches is reached on the LAN at its host's address. A Compose project that serves only that application contributes its other containers too."
+    source_reference: *a27
+    metadata: *a28
+  timestamp: 2026-12-03T13:27:22.437Z
+  sequenceNumber: 10
+- type: update
+  elementId: data-model.objectschema.edge-manifest
+  layerName: data-model
+  before:
+    id: 5d6ce50a-6b4c-4824-9c36-e6568a64d633
+    path: data-model.objectschema.edge-manifest
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: EdgeManifest
+    description: "The edge manifest Ansible writes: hosts, services, Caddy vhosts, tunnels, tailnet."
+    attributes: &a29
+      type: object
+    source_reference: &a30
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/services.ts
+          symbol: EdgeManifest
+    metadata: &a31
+      created_at: 2026-12-01T18:43:24.061Z
+      updated_at: 2026-12-02T23:20:00.000Z
+      version: 2
+  after:
+    id: 5d6ce50a-6b4c-4824-9c36-e6568a64d633
+    path: data-model.objectschema.edge-manifest
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: EdgeManifest
+    description: "The edge manifest Ansible writes: hosts, services, declared applications (with or without a hostname), Caddy vhosts, tunnels, tailnet."
+    attributes: *a29
+    source_reference: *a30
+    metadata: *a31
+  timestamp: 2026-12-03T13:27:22.456Z
+  sequenceNumber: 11
+- type: update
+  elementId: testing.testcasesketch.build-applications-lists-every-hostname-once-by-name
+  layerName: testing
+  before:
+    id: d5315348-4238-4e11-94c2-3b44bb81bdd8
+    path: testing.testcasesketch.build-applications-lists-every-hostname-once-by-name
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: buildApplications > lists every hostname once, by name
+    description: Caddy virtual hosts and tunnel routes become one application per hostname, sorted by name.
+    attributes: &a32
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/applications.test.ts
+          symbol: buildApplications > lists every hostname once, by name
+    metadata: &a33
+      created_at: 2026-12-02T11:28:42.144Z
+      updated_at: 2026-12-02T11:28:42.144Z
+      version: 1
+  after:
+    id: d5315348-4238-4e11-94c2-3b44bb81bdd8
+    path: testing.testcasesketch.build-applications-lists-every-hostname-once-by-name
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: buildApplications > lists every hostname and declared application once, by name
+    description: Caddy virtual hosts and tunnel routes become one application per hostname, sorted by name.
+    attributes: *a32
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/applications.test.ts
+          symbol: buildApplications > lists every hostname and declared application once, by name
+    metadata: *a33
+  timestamp: 2026-12-03T13:27:22.475Z
+  sequenceNumber: 12
+- type: add
+  elementId: testing.testcasesketch.build-applications-reaches-a-declared-application-without-a-hostname-on-the-lan-with-its-compose-ce6515b1
+  layerName: testing
+  after:
+    id: 1c2701c5-39a4-4445-b61d-3e6e96d3d95f
+    path: testing.testcasesketch.build-applications-reaches-a-declared-application-without-a-hostname-on-the-lan-with-its-compose-ce6515b1
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: buildApplications > reaches a declared application without a hostname on the LAN, with its Compose project
+    description: infisical, declared with no hostname, is reached on the LAN at hp7052's address and port, with its db and redis containers.
+    attributes:
+      status: automated
+    source_reference:
+      provenance: manual
+      locations:
+        - file: server/src/transformers/applications.test.ts
+          symbol: buildApplications > reaches a declared application without a hostname on the LAN, with its Compose project
+    metadata:
+      created_at: 2026-12-03T13:27:22.595Z
+      updated_at: 2026-12-03T13:27:22.595Z
+      version: 1
+  timestamp: 2026-12-03T13:27:22.609Z
+  sequenceNumber: 13
+- type: add
+  elementId: testing.testcasesketch.build-topology-runs-a-lan-only-application-on-its-host-with-no-proxy-in-front
+  layerName: testing
+  after:
+    id: 66df8dd1-3e92-449f-a65f-4bb2c44708a3
+    path: testing.testcasesketch.build-topology-runs-a-lan-only-application-on-its-host-with-no-proxy-in-front
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: buildTopology > runs a LAN-only application on its host, with no proxy in front
+    description: ntopng, declared with no hostname, runs on t5610 and contains its container, and nothing proxies it.
+    attributes:
+      status: automated
+    source_reference:
+      provenance: manual
+      locations:
+        - file: server/src/transformers/topology.test.ts
+          symbol: buildTopology > runs a LAN-only application on its host, with no proxy in front
+    metadata:
+      created_at: 2026-12-03T13:27:22.595Z
+      updated_at: 2026-12-03T13:27:22.595Z
+      version: 1
+  timestamp: 2026-12-03T13:27:22.609Z
+  sequenceNumber: 14
+- type: relationship-add
+  elementId: testing.testcasesketch.build-applications-reaches-a-declared-application-without-a-hostname-on-the-lan-with-its-compose-ce6515b1::tests::application.applicationfunction.build-applications
+  layerName: testing
+  after:
+    source: testing.testcasesketch.build-applications-reaches-a-declared-application-without-a-hostname-on-the-lan-with-its-compose-ce6515b1
+    target: application.applicationfunction.build-applications
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T13:27:22.609Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: testing.testcasesketch.build-topology-runs-a-lan-only-application-on-its-host-with-no-proxy-in-front::tests::application.applicationfunction.build-topology
+  layerName: testing
+  after:
+    source: testing.testcasesketch.build-topology-runs-a-lan-only-application-on-its-host-with-no-proxy-in-front
+    target: application.applicationfunction.build-topology
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T13:27:22.609Z
+  sequenceNumber: 16
+- type: update
+  elementId: api.operation.get-api-applications
+  layerName: api
+  before:
+    id: c7c23a3a-2e68-4e5d-a6e4-01698ebd182e
+    path: api.operation.get-api-applications
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: GET /api/applications
+    description: "The applications: the edge manifest's declared applications and hostnames, with how each is reached, its host, containers and health."
+    attributes:
+      operationId: getApplications
+      summary: The applications reached at a hostname.
+      tags: dashboard
+      http_method: GET
+      http_path: /api/applications
+    source_reference: &a34
+      provenance: extracted
+      locations:
+        - file: server/src/index.ts
+          symbol: registerRoutes
+    metadata: &a35
+      created_at: 2026-12-02T11:28:01.061Z
+      updated_at: 2026-12-02T11:28:01.061Z
+      version: 1
+  after:
+    id: c7c23a3a-2e68-4e5d-a6e4-01698ebd182e
+    path: api.operation.get-api-applications
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: GET /api/applications
+    description: "The applications: the edge manifest's declared applications and hostnames, with how each is reached, its host, containers and health."
+    attributes:
+      operationId: getApplications
+      summary: The homelab's applications, with or without a hostname.
+      tags: dashboard
+      http_method: GET
+      http_path: /api/applications
+    source_reference: *a34
+    metadata: *a35
+  timestamp: 2026-12-03T14:55:50.364Z
+  sequenceNumber: 17
+- type: update
+  elementId: application.applicationservice.applications-service
+  layerName: application
+  before:
+    id: b9f9791b-dd5c-473b-9de5-04ebc233d00f
+    path: application.applicationservice.applications-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Applications service
+    description: What people reach at a hostname, with the host and containers that serve it and their health.
+    attributes: &a36
+      serviceType: synchronous
+    source_reference: &a37
+      provenance: manual
+      locations:
+        - file: server/src/transformers/applications.ts
+          symbol: buildApplications
+    metadata: &a38
+      created_at: 2026-12-02T11:27:59.347Z
+      updated_at: 2026-12-02T11:27:59.347Z
+      version: 1
+  after:
+    id: b9f9791b-dd5c-473b-9de5-04ebc233d00f
+    path: application.applicationservice.applications-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Applications service
+    description: The applications people use, declared in the edge manifest or reached at a hostname (LAN-only ones at their host's address), with the host and containers that run each and their health.
+    attributes: *a36
+    source_reference: *a37
+    metadata: *a38
+  timestamp: 2026-12-03T14:55:50.393Z
+  sequenceNumber: 18
+- type: update
+  elementId: testing.testcasesketch.build-applications-lists-every-hostname-once-by-name
+  layerName: testing
+  before:
+    id: d5315348-4238-4e11-94c2-3b44bb81bdd8
+    path: testing.testcasesketch.build-applications-lists-every-hostname-once-by-name
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: buildApplications > lists every hostname and declared application once, by name
+    description: Caddy virtual hosts and tunnel routes become one application per hostname, sorted by name.
+    attributes: &a39
+      status: automated
+    source_reference: &a40
+      provenance: extracted
+      locations:
+        - file: server/src/transformers/applications.test.ts
+          symbol: buildApplications > lists every hostname and declared application once, by name
+    metadata: &a41
+      created_at: 2026-12-02T11:28:42.144Z
+      updated_at: 2026-12-02T11:28:42.144Z
+      version: 1
+  after:
+    id: d5315348-4238-4e11-94c2-3b44bb81bdd8
+    path: testing.testcasesketch.build-applications-lists-every-hostname-once-by-name
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: buildApplications > lists every hostname and declared application once, by name
+    description: Caddy virtual hosts, tunnel routes and declared applications become one application each, sorted by name; a declared application reached at a hostname (kibana) stays one entry, keyed by its hostname.
+    attributes: *a39
+    source_reference: *a40
+    metadata: *a41
+  timestamp: 2026-12-03T14:55:50.464Z
+  sequenceNumber: 19

@@ -3615,15 +3615,15 @@ testing.testcasesketch.build-applications-lists-every-hostname-once-by-name:
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: buildApplications > lists every hostname once, by name
-  description: Caddy virtual hosts and tunnel routes become one application per hostname, sorted by name.
+  name: buildApplications > lists every hostname and declared application once, by name
+  description: Caddy virtual hosts, tunnel routes and declared applications become one application each, sorted by name; a declared application reached at a hostname (kibana) stays one entry, keyed by its hostname.
   attributes:
     status: automated
   source_reference:
     provenance: extracted
     locations:
       - file: server/src/transformers/applications.test.ts
-        symbol: buildApplications > lists every hostname once, by name
+        symbol: buildApplications > lists every hostname and declared application once, by name
   metadata:
     created_at: 2026-12-02T11:28:42.144Z
     updated_at: 2026-12-02T11:28:42.144Z
@@ -3767,16 +3767,54 @@ testing.testcasesketch.build-topology-puts-each-application-on-its-own-lane-prox
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: buildTopology > puts each application on its own lane, proxied by Caddy and served by its containers or host
-  description: kibana is an application node proxied by caddy-caddy-1 over the tailnet and served by its container; context-helpers is served by its host and proxied as LAN; matrix has nothing serving it.
+  name: buildTopology > runs each application on its host, proxied by Caddy, with its containers under it
+  description: kibana and dashboard run on their hosts and contain their containers, which no longer hang off the host; context-helpers runs on its host with no containers and is proxied as LAN; matrix has nothing running it.
   attributes:
     status: automated
   source_reference:
     provenance: extracted
     locations:
       - file: server/src/transformers/topology.test.ts
-        symbol: buildTopology > puts each application on its own lane, proxied by Caddy and served by its containers or host
+        symbol: buildTopology > runs each application on its host, proxied by Caddy, with its containers under it
   metadata:
     created_at: 2026-12-02T15:57:01.974Z
     updated_at: 2026-12-02T15:57:01.974Z
+    version: 1
+testing.testcasesketch.build-applications-reaches-a-declared-application-without-a-hostname-on-the-lan-with-its-compose-ce6515b1:
+  id: 1c2701c5-39a4-4445-b61d-3e6e96d3d95f
+  path: testing.testcasesketch.build-applications-reaches-a-declared-application-without-a-hostname-on-the-lan-with-its-compose-ce6515b1
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: buildApplications > reaches a declared application without a hostname on the LAN, with its Compose project
+  description: infisical, declared with no hostname, is reached on the LAN at hp7052's address and port, with its db and redis containers.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: server/src/transformers/applications.test.ts
+        symbol: buildApplications > reaches a declared application without a hostname on the LAN, with its Compose project
+  metadata:
+    created_at: 2026-12-03T13:27:22.595Z
+    updated_at: 2026-12-03T13:27:22.595Z
+    version: 1
+testing.testcasesketch.build-topology-runs-a-lan-only-application-on-its-host-with-no-proxy-in-front:
+  id: 66df8dd1-3e92-449f-a65f-4bb2c44708a3
+  path: testing.testcasesketch.build-topology-runs-a-lan-only-application-on-its-host-with-no-proxy-in-front
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: buildTopology > runs a LAN-only application on its host, with no proxy in front
+  description: ntopng, declared with no hostname, runs on t5610 and contains its container, and nothing proxies it.
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: server/src/transformers/topology.test.ts
+        symbol: buildTopology > runs a LAN-only application on its host, with no proxy in front
+  metadata:
+    created_at: 2026-12-03T13:27:22.595Z
+    updated_at: 2026-12-03T13:27:22.595Z
     version: 1
