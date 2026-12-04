@@ -50,8 +50,8 @@ Run both test suites and the TypeScript type-checker:
 
 ```bash
 cd /Users/austinsand/workspace/homelab-dashboard
-npm run test:run --workspace=client  2>&1 | tee /tmp/conformance-client.log
-npm run test:run --workspace=server  2>&1 | tee /tmp/conformance-server.log
+npm test --workspace=client  2>&1 | tee /tmp/conformance-client.log
+npm test --workspace=server  2>&1 | tee /tmp/conformance-server.log
 cd client  && npx tsc --noEmit 2>&1 | tee /tmp/conformance-tsc-client.log; cd ..
 cd server  && npx tsc --noEmit 2>&1 | tee /tmp/conformance-tsc-server.log; cd ..
 ```
